@@ -1,0 +1,87 @@
+package dev.senko.hud;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.datafixers.util.Pair;
+import dev.senko.hud.mixin.HudAccessor;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.resources.Identifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class SenkoHud implements ClientModInitializer {
+	public static final String MOD_ID = "senkohud";
+	public static final Logger LOG = LoggerFactory.getLogger("Senko HUD");
+
+	public static KeyMapping swapKey, editKey;
+
+	public static Identifier id(String path) { return Identifier.fromNamespaceAndPath(MOD_ID, path); }
+
+	@Override
+	public void onInitializeClient() {
+		Config.load();
+
+		KeyMapping.Category cat = KeyMapping.Category.register(id("main"));
+		swapKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.senkohud.swap", InputConstants.Type.KEYBOARD, 280 /* Caps Lock */, cat));
+		editKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.senkohud.edit", InputConstants.Type.KEYBOARD, 296 /* F7 */, cat));
+
+		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			while (swapKey.consumeClick()) Swap.swap(mc);
+			while (editKey.consumeClick()) if (mc.gui.screen() == null && mc.player != null) mc.gui.setScreen(new EditScreen());
+			TargetTracker.tick(mc);
+		});
+
+		// Hide the vanilla pieces we replace (spectators keep vanilla).
+		for (Identifier hide : new Identifier[]{VanillaHudElements.HEALTH_BAR, VanillaHudElements.FOOD_BAR, VanillaHudElements.ARMOR_BAR,
+				VanillaHudElements.AIR_BAR, VanillaHudElements.MOUNT_HEALTH, VanillaHudElements.HOTBAR, VanillaHudElements.MOB_EFFECTS,
+				VanillaHudElements.EXPERIENCE_LEVEL}) {
+			HudElementRegistry.replaceElement(hide, old -> (g, d) -> { if (HudRenderer.useVanilla()) old.extractRenderState(g, d); });
+		}
+		// The contextual bar: hide the XP bar, keep the locator / jump bar but lift it above our strips.
+		for (Identifier bar : new Identifier[]{VanillaHudElements.INFO_BAR, VanillaHudElements.INFO_BAR_FOREGROUND}) {
+			HudElementRegistry.replaceElement(bar, old -> (g, d) -> {
+				if (HudRenderer.useVanilla()) { old.extractRenderState(g, d); return; }
+				String state = infoBarState();
+				if (state.equals("EXPERIENCE") || state.equals("EMPTY")) return;
+				float[] b = Layout.bounds(Layout.El.HOTBAR, g.guiWidth() * 3f, g.guiHeight() * 3f);
+				float shift = Math.max(0, (g.guiHeight() - 29) - (b[1] / 3f - 3));
+				g.pose().pushMatrix();
+				g.pose().translate(0, -shift);
+				old.extractRenderState(g, d);
+				g.pose().popMatrix();
+			});
+		}
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, id("frames"), HudRenderer::render);
+
+		// Clicking the A/B button while the inventory is open also swaps.
+		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+			if (screen instanceof InventoryScreen) {
+				ScreenMouseEvents.allowMouseClick(screen).register((sc, ev) -> {
+					if (ev.button() == 0 && !HudRenderer.useVanilla()
+							&& HudRenderer.abButtonHit(w * 3f, h * 3f, (float) ev.x() * 3f, (float) ev.y() * 3f)) {
+						Swap.swap(client);
+						return false;
+					}
+					return true;
+				});
+			}
+		});
+	}
+
+	private static String infoBarState() {
+		try {
+			Pair<?, ?> pair = ((HudAccessor) Minecraft.getInstance().gui.hud).senkohud$getContextualInfoBar();
+			return pair == null ? "EMPTY" : String.valueOf(pair.getFirst());
+		} catch (Throwable t) {
+			return "EXPERIENCE";
+		}
+	}
+}

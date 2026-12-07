@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "senkohud",
+  "version": "${version}",
+  "name": "Senkō HUD",
+  "description": "Unit-frame style HUD for the Senkō Bay SMP: player frame, two-row hotbar, target frame, buffs and an edit mode.",
+  "authors": ["Talon"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/senkohud/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.senko.hud.SenkoHud"]
+  },
+  "mixins": ["senkohud.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
