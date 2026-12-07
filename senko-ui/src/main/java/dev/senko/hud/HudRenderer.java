@@ -102,17 +102,18 @@ public final class HudRenderer {
 		float x = 12, y = 48, w = 270;
 		boolean creative = p.isCreative();
 		float hp = p.getHealth(), max = Math.max(1f, p.getMaxHealth()), abs = p.getAbsorptionAmount();
-		float f = Math.max(0, Math.min(1, hp / max));
 		updateTrail(hp, max);
+		float total = Math.max(max, hp + abs);        // with absorption at full health, the bar makes room for it
+		float f = Math.max(0, Math.min(1, hp / total));
 
 		int hcol = CY;
 		boolean frost = false, witherLine = false;
 		if (p.hasEffect(MobEffects.WITHER)) { hcol = rgb(88, 80, 98); witherLine = true; }
 		else if (p.hasEffect(MobEffects.POISON)) hcol = rgb(110, 205, 60);
 		else if (p.getTicksFrozen() > 0) { hcol = rgb(150, 220, 255); frost = true; }
-		else if (f < 0.3f) hcol = rgb(255, 50, 60);
+		else if (hp / max < 0.3f) hcol = rgb(255, 50, 60);
 		float pulse = 0;
-		if (!creative && f < 0.3f) pulse = 0.55f + 0.45f * (float) Math.sin(System.currentTimeMillis() / 1000.0 * Math.PI * 2 * 1.2);
+		if (!creative && hp / max < 0.3f) pulse = 0.55f + 0.45f * (float) Math.sin(System.currentTimeMillis() / 1000.0 * Math.PI * 2 * 1.2);
 
 		strip(0, 294, 0, 157, CY, pulse);
 		text(p.getName().getString(), ZEN, 15, x, y - 16, rgb(235, 250, 255), LEFT, true);
@@ -127,9 +128,9 @@ public final class HudRenderer {
 			glyph("heart", x + 11, y + 6, hcol, hcol != CY);
 			float bx0 = x + 30, bx1 = x + w;
 			float s = sbar(bx0, bx1, y, 12, f, hcol, false, 6);
-			if (trailHp > hp) para(bx0, bx1, y, 12, s, f, Math.min(1, trailHp / max), false, argb(0xFFFFFF, 215));
+			if (trailHp > hp) para(bx0, bx1, y, 12, s, f, Math.min(1, trailHp / total), false, argb(0xFFFFFF, 215));
 			if (abs > 0) {
-				float fb = Math.min(1, f + abs / max);
+				float fb = Math.min(1, (hp + abs) / total);
 				paraExt(bx0, bx1, y, 12, s, f, fb, false, argb(MG, 40), 2);
 				para(bx0, bx1, y, 12, s, f, fb, false, argb(MG, 235));
 			}
@@ -220,7 +221,7 @@ public final class HudRenderer {
 		pose.scale(3f);
 		g.item(st, 0, 0);
 		pose.popMatrix();
-		if (st.getCount() > 1) text(Integer.toString(st.getCount()), AUDIO, 14, sx + SW - 4, sy + SW - 3, rgb(240, 245, 255), RIGHT, true);
+		if (st.getCount() > 1) text(Integer.toString(st.getCount()), AUDIO, 14, sx + SW - 4, sy + SW - 2, rgb(240, 245, 255), RIGHT, true);
 	}
 
 	private static void drawHotbar(Player p) {
@@ -236,22 +237,24 @@ public final class HudRenderer {
 			float sx = HB_X0 + i * (SW + GAP);
 			slotItem(inv.getItem(i), sx, Y1);
 			slotItem(inv.getItem(9 * c.swapRow + i), sx, Y2);
-			textTop(Integer.toString(i + 1), AUDIO, 11, sx + 4, Y1 + 2, i == sel ? CY : rgb(120, 140, 170), LEFT, true, 255);
+			textTop(Integer.toString(i + 1), AUDIO, 11, sx + 4, Y1 + 4, i == sel ? CY : rgb(120, 140, 170), LEFT, true, 255);
 		}
 		// O/H slot (always shown)
 		slotBg(OX, Y1, false);
 		slotItem(p.getOffhandItem(), OX, Y1);
-		textTop("O/H", AUDIO, 10, OX + 3, Y1 + 2, rgb(120, 140, 170), LEFT, true, 255);
+		textTop("O/H", AUDIO, 10, OX + 4, Y1 + 4, rgb(120, 140, 170), LEFT, true, 255);
 		// A/B toggle
 		boolean b = c.setBLive;
 		int col = b ? MG : CY;
 		rect(BTN_X, BTN_Y, BTN_X + BTN_W, BTN_Y + BTN_H, argb(col, 55));
 		glowOutline(BTN_X, BTN_Y, BTN_X + BTN_W, BTN_Y + BTN_H, 2, col, 255, 3);
-		float cx = BTN_X + BTN_W / 2f, cyy = BTN_Y + BTN_H / 2f + 1;
+		float cx = BTN_X + BTN_W / 2f, cyy = BTN_Y + BTN_H / 2f;
 		int off = rgb(110, 120, 150);
-		textMid("A", AUDIO, b ? 10 : 14, cx - 6, cyy, b ? off : rgb(235, 250, 255), CENTER, !b);
-		textMid("/", AUDIO, 10, cx, cyy, off, CENTER, false);
-		textMid("B", AUDIO, b ? 14 : 10, cx + 7, cyy, b ? rgb(255, 225, 240) : off, CENTER, b);
+		float wa = textWidth("A", AUDIO, 12), ws = textWidth("/", AUDIO, 12), wb = textWidth("B", AUDIO, 12);
+		float lx = cx - (wa + ws + wb) / 2f;
+		textMid("A", AUDIO, 12, lx, cyy, b ? off : rgb(235, 250, 255), LEFT, !b);
+		textMid("/", AUDIO, 12, lx + wa, cyy, off, LEFT, false);
+		textMid("B", AUDIO, 12, lx + wa + ws, cyy, b ? rgb(255, 225, 240) : off, LEFT, b);
 	}
 
 	/** True if a design-px point is on the A/B button. */
@@ -292,10 +295,11 @@ public final class HudRenderer {
 		text(pct, AUDIO, 14, x + nw + 8, y - 16, rgb(200, 190, 200), LEFT, true);
 		String name = t.name.toUpperCase(Locale.ROOT);
 		float maxName = w - (nw + 8 + textWidth(pct, AUDIO, 14)) - 14;
-		while (name.length() > 3 && textWidth(name, ZEN, 15) > maxName) name = name.substring(0, name.length() - 1);
+		float npx = textWidth(name, ZEN, 26) <= maxName ? 26 : 15; // long names drop to the small size instead of being cut
+		while (name.length() > 3 && textWidth(name, ZEN, npx) > maxName) name = name.substring(0, name.length() - 1);
 		if (!name.equals(t.name.toUpperCase(Locale.ROOT))) name = name.substring(0, Math.max(1, name.length() - 1)) + ".";
 		int namecol = t.rank == TargetTracker.Rank.HOSTILE ? rgb(255, 225, 240) : mix(0xFFFFFF, hcol, 0.18f);
-		text(name, ZEN, 15, x + w, y - 16, namecol, RIGHT, true);
+		text(name, ZEN, npx, x + w, y - 13, namecol, RIGHT, true);
 
 		glyph("heart", x + w - 11, y + 6, hcol, true);
 		float bx0 = x, bx1 = x + w - 30;

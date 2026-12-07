@@ -37,15 +37,34 @@ public final class Draw {
 	}
 
 	public static void rect(float x0, float y0, float x1, float y1, int argb) {
-		int a = Math.round(x0), b = Math.round(y0), c = Math.round(x1), d = Math.round(y1);
-		if (c > a && d > b && (argb >>> 24) > 0) g.fill(a, b, c, d, argb);
+		rectSnap(x0, y0, x1, y1, argb, false);
+	}
+
+	/**
+	 * Fill snapped to the physical pixel grid, so shared edges never leave gaps or overlaps at any GUI scale.
+	 * With minOne, a thin line is never rounded away to nothing (slot borders at GUI scale 2).
+	 */
+	public static void rectSnap(float x0, float y0, float x1, float y1, int argb, boolean minOne) {
+		if (x1 <= x0 || y1 <= y0 || (argb >>> 24) == 0) return;
+		Matrix3x2fStack p = pose();
+		int G = Math.max(1, Minecraft.getInstance().getWindow().getGuiScale());
+		org.joml.Vector2f a = p.transformPosition(x0, y0, new org.joml.Vector2f());
+		org.joml.Vector2f b = p.transformPosition(x1, y1, new org.joml.Vector2f());
+		int X0 = Math.round(a.x * G), Y0 = Math.round(a.y * G), X1 = Math.round(b.x * G), Y1 = Math.round(b.y * G);
+		if (minOne) { if (X1 <= X0) X1 = X0 + 1; if (Y1 <= Y0) Y1 = Y0 + 1; }
+		if (X1 <= X0 || Y1 <= Y0) return;
+		p.pushMatrix();
+		p.identity();
+		p.scale(1f / G);
+		g.fill(X0, Y0, X1, Y1, argb);
+		p.popMatrix();
 	}
 
 	public static void outline(float x0, float y0, float x1, float y1, float w, int argb) {
-		rect(x0, y0, x1, y0 + w, argb);
-		rect(x0, y1 - w, x1, y1, argb);
-		rect(x0, y0 + w, x0 + w, y1 - w, argb);
-		rect(x1 - w, y0 + w, x1, y1 - w, argb);
+		rectSnap(x0, y0, x1, y0 + w, argb, true);
+		rectSnap(x0, y1 - w, x1, y1, argb, true);
+		rectSnap(x0, y0 + w, x0 + w, y1 - w, argb, true);
+		rectSnap(x1 - w, y0 + w, x1, y1 - w, argb, true);
 	}
 
 	/** Outline with a soft glow around it (approximates the mockup's blurred outline). */
