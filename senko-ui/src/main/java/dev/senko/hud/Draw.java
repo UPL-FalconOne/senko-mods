@@ -15,7 +15,6 @@ public final class Draw {
 
 	public static final FontDescription ZEN = new FontDescription.Resource(SenkoHud.id("zendots"));
 	public static final FontDescription AUDIO = new FontDescription.Resource(SenkoHud.id("audiowide"));
-	private static final float FONT_SIZE = 16f; // size in the font json
 
 	/** Global alpha multiplier (used for the target fade). */
 	public static float alpha = 1f;
@@ -177,44 +176,68 @@ public final class Draw {
 	}
 
 	// ---- text ----
+	// Classic Minecraft font, drawn on the physical pixel grid at a whole-number size so it stays crisp at any GUI scale.
+	// "px" is the size the mockups used (Zen Dots / Audiowide px at GUI scale 3); we map it to a cap height and pick
+	// the nearest whole multiple of the font's 7px cap height.
 
 	public static final int LEFT = 0, CENTER = 1, RIGHT = 2;
+	private static final int CAP = 7; // vanilla glyph cap height in font pixels (baseline is 7 below the top)
 
-	private static Component comp(String s, FontDescription f) {
-		return Component.literal(s).withStyle(st -> st.withFont(f));
+	private static int guiScale() { return Math.max(1, Minecraft.getInstance().getWindow().getGuiScale()); }
+
+	/** Physical screen pixels per font pixel for this mockup size, at the current pose. */
+	private static int fontPx(float px) {
+		float physPerDesign = pose().m00() * guiScale();
+		return Math.max(1, Math.round(0.72f * px * physPerDesign / CAP));
 	}
 
+	/** Width in design px (current pose units). */
 	public static float textWidth(String s, FontDescription f, float px) {
-		return Minecraft.getInstance().font.width(comp(s, f)) * px / FONT_SIZE;
+		int k = fontPx(px);
+		return Minecraft.getInstance().font.width(s) * k / (pose().m00() * guiScale());
 	}
 
-	/** Draw text with its baseline at y (PIL anchor "?s"). */
+	/** Draw text with its baseline at y. */
 	public static void text(String s, FontDescription f, float px, float x, float baseline, int rgb, int align, boolean shadow) {
-		textTop(s, f, px, x, baseline - 0.80f * px, rgb, align, shadow, 255);
+		core(s, px, x, baseline, 1f, rgb, align, shadow, 255, 0, 0);
 	}
 
-	/** Draw text vertically centered on y (PIL anchor "?m"). */
+	/** Draw text vertically centered (on its capitals) at y. */
 	public static void textMid(String s, FontDescription f, float px, float x, float y, int rgb, int align, boolean shadow) {
-		textTop(s, f, px, x, y - 0.45f * px, rgb, align, shadow, 255);
+		core(s, px, x, y, 0.5f, rgb, align, shadow, 255, 0, 0);
 	}
 
+	/** Draw text with the top of its capitals at y. */
 	public static void textTop(String s, FontDescription f, float px, float x, float top, int rgb, int align, boolean shadow, int a) {
-		float w = textWidth(s, f, px);
-		float xx = x - w * align / 2f;
+		core(s, px, x, top, 0f, rgb, align, shadow, a, 0, 0);
+	}
+
+	/**
+	 * @param yAnchor 1 = y is the baseline, 0.5 = y is the middle of the capitals, 0 = y is the top of the capitals
+	 * @param ox,oy   extra offset in physical pixels (for glow copies)
+	 */
+	private static void core(String s, float px, float x, float y, float yAnchor, int rgb, int align, boolean shadow, int a, int ox, int oy) {
+		var font = Minecraft.getInstance().font;
+		int G = guiScale();
+		int k = fontPx(px);
 		Matrix3x2fStack p = pose();
+		org.joml.Vector2f v = p.transformPosition(x, y, new org.joml.Vector2f());
+		int wPhys = font.width(s) * k;
+		int X = Math.round(v.x * G) - wPhys * align / 2 + ox;
+		int Y = Math.round(v.y * G - CAP * k * yAnchor) + oy;
 		p.pushMatrix();
-		p.translate(xx, top);
-		p.scale(px / FONT_SIZE);
-		g.text(Minecraft.getInstance().font, comp(s, f), 0, 0, argb(rgb, a), shadow);
+		p.identity();
+		p.translate(X / (float) G, Y / (float) G);
+		p.scale(k / (float) G);
+		g.text(font, s, 0, 0, argb(rgb, a), shadow);
 		p.popMatrix();
 	}
 
 	/** Text with a soft colored glow (big HP numbers). */
 	public static void glowText(String s, FontDescription f, float px, float x, float baseline, int rgb, int align) {
-		float top = baseline - 0.80f * px;
-		float[][] offs = {{-1.5f, 0}, {1.5f, 0}, {0, -1.5f}, {0, 1.5f}, {-2.5f, 0}, {2.5f, 0}};
-		for (float[] o : offs) textTop(s, f, px, x + o[0], top + o[1], rgb, align, false, 38);
-		textTop(s, f, px, x, top, rgb, align, true, 255);
+		int[][] offs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-2, 0}, {2, 0}};
+		for (int[] o : offs) core(s, px, x, baseline, 1f, rgb, align, false, 45, o[0], o[1]);
+		core(s, px, x, baseline, 1f, rgb, align, true, 255, 0, 0);
 	}
 
 	private Draw() {}
