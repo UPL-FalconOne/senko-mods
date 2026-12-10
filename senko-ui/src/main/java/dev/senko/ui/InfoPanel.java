@@ -24,12 +24,15 @@ public final class InfoPanel {
 	static final int DIMC = rgb(120, 140, 170), WHITE = rgb(235, 242, 252), GREY = rgb(150, 160, 180), RING = rgb(60, 70, 100);
 	static final int RED = rgb(255, 50, 60);
 
-	/** A run of text (or a gap/icon) in one row: kind 0 = text, 1 = gap (px at k=1), 2 = compass icon, 3 = swatch, 4 = separator. */
-	record Seg(int kind, String s, int rgb, int gap) {
-		static Seg t(String s, int rgb) { return new Seg(0, s, rgb, 0); }
-		static Seg gap(int g) { return new Seg(1, null, 0, g); }
-		static Seg icon(int kind, int rgb) { return new Seg(kind, null, rgb, 0); }
-		static Seg sep() { return new Seg(4, null, SEP, 0); }
+	/**
+	 * A run of text (or a gap/icon) in one row: kind 0 = text, 1 = gap (px at k=1), 2 = compass icon, 3 = swatch,
+	 * 4 = separator. fw is the text's font width, measured once when the segment is made.
+	 */
+	record Seg(int kind, String s, int rgb, int gap, int fw) {
+		static Seg t(String s, int rgb) { return new Seg(0, s, rgb, 0, Minecraft.getInstance().font.width(s)); }
+		static Seg gap(int g) { return new Seg(1, null, 0, g, 0); }
+		static Seg icon(int kind, int rgb) { return new Seg(kind, null, rgb, 0, 0); }
+		static Seg sep() { return new Seg(4, null, SEP, 0, 0); }
 	}
 
 
@@ -57,6 +60,34 @@ public final class InfoPanel {
 		if (mc.level == null) return "minecraft:plains";
 		return mc.level.getBiome(pos).getRegisteredName();
 	}
+
+	// The biome is looked up again only when the player's block or the level changes, or once per game tick (a biome
+	// can change under a standing player, e.g. /fillbiome); names and colours are kept per biome id.
+	private static Object biomeLevel;
+	private static long biomePos = Long.MIN_VALUE, biomeTick = Long.MIN_VALUE;
+	private static String biomeIdCached = "minecraft:plains";
+	private static final java.util.Map<String, String> BIOME_NAMES = new java.util.HashMap<>();
+	private static final java.util.Map<String, Integer> BIOME_COLORS = new java.util.HashMap<>();
+	private static Object biomeLang;
+
+	static String biomeIdCached(Minecraft mc, BlockPos pos) {
+		long tick = SenkoUi.ticks;
+		if (mc.level != biomeLevel || pos.asLong() != biomePos || tick != biomeTick) {
+			biomeLevel = mc.level;
+			biomePos = pos.asLong();
+			biomeTick = tick;
+			biomeIdCached = biomeId(mc, pos);
+		}
+		return biomeIdCached;
+	}
+
+	static String biomeNameCached(String id) {
+		Object lang = net.minecraft.locale.Language.getInstance();
+		if (lang != biomeLang) { biomeLang = lang; BIOME_NAMES.clear(); }  // language changed: names re-translate
+		return BIOME_NAMES.computeIfAbsent(id, InfoPanel::biomeName);
+	}
+
+	static int biomeColorCached(String id) { return BIOME_COLORS.computeIfAbsent(id, InfoPanel::biomeColor); }
 
 	static String biomeName(String id) {
 		int c = id.indexOf(':');
@@ -88,26 +119,44 @@ public final class InfoPanel {
 		return VI;
 	}
 
-	/** Option B: one line. coords | facing | biome | FPS | ping (ping and its separator dropped in singleplayer). */
+	// The last line built and everything it was built from: it is rebuilt only when one of these changes.
+	private static List<Seg> lineCache;
+	private static int lcX, lcY, lcZ, lcDir, lcFps, lcMs;
+	private static String lcBiome, lcBiomeName;
+	private static Object lcFont;
+
+	/**
+	 * Option B: one line. coords | facing | biome | FPS | ping (ping and its separator dropped in singleplayer).
+	 * The values are read every call (cheap); the strings, colours and text widths are only rebuilt when one of them
+	 * changes, so the line is identical to building it fresh.
+	 */
 	static List<Seg> line(Minecraft mc, Player p) {
-		List<Seg> out = new ArrayList<>();
 		BlockPos pos = p.blockPosition();
-		out.add(Seg.t(num(pos.getX()) + " " + num(pos.getY()) + " " + num(pos.getZ()), WHITE));
-		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
-		out.add(Seg.t(DIRS[Math.round(heading(p) / 45f) % 8], CY));
-		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
-		String bid = biomeId(mc, pos);
-		out.add(Seg.t(biomeName(bid), biomeColor(bid)));
-		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
+		int x = pos.getX(), y = pos.getY(), z = pos.getZ();
+		int dir = Math.round(heading(p) / 45f) % 8;
+		String bid = biomeIdCached(mc, pos);
+		String bname = biomeNameCached(bid);
 		int fps = mc.getFps();
+		int ms = showPing(mc) ? ping(mc) : Integer.MIN_VALUE;
+		Object font = mc.font;
+		if (lineCache != null && x == lcX && y == lcY && z == lcZ && dir == lcDir && fps == lcFps && ms == lcMs
+				&& bid.equals(lcBiome) && bname.equals(lcBiomeName) && font == lcFont) return lineCache;
+		List<Seg> out = new ArrayList<>();
+		out.add(Seg.t(num(x) + " " + num(y) + " " + num(z), WHITE));
+		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
+		out.add(Seg.t(DIRS[dir], CY));
+		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
+		out.add(Seg.t(bname, biomeColorCached(bid)));
+		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
 		out.add(Seg.t("FPS", DIMC)); out.add(Seg.gap(4));
 		out.add(Seg.t(Integer.toString(fps), fps >= 60 ? CY : fps >= 30 ? AM : RED));
-		if (showPing(mc)) {
-			int ms = ping(mc);
+		if (ms != Integer.MIN_VALUE) {
 			out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
 			out.add(Seg.t(ms + " ms", ms <= 80 ? CY : ms <= 150 ? AM : RED));
 		}
-		return out;
+		lineCache = java.util.List.copyOf(out);
+		lcX = x; lcY = y; lcZ = z; lcDir = dir; lcFps = fps; lcMs = ms; lcBiome = bid; lcBiomeName = bname; lcFont = font;
+		return lineCache;
 	}
 
 	// ------------------------------------------------------------------ sizing (physical px)
@@ -120,7 +169,7 @@ public final class InfoPanel {
 
 	static int segW(Seg s, int k) {
 		return switch (s.kind) {
-			case 0 -> Minecraft.getInstance().font.width(s.s) * k;
+			case 0 -> s.fw * k;
 			case 1 -> s.gap * k;
 			case 2 -> compassSize(k);
 			case 4 -> 1;
@@ -170,12 +219,12 @@ public final class InfoPanel {
 				case 2 -> compass(x, (center2 - compassSize(k)) / 2, compassSize(k), hd);
 				case 3 -> {
 					int sz = swatchSize(k), y = (center2 - sz) / 2;
-					g.fill(x, y, x + sz, y + sz, argb(DARK, 230));
-					g.fill(x + 1, y + 1, x + sz - 1, y + sz - 1, argb(s.rgb, 255));
+					QuadBatch.fill(g, x, y, x + sz, y + sz, argb(DARK, 230));
+					QuadBatch.fill(g, x + 1, y + 1, x + sz - 1, y + sz - 1, argb(s.rgb, 255));
 				}
 				case 4 -> {
 					int sh = textH(k) + 6, y = (center2 - sh) / 2;   // same parity as the text: exactly centered
-					g.fill(x, y, x + 1, y + sh, argb(SEP, 255));
+					QuadBatch.fill(g, x, y, x + 1, y + sh, argb(SEP, 255));
 				}
 				default -> {}
 			}
@@ -207,21 +256,21 @@ public final class InfoPanel {
 		float dx = (float) Math.sin(a), dy = (float) -Math.cos(a);
 		for (int y = 0; y < S; y++) for (int x = 0; x < S; x++) {
 			float d = (float) Math.hypot(x - c, y - c);
-			if (Math.abs(d - R) < 0.6f) g.fill(x0 + x, y0 + y, x0 + x + 1, y0 + y + 1, argb(RING, 255));
+			if (Math.abs(d - R) < 0.6f) QuadBatch.fill(g, x0 + x, y0 + y, x0 + x + 1, y0 + y + 1, argb(RING, 255));
 		}
 		float tip = R - 1.5f, tail = R * 0.45f;
 		// glow around the tip half
 		for (float t = tip * 0.35f; t <= tip; t += 0.5f) {
 			int px = Math.round(c + dx * t), py = Math.round(c + dy * t);
-			g.fill(x0 + px - 1, y0 + py - 1, x0 + px + 2, y0 + py + 2, argb(CY, 28));
+			QuadBatch.fill(g, x0 + px - 1, y0 + py - 1, x0 + px + 2, y0 + py + 2, argb(CY, 28));
 		}
 		for (float t = 0; t <= tail; t += 0.4f) {
 			int px = Math.round(c - dx * t), py = Math.round(c - dy * t);
-			g.fill(x0 + px, y0 + py, x0 + px + 1, y0 + py + 1, argb(GREY, 255));
+			QuadBatch.fill(g, x0 + px, y0 + py, x0 + px + 1, y0 + py + 1, argb(GREY, 255));
 		}
 		for (float t = 0; t <= tip; t += 0.4f) {
 			int px = Math.round(c + dx * t), py = Math.round(c + dy * t);
-			g.fill(x0 + px, y0 + py, x0 + px + 1, y0 + py + 1, argb(CY, 255));
+			QuadBatch.fill(g, x0 + px, y0 + py, x0 + px + 1, y0 + py + 1, argb(CY, 255));
 		}
 	}
 

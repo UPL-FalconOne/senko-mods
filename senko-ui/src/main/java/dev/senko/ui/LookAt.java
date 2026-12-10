@@ -56,7 +56,37 @@ public final class LookAt {
 
 	// ------------------------------------------------------------------ what's under the crosshair
 
+	// current() runs a few times per frame (draw, boss bar shift). Looking at the same block, with the same held item and
+	// the same break progress, gives the same tab, so that result is reused. Blocks with block entities (heads,
+	// banners, signs...) are always looked up fresh, since their data can change the icon.
+	private static View cView;
+	private static Object cLevel, cState, cHand, cHandItem, cLang;
+	private static long cPos;
+	private static float cProg;
+
 	static View current(Minecraft mc) {
+		HitResult hr = mc.hitResult;
+		Player p = mc.player;
+		if (hr == null || p == null || mc.level == null) return null;
+		if (!(hr instanceof BlockHitResult bh) || hr.getType() != HitResult.Type.BLOCK) return compute(mc);
+		BlockPos pos = bh.getBlockPos();
+		BlockState st = mc.level.getBlockState(pos);
+		if (st.isAir() || st.hasBlockEntity()) return compute(mc);
+		ItemStack hand = p.getMainHandItem();
+		float prog = 0;
+		if (mc.gameMode != null && mc.gameMode.isDestroying()) {
+			GameModeAccessor gm = (GameModeAccessor) mc.gameMode;
+			if (pos.equals(gm.senkoui$getDestroyBlockPos())) prog = Math.max(0, Math.min(1, gm.senkoui$getDestroyProgress()));
+		}
+		Object lang = net.minecraft.locale.Language.getInstance();
+		if (cView != null && cLevel == mc.level && cPos == pos.asLong() && cState == st && cHand == hand && cHandItem == hand.getItem()
+				&& cProg == prog && cLang == lang) return cView;
+		View v = compute(mc);
+		cView = v; cLevel = mc.level; cPos = pos.asLong(); cState = st; cHand = hand; cHandItem = hand.getItem(); cProg = prog; cLang = lang;
+		return v;
+	}
+
+	private static View compute(Minecraft mc) {
 		HitResult hr = mc.hitResult;
 		Player p = mc.player;
 		if (hr == null || p == null || mc.level == null) return null;
@@ -165,7 +195,18 @@ public final class LookAt {
 	static int iconS(int k) { return textH(k) + 4; }          // a bit taller than the text, same odd/even
 
 	/** Physical widths of each part, in order: icon, name, mod, extra, tool; gaps in between. */
+	private static View cwView;
+	private static int cwK, cwW;
+	private static long cwTick = Long.MIN_VALUE;
+
+	/** contentW, remembered for the same tab and size (re-measured at least once per game tick). */
 	static int contentW(View v, int k) {
+		if (v == cwView && k == cwK && cwTick == SenkoUi.ticks) return cwW;
+		cwW = measure(v, k); cwView = v; cwK = k; cwTick = SenkoUi.ticks;
+		return cwW;
+	}
+
+	private static int measure(View v, int k) {
 		var font = Minecraft.getInstance().font;
 		int w = 0;
 		if (!v.icon.isEmpty()) w += iconS(k) + 6 * k;
@@ -235,8 +276,8 @@ public final class LookAt {
 			// break progress: 2px glowing cyan line along the bottom edge
 			if (v.progress > 0) {
 				int px = x0 + Math.round((x1 - x0) * v.progress);
-				g.fill(x0, bottom - 4, px, bottom - 2, argb(CY, 50));
-				g.fill(x0, bottom - 2, px, bottom, argb(CY, 255));
+				QuadBatch.fill(g, x0, bottom - 4, px, bottom - 2, argb(CY, 50));
+				QuadBatch.fill(g, x0, bottom - 2, px, bottom, argb(CY, 255));
 			}
 			ps.popMatrix();
 		} finally {
@@ -257,7 +298,7 @@ public final class LookAt {
 	private static void glyph(String[] m, int x, int y, int k, int argb) {
 		for (int row = 0; row < m.length; row++)
 			for (int col = 0; col < m[row].length(); col++)
-				if (m[row].charAt(col) == 'X') g.fill(x + col * k, y + row * k, x + (col + 1) * k, y + (row + 1) * k, argb);
+				if (m[row].charAt(col) == 'X') QuadBatch.fill(g, x + col * k, y + row * k, x + (col + 1) * k, y + (row + 1) * k, argb);
 	}
 
 	private LookAt() {}

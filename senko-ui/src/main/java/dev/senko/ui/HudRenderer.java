@@ -31,7 +31,12 @@ public final class HudRenderer {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.gui.hud.isHidden() || useVanilla()) return;
 		if (mc.gui.screen() instanceof EditScreen) return; // edit mode draws its own copy on top of the dim
-		drawAll(g, false);
+		Prof.push("senkoui");
+		try {
+			drawAll(g, false);
+		} finally {
+			Prof.pop();
+		}
 	}
 
 	/** Spectators (and the title screen) keep the vanilla HUD. */
@@ -60,11 +65,13 @@ public final class HudRenderer {
 			el(boot, Layout.El.PLAYER, W, H, () -> drawPlayer(p));
 			el(boot, Layout.El.HOTBAR, W, H, () -> drawHotbar(p));
 			if (Durability.visible(p)) el(boot, Layout.El.DURABILITY, W, H, () -> Durability.draw(p));
-			if ((preview || Locator.active()) && (!boot || Boot.visible(Layout.El.LOCATOR))) { begin(Layout.El.LOCATOR, W, H); Locator.draw(mc, preview); pose.popMatrix(); }
-			if (!boot || Boot.visible(Layout.El.ITEM_NAME)) { begin(Layout.El.ITEM_NAME, W, H); ItemName.draw(); pose.popMatrix(); }
+			if ((preview || Locator.active()) && (!boot || Boot.visible(Layout.El.LOCATOR))) {
+				Prof.push("locator"); begin(Layout.El.LOCATOR, W, H); Locator.draw(mc, preview); pose.popMatrix(); Prof.pop();
+			}
+			if (!boot || Boot.visible(Layout.El.ITEM_NAME)) { Prof.push("item_name"); begin(Layout.El.ITEM_NAME, W, H); ItemName.draw(); pose.popMatrix(); Prof.pop(); }
 			el(boot, Layout.El.DAY, W, H, DayCounter::draw);
 			el(boot, Layout.El.INFO, W, H, () -> InfoPanel.draw(mc, p));
-			begin(Layout.El.LOOK_AT, W, H); LookAt.draw(mc, preview); pose.popMatrix();
+			Prof.push("look_at"); begin(Layout.El.LOOK_AT, W, H); LookAt.draw(mc, preview); pose.popMatrix(); Prof.pop();
 			LivingEntity t = TargetTracker.target();
 			float a = TargetTracker.alpha();
 			int tm = boot ? Boot.targetMode(t != null && a > 0.02f) : 0;
@@ -74,7 +81,7 @@ public final class HudRenderer {
 				Draw.alpha = a;
 				el(boot, Layout.El.TARGET, W, H, () -> drawTarget(TargetView.of(t, p)));
 			} else if (preview) {
-				begin(Layout.El.TARGET, W, H); drawTarget(TargetView.preview()); pose.popMatrix();
+				Prof.push("target"); begin(Layout.El.TARGET, W, H); drawTarget(TargetView.preview()); pose.popMatrix(); Prof.pop();
 			}
 		} finally {
 			Draw.alpha = 1f;
@@ -87,17 +94,23 @@ public final class HudRenderer {
 		if (boot) Boot.frameEnd(g, W, H);
 		Draw.traceReveal = Float.NaN;
 		Draw.swellX = Float.NaN;
+		QuadBatch.flush();                                 // nothing of ours may wait past the end of our pass
 	}
 
 	/** Draws one element, wrapped in its boot-up effects while the boot sequence runs. */
 	private static void el(boolean boot, Layout.El e, float W, float H, Runnable body) {
 		Matrix3x2fStack pose = Draw.g.pose();
-		if (!boot) { begin(e, W, H); body.run(); pose.popMatrix(); return; }
-		if (!Boot.visible(e)) return;
+		Prof.push(e.prof);
 		try {
-			if (Boot.pre(e, W, H)) { begin(e, W, H); try { body.run(); } finally { pose.popMatrix(); } }
+			if (!boot) { begin(e, W, H); body.run(); pose.popMatrix(); return; }
+			if (!Boot.visible(e)) return;
+			try {
+				if (Boot.pre(e, W, H)) { begin(e, W, H); try { body.run(); } finally { pose.popMatrix(); } }
+			} finally {
+				Boot.post(e, W, H);
+			}
 		} finally {
-			Boot.post(e, W, H);
+			Prof.pop();
 		}
 	}
 
@@ -148,7 +161,7 @@ public final class HudRenderer {
 
 		strip(0, 294, 0, 157, CY, MG, pulse, 3, 204);
 		if (Draw.hideContent) return;
-		text(p.getName().getString(), ZEN, 15, x, y - 16, rgb(235, 250, 255), LEFT, true);
+		text(playerName(p), ZEN, 15, x, y - 16, rgb(235, 250, 255), LEFT, true);
 
 		if (!creative) {
 			String hs = num(hp);
@@ -219,10 +232,42 @@ public final class HudRenderer {
 		return e.getEffect().value().getCategory() == MobEffectCategory.HARMFUL;
 	}
 
+	/** "m:ss" strings by whole seconds, formatted once each (every effect icon asks every frame). */
+	private static final java.util.Map<Integer, String> TIMERS = new java.util.HashMap<>();
+
 	private static String timer(MobEffectInstance e) {
 		if (e.isInfiniteDuration()) return "**";
 		int secs = Math.max(0, e.getDuration() / 20);
-		return String.format(Locale.ROOT, "%d:%02d", secs / 60, secs % 60);
+		String t = TIMERS.get(secs);
+		if (t == null) {
+			if (TIMERS.size() > 1024) TIMERS.clear();
+			t = String.format(Locale.ROOT, "%d:%02d", secs / 60, secs % 60);
+			TIMERS.put(secs, t);
+		}
+		return t;
+	}
+
+	/** Target distance text, formatted only when the value changes. */
+	private static float distFor = Float.NaN;
+	private static String distText = "";
+
+	private static String distance(float d) {
+		if (Float.floatToIntBits(d) != Float.floatToIntBits(distFor)) {
+			distFor = d;
+			distText = d >= 10 ? Math.round(d) + "m" : String.format(Locale.ROOT, "%.1fm", d);
+		}
+		return distText;
+	}
+
+	/** The player's name as a plain string: flattened again only for another player/profile or a new game tick. */
+	private static Object nameFor;
+	private static long nameTick = Long.MIN_VALUE;
+	private static String nameText = "";
+
+	private static String playerName(Player p) {
+		Object key = p.getGameProfile();
+		if (key != nameFor || nameTick != SenkoUi.ticks) { nameFor = key; nameTick = SenkoUi.ticks; nameText = p.getName().getString(); }
+		return nameText;
 	}
 
 	static void aura(float x, float y, MobEffectInstance e, int s) {
@@ -440,7 +485,7 @@ public final class HudRenderer {
 			textMid(Integer.toString(t.armor), AUDIO, 14, x, cy, VI, LEFT, true);
 			cy += PITCH;
 		}
-		String dist = t.dist >= 10 ? Math.round(t.dist) + "m" : String.format(Locale.ROOT, "%.1fm", t.dist);
+		String dist = distance(t.dist);
 		int subcol = t.rank == TargetTracker.Rank.HOSTILE ? rgb(200, 150, 180) : mix(hcol, 0xFFFFFF, 0.2f);
 		textMid(t.sub != null ? t.sub : t.rank.label + "  ·  " + dist, AUDIO, 12, x + w, cy - 6, subcol, RIGHT, true);
 

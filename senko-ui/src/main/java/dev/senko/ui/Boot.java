@@ -202,26 +202,26 @@ public final class Boot {
 		float off = target ? a - (DONE + SELFTEST_HOLD) : -1;
 		if (a < LINE) {
 			int hw = Math.round((X1 - X0) / 2f * outBack(a / LINE));       // bright line grows out from the center
-			g.fill(cx - hw, cy - 2, cx + hw, cy + 3, argb(CY, 70));
-			g.fill(cx - hw, cy, cx + hw, cy + 1, argb(0xFFFFFF, 255));
+			QuadBatch.fill(g, cx - hw, cy - 2, cx + hw, cy + 3, argb(CY, 70));
+			QuadBatch.fill(g, cx - hw, cy, cx + hw, cy + 1, argb(0xFFFFFF, 255));
 		} else if (target && off > 0) {
 			// CRT power-off: squash to a bright line, the line shrinks to a dot, the dot fades
-			if (off < 0.3f) g.fill(X0, cy, X1, cy + 1, argb(0xFFFFFF, 255));
-			else if (off < 0.45f) { int hw = Math.round((X1 - X0) / 2f * (1 - (off - 0.3f) / 0.15f)); g.fill(cx - hw - 1, cy - 1, cx + hw + 2, cy + 2, argb(0xFFFFFF, 255)); }
-			else if (off < POWER_OFF) g.fill(cx - 1, cy - 1, cx + 2, cy + 2, argb(0xFFFFFF, (int) (255 * (1 - (off - 0.45f) / 0.1f))));
+			if (off < 0.3f) QuadBatch.fill(g, X0, cy, X1, cy + 1, argb(0xFFFFFF, 255));
+			else if (off < 0.45f) { int hw = Math.round((X1 - X0) / 2f * (1 - (off - 0.3f) / 0.15f)); QuadBatch.fill(g, cx - hw - 1, cy - 1, cx + hw + 2, cy + 2, argb(0xFFFFFF, 255)); }
+			else if (off < POWER_OFF) QuadBatch.fill(g, cx - 1, cy - 1, cx + 2, cy + 2, argb(0xFFFFFF, (int) (255 * (1 - (off - 0.45f) / 0.1f))));
 		} else {
 			// pale white wash fading out, a few bright/dim flickers, colour fringe on the outline
-			if (a >= ON && a < ON + 0.3f) g.fill(X0, Y0, X1, Y1, argb(0xFFFFFF, (int) (55 * (1 - (a - ON) / 0.3f))));
+			if (a >= ON && a < ON + 0.3f) QuadBatch.fill(g, X0, Y0, X1, Y1, argb(0xFFFFFF, (int) (55 * (1 - (a - ON) / 0.3f))));
 			float ph = e.ordinal() * 0.037f;
 			for (float ft : new float[]{0.06f + ph, 0.16f + ph, 0.27f + ph * 2}) {
 				float d = a - ON - ft;
-				if (d >= 0 && d < 0.035f) g.fill(X0, Y0, X1, Y1, argb(0x000000, 95));
-				else if (d >= 0.035f && d < 0.06f) g.fill(X0, Y0, X1, Y1, argb(0xFFFFFF, 25));
+				if (d >= 0 && d < 0.035f) QuadBatch.fill(g, X0, Y0, X1, Y1, argb(0x000000, 95));
+				else if (d >= 0.035f && d < 0.06f) QuadBatch.fill(g, X0, Y0, X1, Y1, argb(0xFFFFFF, 25));
 			}
 			if (a >= LINE && a < LINE + 0.6f) {
 				int fa = (int) (150 * (1 - (a - LINE) / 0.6f));
-				g.fill(X0 - 1, Y0, X0, Y1, argb(rgb(255, 40, 60), fa));
-				g.fill(X1, Y0, X1 + 1, Y1, argb(rgb(60, 120, 255), fa));
+				QuadBatch.fill(g, X0 - 1, Y0, X0, Y1, argb(rgb(255, 40, 60), fa));
+				QuadBatch.fill(g, X1, Y0, X1 + 1, Y1, argb(rgb(60, 120, 255), fa));
 			}
 		}
 		p.popMatrix();
@@ -256,8 +256,8 @@ public final class Boot {
 			if (t >= fadeStart) Draw.swellX = -60 + (physW + 120) * outCubic((t - fadeStart) / (end - fadeStart));
 			float fade = fade(t);
 			int gw = gg.guiWidth(), gh = gg.guiHeight();
-			gg.fill(0, 0, gw, gh, argb(rgb(38, 40, 46), (int) (184 * fade)));
-			for (int y = 0; y < gh; y += 2) gg.fill(0, y, gw, y + 1, argb(0x000000, (int) (33 * fade)));
+			QuadBatch.fill(gg, 0, 0, gw, gh, argb(rgb(38, 40, 46), (int) (184 * fade)));
+			for (int y = 0; y < gh; y += 2) QuadBatch.fill(gg, 0, y, gw, y + 1, argb(0x000000, (int) (33 * fade)));
 		} else {
 			// quick: traces come on with each element's contents
 		}
@@ -385,7 +385,7 @@ public final class Boot {
 		return x + font.width(s) * k;
 	}
 
-	private static void gfill(int x0, int y0, int x1, int y1, int col, int alpha) { g.fill(x0, y0, x1, y1, argb(col, alpha)); }
+	private static void gfill(int x0, int y0, int x1, int y1, int col, int alpha) { QuadBatch.fill(g, x0, y0, x1, y1, argb(col, alpha)); }
 
 	/** Text at physical (x, y) with a crisp 1px shadow. Pose must be identity / G. */
 	private static void physText(String s, int x, int y, int k, int rgb, int a, boolean shadow) {
@@ -413,9 +413,9 @@ public final class Boot {
 			float k = outCubic(Math.max(0, (d - i * 0.015f)) / 0.3f);
 			int x = Math.round(fx + (tx - fx) * k), y = Math.round(fy + (ty - fy) * k);
 			if (i == 0) {
-				g.fill(x - 3, y - 3, x + 4, y + 4, argb(CY, 90));
-				g.fill(x - 1, y - 1, x + 2, y + 2, argb(mix(0xFFFFFF, CY, 0.2f), 255));
-			} else g.fill(x - 1, y - 1, x + 1, y + 1, argb(CY, 200 - i * 32));
+				QuadBatch.fill(g, x - 3, y - 3, x + 4, y + 4, argb(CY, 90));
+				QuadBatch.fill(g, x - 1, y - 1, x + 2, y + 2, argb(mix(0xFFFFFF, CY, 0.2f), 255));
+			} else QuadBatch.fill(g, x - 1, y - 1, x + 1, y + 1, argb(CY, 200 - i * 32));
 		}
 	}
 

@@ -29,7 +29,23 @@ public final class ItemName {
 	static boolean editing() { return Minecraft.getInstance().gui.screen() instanceof EditScreen; }
 
 	/** Same component vanilla builds: hover name in the rarity color, italic when renamed. */
+	// name() and dominantColor() are asked for several times per frame while the popup shows; the result for the same
+	// stack is reused within a game tick.
+	private static ItemStack nameStack;
+	private static long nameTick = Long.MIN_VALUE;
+	private static Component nameValue;
+	private static Component domFor;
+	private static int domValue;
+
 	static Component name(ItemStack st) {
+		if (st == nameStack && nameTick == SenkoUi.ticks) return nameValue;
+		nameValue = buildName(st);
+		nameStack = st;
+		nameTick = SenkoUi.ticks;
+		return nameValue;
+	}
+
+	private static Component buildName(ItemStack st) {
 		MutableComponent c = Component.empty().append(st.getHoverName()).withStyle(st.getRarity().color());
 		if (st.has(DataComponents.CUSTOM_NAME)) c.withStyle(ChatFormatting.ITALIC);
 		return clean(c);
@@ -121,6 +137,13 @@ public final class ItemName {
 
 	/** Dominant (most characters) color of the styled name; white for plain common items. */
 	static int dominantColor(Component c) {
+		if (c == domFor) return domValue;
+		domValue = countColors(c);
+		domFor = c;
+		return domValue;
+	}
+
+	private static int countColors(Component c) {
 		Map<Integer, Integer> count = new HashMap<>();
 		c.visit((FormattedText.StyledContentConsumer<Void>) (style, text) -> {
 			TextColor tc = style.getColor();

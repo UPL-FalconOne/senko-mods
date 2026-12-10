@@ -22,6 +22,8 @@ public class SenkoUi implements ClientModInitializer {
 	public static final Logger LOG = LoggerFactory.getLogger("Senko UI");
 
 	public static KeyMapping swapKey, editKey;
+	/** Client ticks since start (20 per second): lets per-frame code refresh a cached value at most once per tick. */
+	public static long ticks;
 
 	public static Identifier id(String path) { return Identifier.fromNamespaceAndPath(MOD_ID, path); }
 
@@ -35,6 +37,7 @@ public class SenkoUi implements ClientModInitializer {
 		editKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.senkohud.edit", InputConstants.Type.KEYBOARD, 296 /* F7 */, cat));
 
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			ticks++;
 			while (swapKey.consumeClick()) Swap.swap(mc);
 			while (editKey.consumeClick()) if (mc.gui.screen() == null && mc.player != null) mc.gui.setScreen(new EditScreen());
 			TargetTracker.tick(mc);

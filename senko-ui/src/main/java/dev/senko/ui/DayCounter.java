@@ -23,13 +23,24 @@ public final class DayCounter {
 	static final String[] SUN_MASK = {"....X....", ".X..X..X.", "..XXXXX..", "..XXXXX..", "XXXXXXXXX", "..XXXXX..", "..XXXXX..", ".X..X..X.", "....X...."};
 	static final String[] MOON_MASK = {"...XXXX..", ".XXXX....", ".XXX.....", "XXX......", "XXX......", "XXX......", ".XXX.....", ".XXXX....", "...XXXX.."};
 
+	// The day text and the clock change at most once per in-game minute, so they are formatted only when they change.
+	private static long cachedDay = Long.MIN_VALUE;
+	private static String cachedDayText = "";
+	private static int cachedClockKey = Integer.MIN_VALUE;
+	private static String cachedClock = "";
+
 	record Time(long day, int ticks) {
 		boolean night() { return ticks >= 12542 && ticks <= 23460; }
 		float frac() { return ticks / 24000f; }
-		String dayText() { return String.format(Locale.ROOT, "DAY %,d", day); }
+		String dayText() {
+			if (day != cachedDay) { cachedDay = day; cachedDayText = String.format(Locale.ROOT, "DAY %,d", day); }
+			return cachedDayText;
+		}
 		String clock() {
 			int t = (ticks + 6000) % 24000;           // 0 ticks = 06:00
-			return String.format(Locale.ROOT, "%02d:%02d", t / 1000, (t % 1000) * 60 / 1000);
+			int h = t / 1000, m = (t % 1000) * 60 / 1000, key = h * 60 + m;
+			if (key != cachedClockKey) { cachedClockKey = key; cachedClock = String.format(Locale.ROOT, "%02d:%02d", h, m); }
+			return cachedClock;
 		}
 	}
 
@@ -56,15 +67,27 @@ public final class DayCounter {
 	}
 
 	/** Content width in local px for the element's current scale (the strip hugs its content). */
+	// width() runs several times per frame (the layout asks for it); it only changes with the scale or the day text.
+	// (also re-measured once per game tick, so a resource-pack font change shows up right away)
+	private static float widthPhysPer = Float.NaN, widthValue;
+	private static String widthDayText;
+	private static long widthTick = Long.MIN_VALUE;
+
 	public static float width() {
 		float s = Config.get().day.scale;
 		float physPer = s / 3f * G();
+		String dayText = time().dayText();
+		if (physPer == widthPhysPer && dayText == widthDayText && widthTick == SenkoUi.ticks) return widthValue;
 		int[] z = sizes(physPer);
 		var font = Minecraft.getInstance().font;
 		float icon = (9 * z[2] + 2) / physPer;
-		float day = font.width(time().dayText()) * z[0] / physPer;
+		float day = font.width(dayText) * z[0] / physPer;
 		float clock = font.width("00:00") * z[1] / physPer;
-		return Math.round(PAD + icon + GAP_ICON + day + GAP_CLOCK + clock + PAD);
+		widthPhysPer = physPer;
+		widthDayText = dayText;
+		widthTick = SenkoUi.ticks;
+		widthValue = Math.round(PAD + icon + GAP_ICON + day + GAP_CLOCK + clock + PAD);
+		return widthValue;
 	}
 
 	static void draw() {
@@ -101,7 +124,7 @@ public final class DayCounter {
 		p.pushMatrix();
 		p.identity();
 		p.scale(1f / G);
-		if (Draw.iconPhase == 1) g.fill(iconX, iconTop, iconX + iconH, iconTop + iconH, argb(col, 200));
+		if (Draw.iconPhase == 1) QuadBatch.fill(g, iconX, iconTop, iconX + iconH, iconTop + iconH, argb(col, 200));
 		else if (Draw.iconPhase == 2) icon(t.night() ? MOON_MASK : SUN_MASK, iconX, iconTop, m, col);
 		p.popMatrix();
 
@@ -143,27 +166,34 @@ public final class DayCounter {
 	 * 9x9 hardcore-style pixel icon in physical px: soft glow, 1px dark outline, then the mask with automatic
 	 * shading (lighter on lit top/left edges, darker on bottom/right edges). Total size 9m + 2.
 	 */
-	private static void icon(String[] mask, int x0, int y0, int m, int col) {
-		int ox = x0 + 1, oy = y0 + 1;                    // mask origin inside the 1px outline
+	private static final boolean[][] SUN_ON = cells(SUN_MASK), MOON_ON = cells(MOON_MASK);
+
+	private static boolean[][] cells(String[] mask) {
 		boolean[][] on = new boolean[9][9];
 		for (int y = 0; y < 9; y++) for (int x = 0; x < 9; x++) on[y][x] = mask[y].charAt(x) == 'X';
+		return on;
+	}
+
+	private static void icon(String[] mask, int x0, int y0, int m, int col) {
+		int ox = x0 + 1, oy = y0 + 1;                    // mask origin inside the 1px outline
+		boolean[][] on = mask == SUN_MASK ? SUN_ON : MOON_ON;
 		// glow: the mask inflated by 1-2 cells at low alpha
 		for (int gr = 2; gr >= 1; gr--) {
 			int a = gr == 2 ? 22 : 38;
 			for (int y = 0; y < 9; y++) for (int x = 0; x < 9; x++) if (on[y][x]) {
 				int e = gr * Math.max(1, m / 2 + 1);
-				g.fill(ox + x * m - e, oy + y * m - e, ox + (x + 1) * m + e, oy + (y + 1) * m + e, argb(col, a));
+				QuadBatch.fill(g, ox + x * m - e, oy + y * m - e, ox + (x + 1) * m + e, oy + (y + 1) * m + e, argb(col, a));
 			}
 		}
 		// outline: every lit cell's square grown by 1 physical px, in dark
 		for (int y = 0; y < 9; y++) for (int x = 0; x < 9; x++) if (on[y][x])
-			g.fill(ox + x * m - 1, oy + y * m - 1, ox + (x + 1) * m + 1, oy + (y + 1) * m + 1, argb(OUTLINE, 235));
+			QuadBatch.fill(g, ox + x * m - 1, oy + y * m - 1, ox + (x + 1) * m + 1, oy + (y + 1) * m + 1, argb(OUTLINE, 235));
 		int hi = mix(col, 0xFFFFFF, 0.35f), lo = mix(col, 0, 0.28f);
 		for (int y = 0; y < 9; y++) for (int x = 0; x < 9; x++) if (on[y][x]) {
 			boolean top = y == 0 || !on[y - 1][x], left = x == 0 || !on[y][x - 1];
 			boolean bot = y == 8 || !on[y + 1][x], rgt = x == 8 || !on[y][x + 1];
 			int cc = (top || left) && !(bot || rgt) ? hi : (bot || rgt) && !(top || left) ? lo : col;
-			g.fill(ox + x * m, oy + y * m, ox + (x + 1) * m, oy + (y + 1) * m, argb(cc, 255));
+			QuadBatch.fill(g, ox + x * m, oy + y * m, ox + (x + 1) * m, oy + (y + 1) * m, argb(cc, 255));
 		}
 	}
 
