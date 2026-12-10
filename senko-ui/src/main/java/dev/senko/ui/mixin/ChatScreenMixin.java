@@ -26,7 +26,7 @@ public abstract class ChatScreenMixin extends Screen {
 	private void senkoui$prompt(CallbackInfo ci) { ChatHud.placeInput(input); }
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void senkoui$follow(GuiGraphicsExtractor g, int mx, int my, float a, CallbackInfo ci) { ChatHud.placeInput(input); }
+	private void senkoui$follow(GuiGraphicsExtractor g, CallbackInfo ci) { ChatHud.placeInput(input); }
 
 	@WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V", ordinal = 0))
 	private void senkoui$inputBar(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int color, Operation<Void> op) {

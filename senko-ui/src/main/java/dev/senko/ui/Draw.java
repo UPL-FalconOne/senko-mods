@@ -2,7 +2,7 @@ package dev.senko.ui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
@@ -373,10 +373,10 @@ public final class Draw {
 		int x = Math.round(cx - 11), y = Math.round(cy - 11);
 		if (iconPhase == 1) { rect(x + 2, y + 2, x + 20, y + 20, argb(col, 200)); return; }
 		Identifier white = tex(kind + "_white");
-		g.blit(RenderPipelines.GUI_TEXTURED, white, x - 4, y - 4, 0, 0, 30, 30, 11, 11, 11, 11, argb(col, 40));
-		g.blit(RenderPipelines.GUI_TEXTURED, white, x - 2, y - 2, 0, 0, 26, 26, 11, 11, 11, 11, argb(col, 45));
-		if (tinted) g.blit(RenderPipelines.GUI_TEXTURED, white, x, y, 0, 0, 22, 22, 11, 11, 11, 11, argb(col, 255));
-		else g.blit(RenderPipelines.GUI_TEXTURED, tex(kind), x, y, 0, 0, 22, 22, 11, 11, 11, 11, argb(0xFFFFFF, 255));
+		g.blit(GuiPipeline.TEXTURED, white, x - 4, y - 4, 0, 0, 30, 30, 11, 11, 11, 11, argb(col, 40));
+		g.blit(GuiPipeline.TEXTURED, white, x - 2, y - 2, 0, 0, 26, 26, 11, 11, 11, 11, argb(col, 45));
+		if (tinted) g.blit(GuiPipeline.TEXTURED, white, x, y, 0, 0, 22, 22, 11, 11, 11, 11, argb(col, 255));
+		else g.blit(GuiPipeline.TEXTURED, tex(kind), x, y, 0, 0, 22, 22, 11, 11, 11, 11, argb(0xFFFFFF, 255));
 	}
 
 	// ---- text ----

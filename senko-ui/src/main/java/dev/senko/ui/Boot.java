@@ -114,7 +114,7 @@ public final class Boot {
 	}
 
 	private static void play(Minecraft mc, float pitch) {
-		mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BIT.value(), pitch, 0.35f));
+		mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BIT, pitch, 0.35f));
 	}
 
 	// ------------------------------------------------------------------ per element

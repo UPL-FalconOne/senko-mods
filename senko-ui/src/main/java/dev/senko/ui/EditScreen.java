@@ -74,7 +74,7 @@ public class EditScreen extends Screen {
 	@Override public boolean isPauseScreen() { return false; }
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float pt) {
+	public void extractBackground(GuiGraphicsExtractor g) {
 		g.fill(0, 0, g.guiWidth(), g.guiHeight(), 0xA0050812);
 	}
 
@@ -89,8 +89,9 @@ public class EditScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
-		super.extractRenderState(g, mx, my, pt);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
+		int mx = g.mouseX(), my = g.mouseY();
 		float W = width * 3f, H = height * 3f;
 		Matrix3x2fStack pose = g.pose();
 		if (Config.get().editGrid) {
