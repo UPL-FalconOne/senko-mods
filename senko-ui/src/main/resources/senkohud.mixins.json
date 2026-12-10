@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "dev.senko.hud.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "client": ["HudAccessor", "GameModeAccessor", "ChatAccessor", "ChatComponentMixin", "ChatLineMixin", "ChatScreenMixin", "CommandSuggestionsMixin"],
-  "injectors": { "defaultRequire": 1 }
-}
