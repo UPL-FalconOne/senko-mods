@@ -24,7 +24,9 @@ public final class MinimapFrame {
 	private static int mx = -1, my, mw, margin;
 	private static boolean circle;
 	private static long seenMs;
-	private static String lastLog = "";
+	/** The inputs and results last logged; the log line is only built when one of them changes. */
+	private static final int[] lastLogged = new int[12];
+	private static double lastLoggedF = Double.NaN;
 
 	static final float PAD = 15;        // design px: glass ring beyond Xaero's own frame margin
 	static final int STEEL = rgb(150, 165, 190), DIM_CY = mix(CY, 0x000000, 0.3f);
@@ -51,9 +53,13 @@ public final class MinimapFrame {
 		margin = (int) Math.round(m * f);
 		circle = isCircle;
 		seenMs = System.currentTimeMillis();
-		String log = "box " + x + "," + y + " " + w + "x" + h + " (screen " + screenW + ", x" + String.format("%.2f", f) + "), size " + size
-				+ ", shape " + (isCircle ? "circle" : "square") + " -> map px " + mx + "," + my + " " + mw + ", margin " + margin;
-		if (!log.equals(lastLog)) { lastLog = log; SenkoUi.LOG.info("Minimap frame: {}", log); }
+		int[] now = {x, y, w, h, screenW, size, isCircle ? 1 : 0, mx, my, mw, margin, 1};
+		if (!java.util.Arrays.equals(now, lastLogged) || Math.abs(f - lastLoggedF) >= 0.005) {
+			System.arraycopy(now, 0, lastLogged, 0, now.length);
+			lastLoggedF = f;
+			SenkoUi.LOG.info("Minimap frame: {}", "box " + x + "," + y + " " + w + "x" + h + " (screen " + screenW + ", x" + String.format("%.2f", f) + "), size " + size
+					+ ", shape " + (isCircle ? "circle" : "square") + " -> map px " + mx + "," + my + " " + mw + ", margin " + margin);
+		}
 	}
 
 	private static float d(int phys) { return phys / (float) Boot.guiScale() * 3f; }
@@ -103,10 +109,15 @@ public final class MinimapFrame {
 		float W = gg.guiWidth() * 3f, H = gg.guiHeight() * 3f;
 		boolean boot = Boot.active();
 		if (boot && !Boot.visible(Layout.El.MINIMAP)) return;
+		Prof.push("senkoui");
+		Prof.push("minimap");
 		try {
 			if (!boot || Boot.pre(Layout.El.MINIMAP, W, H)) frame(gg, mc, northLocked);
 		} finally {
 			if (boot) Boot.post(Layout.El.MINIMAP, W, H);
+			QuadBatch.flush();
+			Prof.pop();
+			Prof.pop();
 		}
 	}
 
@@ -128,9 +139,9 @@ public final class MinimapFrame {
 			float cx = mx + mw / 2f, cy = my + mw / 2f, r = mw / 2f;
 			for (int y = Y0; y < Y1; y++) {
 				int L = sh.left(y), R = sh.right(y);
-				if (y < by0 || y >= by1) { gg.fill(L, y, R, y + 1, glass); continue; }
-				if (bx0 > L) gg.fill(L, y, bx0, y + 1, glass);
-				if (R > bx1) gg.fill(bx1, y, R, y + 1, glass);
+				if (y < by0 || y >= by1) { QuadBatch.fill(gg, L, y, R, y + 1, glass); continue; }
+				if (bx0 > L) QuadBatch.fill(gg, L, y, bx0, y + 1, glass);
+				if (R > bx1) QuadBatch.fill(gg, bx1, y, R, y + 1, glass);
 				int a = -1, b = -1;
 				if (y >= my && y < my + mw) {
 					if (circle) {
@@ -139,18 +150,18 @@ public final class MinimapFrame {
 						if (half > 0.5f) { a = Math.round(cx - half); b = Math.round(cx + half); }
 					} else { a = mx; b = mx + mw; }
 				}
-				if (a < 0) gg.fill(Math.max(L, bx0), y, Math.min(R, bx1), y + 1, solid);
+				if (a < 0) QuadBatch.fill(gg, Math.max(L, bx0), y, Math.min(R, bx1), y + 1, solid);
 				else {
-					gg.fill(Math.max(L, bx0), y, a, y + 1, solid);
-					gg.fill(b, y, Math.min(R, bx1), y + 1, solid);
-					gg.fill(a - 1, y, a, y + 1, argb(CY, 90));            // 1px rim touching the map
-					gg.fill(b, y, b + 1, y + 1, argb(CY, 90));
+					QuadBatch.fill(gg, Math.max(L, bx0), y, a, y + 1, solid);
+					QuadBatch.fill(gg, b, y, Math.min(R, bx1), y + 1, solid);
+					QuadBatch.fill(gg, a - 1, y, a, y + 1, argb(CY, 90));            // 1px rim touching the map
+					QuadBatch.fill(gg, b, y, b + 1, y + 1, argb(CY, 90));
 				}
 			}
-			if (!circle) { gg.fill(mx - 1, my - 1, mx + mw + 1, my, argb(CY, 90)); gg.fill(mx - 1, my + mw, mx + mw + 1, my + mw + 1, argb(CY, 90)); }
+			if (!circle) { QuadBatch.fill(gg, mx - 1, my - 1, mx + mw + 1, my, argb(CY, 90)); QuadBatch.fill(gg, mx - 1, my + mw, mx + mw + 1, my + mw + 1, argb(CY, 90)); }
 			// label strip: separator, scanlines, frame lines
 			int stripTop = my + mw + stripTop(G), stripBot = my + mw + stripBottom(G);
-			for (int y = stripTop + G; y < Y1 - lw; y += 2 * G) gg.fill(sh.left(y), y, sh.right(y), y + 1, argb(0xFFFFFF, 15));
+			for (int y = stripTop + G; y < Y1 - lw; y += 2 * G) QuadBatch.fill(gg, sh.left(y), y, sh.right(y), y + 1, argb(0xFFFFFF, 15));
 			Draw.edge(sh, true, lw, CY);
 			Draw.edge(sh, false, lw, MG);
 			if (Draw.hideContent) return;
@@ -171,7 +182,7 @@ public final class MinimapFrame {
 				int px = (int) Math.round(cx + sx * t), py = (int) Math.round(cy + sy * t);
 				int tw = font.width(L[i]) * lk;
 				int bw = tw / 2 + G;
-				gg.fill(px - bw, py - ch, px - bw + 2 * bw, py - ch + 2 * ch, argb(DARK, 235));
+				QuadBatch.fill(gg, px - bw, py - ch, px - bw + 2 * bw, py - ch + 2 * ch, argb(DARK, 235));
 				InfoPanel.text(L[i], px - tw / 2, py - ch + G, lk, i == 0 ? CY : STEEL);
 			}
 		} finally {

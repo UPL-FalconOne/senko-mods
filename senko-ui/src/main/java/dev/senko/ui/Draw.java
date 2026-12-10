@@ -64,7 +64,7 @@ public final class Draw {
 	/** Item icon at 0,0 (16x16) in the current pose, honoring the boot icon phase. */
 	public static void item(net.minecraft.world.item.ItemStack st) {
 		if (hideContent || iconPhase == 0) return;
-		if (iconPhase == 1) { g.fill(1, 1, 15, 15, argb(CY, 200)); return; }
+		if (iconPhase == 1) { QuadBatch.fill(g, 1, 1, 15, 15, argb(CY, 200)); return; }
 		g.item(st, 0, 0);
 	}
 
@@ -104,7 +104,7 @@ public final class Draw {
 		p.pushMatrix();
 		p.identity();
 		p.scale(1f / G);
-		g.fill(X0, Y0, X1, Y1, argb);
+		QuadBatch.fill(g, X0, Y0, X1, Y1, argb);
 		p.popMatrix();
 	}
 
@@ -133,7 +133,7 @@ public final class Draw {
 		p.pushMatrix();
 		p.translate(Math.round(xl), y + 1);
 		p.rotate((float) (-Math.PI / 2));
-		g.fillGradient(0, 0, 1, len, cl, cr);
+		QuadBatch.fillGradient(g, 0, 0, 1, len, cl, cr);
 		p.popMatrix();
 	}
 
@@ -234,11 +234,11 @@ public final class Draw {
 		p.identity();
 		p.scale(1f / G);
 		// glass
-		g.fill(X0, Y0 + C, X1, Y1 - C, argb(DARK, fillA));
-		for (int y = Y0; y < Y0 + C; y++) g.fill(sh.left(y), y, sh.right(y), y + 1, argb(DARK, fillA));
-		for (int y = Y1 - C; y < Y1; y++) g.fill(sh.left(y), y, sh.right(y), y + 1, argb(DARK, fillA));
+		QuadBatch.fill(g, X0, Y0 + C, X1, Y1 - C, argb(DARK, fillA));
+		for (int y = Y0; y < Y0 + C; y++) QuadBatch.fill(g, sh.left(y), y, sh.right(y), y + 1, argb(DARK, fillA));
+		for (int y = Y1 - C; y < Y1; y++) QuadBatch.fill(g, sh.left(y), y, sh.right(y), y + 1, argb(DARK, fillA));
 		// scanlines: one faint white row every other GUI px
-		for (int y = Y0 + lw + G; y < Y1 - lw; y += 2 * G) g.fill(sh.left(y), y, sh.right(y), y + 1, argb(0xFFFFFF, 15));
+		for (int y = Y0 + lw + G; y < Y1 - lw; y += 2 * G) QuadBatch.fill(g, sh.left(y), y, sh.right(y), y + 1, argb(0xFFFFFF, 15));
 		// circuit traces (tall strips only)
 		if (Y1 - Y0 >= 90 * physPer && topCol != -1 && !noTraces) {
 			traces(sh, seed, Math.max(2, Math.round(6 * physPer)), G, physPer, topCol, limit);
@@ -269,20 +269,20 @@ public final class Draw {
 		for (int k = 3; k >= 1; k--) {
 			int c = argb(col, ga[k - 1]);
 			if (top) {
-				g.fill(X0, Y0 - k, X1 - C + k, Y0 - k + 1, c);                     // outside
-				g.fill(X0, Y0 + lw - 1 + k, X1 - C, Y0 + lw + k, c);               // inside
+				QuadBatch.fill(g, X0, Y0 - k, X1 - C + k, Y0 - k + 1, c);                     // outside
+				QuadBatch.fill(g, X0, Y0 + lw - 1 + k, X1 - C, Y0 + lw + k, c);               // inside
 				for (int i = 0; i <= C; i++) {
 					int x = X1 - C + i, y = Y0 + i;
-					g.fill(x - 1 + k, y, x + k, y + 1, c);
-					if (x - lw - k >= X0) g.fill(x - lw - k, y, x - lw - k + 1, y + 1, c);
+					QuadBatch.fill(g, x - 1 + k, y, x + k, y + 1, c);
+					if (x - lw - k >= X0) QuadBatch.fill(g, x - lw - k, y, x - lw - k + 1, y + 1, c);
 				}
 			} else {
-				g.fill(X0 + C - k, Y1 - 1 + k, X1, Y1 + k, c);
-				g.fill(X0 + C, Y1 - lw - k, X1, Y1 - lw - k + 1, c);
+				QuadBatch.fill(g, X0 + C - k, Y1 - 1 + k, X1, Y1 + k, c);
+				QuadBatch.fill(g, X0 + C, Y1 - lw - k, X1, Y1 - lw - k + 1, c);
 				for (int i = 0; i <= C; i++) {
 					int y = Y1 - 1 - i, x = X0 + Math.max(0, C - i);
-					g.fill(x - k, y, x - k + 1, y + 1, c);
-					if (x + lw - 1 + k < X1) g.fill(x + lw - 1 + k, y, x + lw + k, y + 1, c);
+					QuadBatch.fill(g, x - k, y, x - k + 1, y + 1, c);
+					if (x + lw - 1 + k < X1) QuadBatch.fill(g, x + lw - 1 + k, y, x + lw + k, y + 1, c);
 				}
 			}
 		}
@@ -293,15 +293,15 @@ public final class Draw {
 				int x = sxx + dx;
 				if (x < X0 || x >= X1 - C) continue;
 				int a = Math.round(190 * (1 - Math.abs(dx) / 37f));
-				g.fill(x, Y0 - 2, x + 1, Y0 + lw + 2, argb(mix(col, 0xFFFFFF, 0.6f), a));
+				QuadBatch.fill(g, x, Y0 - 2, x + 1, Y0 + lw + 2, argb(mix(col, 0xFFFFFF, 0.6f), a));
 			}
 		}
 		if (top) {
-			g.fill(X0, Y0, X1 - C, Y0 + lw, c);
-			for (int i = 0; i <= C; i++) { int x = X1 - C + i, y = Y0 + i; g.fill(Math.max(X0, x - lw), y, x, y + 1, c); }
+			QuadBatch.fill(g, X0, Y0, X1 - C, Y0 + lw, c);
+			for (int i = 0; i <= C; i++) { int x = X1 - C + i, y = Y0 + i; QuadBatch.fill(g, Math.max(X0, x - lw), y, x, y + 1, c); }
 		} else {
-			g.fill(X0 + C, Y1 - lw, X1, Y1, c);
-			for (int i = 0; i <= C; i++) { int y = Y1 - 1 - i, x = X0 + Math.max(0, C - i); g.fill(x, y, Math.min(X1, x + lw), y + 1, c); }
+			QuadBatch.fill(g, X0 + C, Y1 - lw, X1, Y1, c);
+			for (int i = 0; i <= C; i++) { int y = Y1 - 1 - i, x = X0 + Math.max(0, C - i); QuadBatch.fill(g, x, y, Math.min(X1, x + lw), y + 1, c); }
 		}
 	}
 
@@ -310,13 +310,19 @@ public final class Draw {
 	 * seed and the strip size only (no jitter); a trace is kept only if every point is inside the glass with the inset
 	 * (the shape is convex, so checking the corner points of each segment is enough).
 	 */
-	private static void traces(Shape s, int seed, int in, int G, float physPer, int col, int limitX) {
+	/** Trace layout key: everything the layout depends on (it never depends on time or colour). */
+	private record TraceKey(int X0, int Y0, int X1, int Y1, int C, int seed, int in, int G, float physPer, int limitX) {}
+	private static final java.util.Map<TraceKey, int[][]> TRACE_CACHE = new java.util.HashMap<>();
+
+	/** The accepted traces {sx, sy, ax, bx, by, ex, D, across} for this strip; worked out once per strip size/position. */
+	private static int[][] traceLayout(Shape s, int seed, int in, int G, float physPer, int limitX) {
+		TraceKey key = new TraceKey(s.X0, s.Y0, s.X1, s.Y1, s.C, seed, in, G, physPer, limitX);
+		int[][] cached = TRACE_CACHE.get(key);
+		if (cached != null) return cached;
 		java.util.Random r = new java.util.Random(seed * 7919L + 17);
 		int w = s.X1 - s.X0, h = s.Y1 - s.Y0, v = Math.max(2, G);
-		double t = System.currentTimeMillis() / 4000.0 * Math.PI * 2;
-		int a = (int) Math.round(255 * (0.32 + 0.16 * (0.5 + 0.5 * Math.sin(t))));   // 32% -> 48%
-		int gl = argb(col, 31), via = argb(col, 153);                                  // glow ~12%, vias ~60%
 		int want = Math.max(2, Math.min(5, w * h / 9000)), made = 0;
+		java.util.List<int[]> out = new java.util.ArrayList<>();
 		for (int tries = 0; tries < 80 && made < want; tries++) {
 			int D = Math.round((18 + r.nextFloat() * 6) * physPer);                    // drop: 6-8 GUI px, always down
 			int across = Math.max(1, Math.round(D * 4f / 7f));                         // ~60 deg from horizontal
@@ -329,34 +335,49 @@ public final class Draw {
 			if (!s.inside(sx - v, sy - v, m - v) || !s.inside(sx - v, sy + v, m - v) || !s.inside(ax + 1, sy - 1, m - v)
 					|| !s.inside(bx + 1, by + 1, m - v) || !s.inside(ex + v, by - v, m - v) || !s.inside(ex + v, by + v, m - v)
 					|| ex + v > limitX) continue;
+			out.add(new int[]{sx, sy, ax, bx, by, ex, D, across});
+			made++;
+		}
+		int[][] layout = out.toArray(new int[0][]);
+		if (TRACE_CACHE.size() > 256) TRACE_CACHE.clear();    // moving / resizing strips in F7 makes new keys
+		TRACE_CACHE.put(key, layout);
+		return layout;
+	}
+
+	private static void traces(Shape s, int seed, int in, int G, float physPer, int col, int limitX) {
+		int v = Math.max(2, G);
+		double t = System.currentTimeMillis() / 4000.0 * Math.PI * 2;
+		int a = (int) Math.round(255 * (0.32 + 0.16 * (0.5 + 0.5 * Math.sin(t))));   // 32% -> 48%
+		int gl = argb(col, 31), via = argb(col, 153);                                  // glow ~12%, vias ~60%
+		for (int[] tr : traceLayout(s, seed, in, G, physPer, limitX)) {
+			int sx = tr[0], sy = tr[1], ax = tr[2], bx = tr[3], by = tr[4], ex = tr[5], D = tr[6], across = tr[7];
 			int c = argb(col, a);
 			int R = Float.isNaN(traceReveal) ? Integer.MAX_VALUE : Math.round(traceReveal);
-			if (R < sx) { made++; continue; }
+			if (R < sx) continue;
 			// glow 1px either side, then the line (clipped at the boot reveal edge)
 			hfill(sx, ax, sy - 1, gl, R); hfill(sx, ax, sy + 1, gl, R);
 			hfill(bx, ex, by - 1, gl, R); hfill(bx, ex, by + 1, gl, R);
 			for (int y = 0; y <= D; y++) {
 				int x = ax + Math.round(y * across / (float) D);
-				if (x + 2 <= R) { g.fill(x - 1, sy + y, x, sy + y + 1, gl); g.fill(x + 1, sy + y, x + 2, sy + y + 1, gl); }
+				if (x + 2 <= R) { QuadBatch.fill(g, x - 1, sy + y, x, sy + y + 1, gl); QuadBatch.fill(g, x + 1, sy + y, x + 2, sy + y + 1, gl); }
 			}
 			hfill(sx, ax, sy, c, R);
-			for (int y = 0; y <= D; y++) { int x = ax + Math.round(y * across / (float) D); if (x < R) g.fill(x, sy + y, x + 1, sy + y + 1, c); }
+			for (int y = 0; y <= D; y++) { int x = ax + Math.round(y * across / (float) D); if (x < R) QuadBatch.fill(g, x, sy + y, x + 1, sy + y + 1, c); }
 			hfill(bx, ex, by, c, R);
-			g.fill(sx - v / 2, sy - v / 2, sx - v / 2 + v, sy - v / 2 + v, via);
-			if (ex <= R) g.fill(ex - v / 2, by - v / 2, ex - v / 2 + v, by - v / 2 + v, via);
+			QuadBatch.fill(g, sx - v / 2, sy - v / 2, sx - v / 2 + v, sy - v / 2 + v, via);
+			if (ex <= R) QuadBatch.fill(g, ex - v / 2, by - v / 2, ex - v / 2 + v, by - v / 2 + v, via);
 			// bright leading edge while the reveal sweeps through this trace
 			if (R != Integer.MAX_VALUE && R < ex + v) {
 				int hy = R <= ax ? sy : R >= bx ? by : sy + Math.round((R - ax) * D / (float) across);
-				g.fill(R - 1, hy - 1, R + 2, hy + 2, argb(0xFFFFFF, 230));
-				g.fill(R - 2, hy - 2, R + 3, hy + 3, argb(col, 90));
+				QuadBatch.fill(g, R - 1, hy - 1, R + 2, hy + 2, argb(0xFFFFFF, 230));
+				QuadBatch.fill(g, R - 2, hy - 2, R + 3, hy + 3, argb(col, 90));
 			}
-			made++;
 		}
 	}
 
 	private static void hfill(int x0, int x1, int y, int c, int R) {
 		int e = Math.min(x1, R);
-		if (e > x0) g.fill(x0, y, e, y + 1, c);
+		if (e > x0) QuadBatch.fill(g, x0, y, e, y + 1, c);
 	}
 
 	// ---- icons ----
@@ -492,7 +513,7 @@ public final class Draw {
 			int o = pass == 0 ? k : 0, col = argb(pass == 0 ? shadow : rgb, 255);
 			for (int r = 0; r < rows.length; r++)
 				for (int c = 0; c < cols; c++)
-					if (rows[r].charAt(c) == 'X') g.fill(X + c * k + o, Y + r * k + o, X + (c + 1) * k + o, Y + (r + 1) * k + o, col);
+					if (rows[r].charAt(c) == 'X') QuadBatch.fill(g, X + c * k + o, Y + r * k + o, X + (c + 1) * k + o, Y + (r + 1) * k + o, col);
 		}
 		p.popMatrix();
 	}

@@ -13,7 +13,9 @@ public final class Layout {
 		LOOK_AT(200, LookAt.H, "LOOK-AT"),
 		CHAT(960, 540, "CHAT"), MINIMAP(240, 240, "MINIMAP");
 		public final float w, h; public final String label;
-		El(float w, float h, String label) { this.w = w; this.h = h; this.label = label; }
+		/** Profiler section name (F3+1). */
+		public final String prof;
+		El(float w, float h, String label) { this.w = w; this.h = h; this.label = label; this.prof = name().toLowerCase(java.util.Locale.ROOT); }
 	}
 
 	public static final float BOTTOM_MARGIN = 14;

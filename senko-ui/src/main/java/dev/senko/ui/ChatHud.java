@@ -107,6 +107,18 @@ public final class ChatHud {
 
 	/** Full glass panel behind the open chat (GUI pose). */
 	public static void drawPanel(GuiGraphicsExtractor gg) {
+		Prof.push("senkoui");
+		Prof.push("chat");
+		try {
+			panel(gg);
+		} finally {
+			QuadBatch.flush();
+			Prof.pop();
+			Prof.pop();
+		}
+	}
+
+	private static void panel(GuiGraphicsExtractor gg) {
 		Draw.g = gg;
 		Draw.alpha = 1f;
 		float W = gg.guiWidth() * 3f, H = gg.guiHeight() * 3f;
@@ -136,10 +148,10 @@ public final class ChatHud {
 		p.pushMatrix();
 		p.identity();
 		p.scale(1f / G);
-		gg.fill(x, top, x + G, bot, argb(TRACK, 200));
-		gg.fill(x, tb - th, x + G, tb, argb(CY, 255));
-		gg.fill(x - 1, tb - th, x, tb, argb(CY, 60));
-		gg.fill(x + G, tb - th, x + G + 1, tb, argb(CY, 60));
+		QuadBatch.fill(gg, x, top, x + G, bot, argb(TRACK, 200));
+		QuadBatch.fill(gg, x, tb - th, x + G, tb, argb(CY, 255));
+		QuadBatch.fill(gg, x - 1, tb - th, x, tb, argb(CY, 60));
+		QuadBatch.fill(gg, x + G, tb - th, x + G + 1, tb, argb(CY, 60));
 		p.popMatrix();
 	}
 
@@ -166,20 +178,21 @@ public final class ChatHud {
 		int[] r = inputBox();
 		int x0 = r[0], y0 = r[1], x1 = r[2], y1 = r[3];
 		int G = Boot.guiScale();
-		gg.fill(x0, y0, x1, y1, argb(INPUT_BG, 235));
+		QuadBatch.fill(gg, x0, y0, x1, y1, argb(INPUT_BG, 235));
 		Matrix3x2fStack p = gg.pose();
 		p.pushMatrix();
 		p.scale(1f / G);
 		int X0 = x0 * G, Y0 = y0 * G, X1 = x1 * G, Y1 = y1 * G;
 		int c = argb(CY, 255);
-		gg.fill(X0, Y0, X1, Y0 + 1, c);
-		gg.fill(X0, Y1 - 1, X1, Y1, c);
-		gg.fill(X0, Y0, X0 + 1, Y1, c);
-		gg.fill(X1 - 1, Y0, X1, Y1, c);
-		gg.fill(X0, Y0 - 1, X1, Y0, argb(CY, 45));
-		gg.fill(X0, Y1, X1, Y1 + 1, argb(CY, 45));
+		QuadBatch.fill(gg, X0, Y0, X1, Y0 + 1, c);
+		QuadBatch.fill(gg, X0, Y1 - 1, X1, Y1, c);
+		QuadBatch.fill(gg, X0, Y0, X0 + 1, Y1, c);
+		QuadBatch.fill(gg, X1 - 1, Y0, X1, Y1, c);
+		QuadBatch.fill(gg, X0, Y0 - 1, X1, Y0, argb(CY, 45));
+		QuadBatch.fill(gg, X0, Y1, X1, Y1 + 1, argb(CY, 45));
 		p.popMatrix();
 		gg.text(mc().font, ">", x0 + 3, y0 + 3, argb(CY, 255), true);
+		QuadBatch.flush();
 	}
 
 	/** Glass colour for the command suggestion / usage boxes. */
@@ -189,13 +202,21 @@ public final class ChatHud {
 
 	public static void received(GuiMessage m) { times.putIfAbsent(m, LocalTime.now()); }
 
+	/** Formatted "HH:MM" per message, so each visible line doesn't re-format its time every frame. */
+	private static final Map<GuiMessage, String> stamps = Collections.synchronizedMap(new WeakHashMap<>());
+
 	public static String stamp(GuiMessage m) {
+		String s = stamps.get(m);
+		if (s != null) return s;
 		LocalTime t = times.get(m);
 		if (t == null) {
 			int ticks = mc().gui.hud.getGuiTicks() - m.addedTime();
 			t = LocalTime.now().minusNanos(Math.max(0, ticks) * 50_000_000L);
+			times.putIfAbsent(m, t);                     // remember it, so the minute can't flip on a later frame
 		}
-		return t.format(HHMM);
+		s = t.format(HHMM);
+		stamps.put(m, s);
+		return s;
 	}
 
 	/** Whether the line at page index i is the first (top) line of its message. */

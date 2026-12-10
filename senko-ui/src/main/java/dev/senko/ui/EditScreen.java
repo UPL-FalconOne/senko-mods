@@ -75,7 +75,8 @@ public class EditScreen extends Screen {
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor g) {
-		g.fill(0, 0, g.guiWidth(), g.guiHeight(), 0xA0050812);
+		QuadBatch.fill(g, 0, 0, g.guiWidth(), g.guiHeight(), 0xA0050812);
+		QuadBatch.flush();
 	}
 
 	private Layout.El at(double mx, double my) {
@@ -91,6 +92,14 @@ public class EditScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
 		super.extractRenderState(g);
+		try {
+			drawEdit(g);
+		} finally {
+			QuadBatch.flush();
+		}
+	}
+
+	private void drawEdit(GuiGraphicsExtractor g) {
 		int mx = g.mouseX(), my = g.mouseY();
 		float W = width * 3f, H = height * 3f;
 		Matrix3x2fStack pose = g.pose();
@@ -188,14 +197,14 @@ public class EditScreen extends Screen {
 				float v = ext / 2f + k * s;
 				if (v < 0 || v > ext) continue;
 				int px = Math.round(v / 3f * G), col = k == 0 ? center : Math.floorMod(k, 4) == 0 ? major : minor;
-				if (pass == 0) g.fill(px, 0, px + 1, PH, col); else g.fill(0, px, PW, px + 1, col);
+				if (pass == 0) QuadBatch.fill(g, px, 0, px + 1, PH, col); else QuadBatch.fill(g, 0, px, PW, px + 1, col);
 			}
 		}
 		// the hotbar's screen margin, as dashed guides on all four sides
 		int mx0 = Math.round(MARGIN / 3f * G), mx1 = Math.round((W - MARGIN) / 3f * G), my1 = Math.round((H - MARGIN) / 3f * G);
 		int dash = Math.max(2, 2 * G), step = 2 * dash;
-		for (int y = 0; y < PH; y += step) { g.fill(mx0, y, mx0 + 1, y + dash, margin); g.fill(mx1, y, mx1 + 1, y + dash, margin); }
-		for (int x = 0; x < PW; x += step) { g.fill(x, mx0, x + dash, mx0 + 1, margin); g.fill(x, my1, x + dash, my1 + 1, margin); }
+		for (int y = 0; y < PH; y += step) { QuadBatch.fill(g, mx0, y, mx0 + 1, y + dash, margin); QuadBatch.fill(g, mx1, y, mx1 + 1, y + dash, margin); }
+		for (int x = 0; x < PW; x += step) { QuadBatch.fill(g, x, mx0, x + dash, mx0 + 1, margin); QuadBatch.fill(g, x, my1, x + dash, my1 + 1, margin); }
 		p.popMatrix();
 	}
 
