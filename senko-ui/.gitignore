@@ -38,3 +38,11 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# local
+backup/
+libs/
+release/
+install-*.ps1
+*.gif
+mockup_*.png

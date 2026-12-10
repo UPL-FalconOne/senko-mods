@@ -19,6 +19,54 @@ public final class Draw {
 	/** Global alpha multiplier (used for the target fade). */
 	public static float alpha = 1f;
 	public static GuiGraphicsExtractor g;
+	/** When set (local design px), circuit traces must end left of this x. */
+	public static float traceMaxX = Float.NaN;
+	/** Strips drawn while set get no circuit traces (the chat panel). */
+	public static boolean noTraces = false;
+
+	// ---- boot animation hooks (set by Boot around each element; all off by default) ----
+	/** Contents not drawn yet (glass only). */
+	public static boolean hideContent = false;
+	/** Text decode progress 0..1 (NaN = off): locked chars left of it, a block cursor, random glyphs after. */
+	public static float decode = Float.NaN;
+	public static int decodeSeed = 0;
+	/** Bar fill multiplier (fills grow from 0 with a slight overshoot). */
+	public static float barScale = 1f;
+	/** 0 = icons hidden, 1 = solid color block, 2 = real icon. */
+	public static int iconPhase = 2;
+	/** Circuit traces: NaN = normal, otherwise drawn only left of this physical x (negative = none) with a bright head. */
+	public static float traceReveal = Float.NaN;
+	/** Ready swell: physical x of a bright band sweeping along the top lines (NaN = none). */
+	public static float swellX = Float.NaN;
+
+	private static final String GLITCH = "#%&@$*+=?<>/0123456789ABCDEFHKMNXZ";
+
+	/** The string as the decode effect shows it right now. */
+	public static String dec(String s) {
+		if (Float.isNaN(decode) || s.isEmpty()) return s;
+		int n = s.length(), lock = (int) Math.floor(decode * (n + 1));
+		if (lock >= n + 1) return s;
+		long step = System.currentTimeMillis() / 50;                 // random glyphs change at 20 Hz
+		StringBuilder b = new StringBuilder(n);
+		for (int i = 0; i < n; i++) {
+			char c = s.charAt(i);
+			if (i < lock || c == ' ') b.append(c);
+			else if (i == lock) b.append('\u2588');
+			else {
+				long h = (step * 31 + i) * 0x9E3779B97F4A7C15L + decodeSeed * 1013L;
+				h ^= h >>> 29;
+				b.append(GLITCH.charAt((int) Math.floorMod(h, (long) GLITCH.length())));
+			}
+		}
+		return b.toString();
+	}
+
+	/** Item icon at 0,0 (16x16) in the current pose, honoring the boot icon phase. */
+	public static void item(net.minecraft.world.item.ItemStack st) {
+		if (hideContent || iconPhase == 0) return;
+		if (iconPhase == 1) { g.fill(1, 1, 15, 15, argb(CY, 200)); return; }
+		g.item(st, 0, 0);
+	}
 
 	public static Matrix3x2fStack pose() { return g.pose(); }
 
@@ -132,6 +180,8 @@ public final class Draw {
 	/** sbar() in uf.py: slanted bar with track, gradient fill and glow. Returns the slant. */
 	public static float sbar(float x0, float x1, float y, int h, float f, int col, boolean mirror, int glow, int trackArgb) {
 		float s = Math.max(3, (int) (h * 0.6f));
+		if (hideContent) return s;
+		f *= barScale;
 		para(x0, x1, y, h, s, 0, 1, mirror, (trackArgb & 0xFFFFFF) | (Math.round((trackArgb >>> 24) * alpha) << 24));
 		f = Math.max(0, Math.min(1, f));
 		if (f > 0) {
@@ -157,23 +207,156 @@ public final class Draw {
 	// ---- glass strip ----
 
 	public static void strip(float x0, float x1, float top, float bot, int line, float pulse) {
+		strip(x0, x1, top, bot, line, MG, pulse, 0, 204);
+	}
+
+	/**
+	 * Senko glass strip, drawn on whole screen pixels: navy glass with the top-right and bottom-left corners cut at
+	 * 45 deg, a glowing top line in topCol (-1 = none) and a glowing bottom line in botCol, faint scanlines, and (on
+	 * strips tall enough) faint circuit traces kept strictly inside the glass. seed picks the trace layout.
+	 */
+	public static void strip(float x0, float x1, float top, float bot, int topCol, int botCol, float pulse, int seed, int fillA) {
 		if (pulse > 0) {
 			for (int k = 10; k >= 1; k--) outline(x0 - k, top - k, x1 + k, bot + k, 1, argb(0xFF2832, (int) (200 * pulse * (1f - k / 11f) * 0.35f)));
 		}
-		int h = Math.round(bot - top);
-		for (int i = 0; i < Math.min(20, h); i++) {
-			int a = (int) (195 * Math.min(1f, (i + 10) / 30f));
-			rect(x0, top + i, x1, top + i + 1, argb(DARK, a));
+		Matrix3x2fStack p = pose();
+		int G = Math.max(1, Minecraft.getInstance().getWindow().getGuiScale());
+		org.joml.Vector2f a = p.transformPosition(x0, top, new org.joml.Vector2f());
+		org.joml.Vector2f b = p.transformPosition(x1, bot, new org.joml.Vector2f());
+		int X0 = Math.round(a.x * G), Y0 = Math.round(a.y * G), X1 = Math.round(b.x * G), Y1 = Math.round(b.y * G);
+		if (X1 - X0 < 4 || Y1 - Y0 < 4) return;
+		float physPer = p.m00() * G;
+		int C = Math.max(2, Math.min(Math.round(12 * physPer), Math.min(X1 - X0, Y1 - Y0) / 3));   // 4 GUI px cut
+		int lw = Math.max(1, Math.round(2 * physPer));
+		Shape sh = new Shape(X0, Y0, X1, Y1, C);
+		int limit = Float.isNaN(traceMaxX) ? Integer.MAX_VALUE : Math.round(p.transformPosition(traceMaxX, top, new org.joml.Vector2f()).x * G);
+		p.pushMatrix();
+		p.identity();
+		p.scale(1f / G);
+		// glass
+		g.fill(X0, Y0 + C, X1, Y1 - C, argb(DARK, fillA));
+		for (int y = Y0; y < Y0 + C; y++) g.fill(sh.left(y), y, sh.right(y), y + 1, argb(DARK, fillA));
+		for (int y = Y1 - C; y < Y1; y++) g.fill(sh.left(y), y, sh.right(y), y + 1, argb(DARK, fillA));
+		// scanlines: one faint white row every other GUI px
+		for (int y = Y0 + lw + G; y < Y1 - lw; y += 2 * G) g.fill(sh.left(y), y, sh.right(y), y + 1, argb(0xFFFFFF, 15));
+		// circuit traces (tall strips only)
+		if (Y1 - Y0 >= 90 * physPer && topCol != -1 && !noTraces) {
+			traces(sh, seed, Math.max(2, Math.round(6 * physPer)), G, physPer, topCol, limit);
 		}
-		if (h > 20) rect(x0, top + 20, x1, bot, argb(DARK, 195));
-		// glowing 2px top line
-		int[] up = {70, 40, 18};
-		for (int k = 0; k < up.length; k++) {
-			rect(x0, top - 1 - k, x1, top - k, argb(line, up[k]));
-			rect(x0, top + 2 + k, x1, top + 3 + k, argb(line, up[k]));
-		}
-		rect(x0, top, x1, top + 2, argb(line, 255));
+		// edge lines with glow
+		if (topCol != -1) edge(sh, true, lw, topCol);
+		if (botCol != -1) edge(sh, false, lw, botCol);
+		p.popMatrix();
 		if (pulse > 0) outline(x0, top, x1, bot, 2, argb(0xFF2832, (int) (220 * pulse)));
+	}
+
+	/** The strip outline in physical px: a rectangle with the top-right and bottom-left corners cut by C. */
+	record Shape(int X0, int Y0, int X1, int Y1, int C) {
+		int right(int y) { return X1 - Math.max(0, C - (y - Y0)); }
+		int left(int y) { return X0 + Math.max(0, C - (Y1 - 1 - y)); }
+		boolean inside(int x, int y, int in) {
+			// inset rectangle, and at least `in` px (measured along x) inside both cut diagonals
+			// a whole (2in+1) square around the point fits: right() grows and left() grows with y, so test the
+			// rows `in` above / below
+			return y >= Y0 + in && y < Y1 - in && x >= left(y + in) + in && x < right(y - in) - in;
+		}
+	}
+
+	/** Top (or bottom) line following the cut corner, with a soft glow outside and inside. */
+	static void edge(Shape s, boolean top, int lw, int col) {
+		int[] ga = {70, 40, 18};
+		int X0 = s.X0, X1 = s.X1, Y0 = s.Y0, Y1 = s.Y1, C = s.C;
+		for (int k = 3; k >= 1; k--) {
+			int c = argb(col, ga[k - 1]);
+			if (top) {
+				g.fill(X0, Y0 - k, X1 - C + k, Y0 - k + 1, c);                     // outside
+				g.fill(X0, Y0 + lw - 1 + k, X1 - C, Y0 + lw + k, c);               // inside
+				for (int i = 0; i <= C; i++) {
+					int x = X1 - C + i, y = Y0 + i;
+					g.fill(x - 1 + k, y, x + k, y + 1, c);
+					if (x - lw - k >= X0) g.fill(x - lw - k, y, x - lw - k + 1, y + 1, c);
+				}
+			} else {
+				g.fill(X0 + C - k, Y1 - 1 + k, X1, Y1 + k, c);
+				g.fill(X0 + C, Y1 - lw - k, X1, Y1 - lw - k + 1, c);
+				for (int i = 0; i <= C; i++) {
+					int y = Y1 - 1 - i, x = X0 + Math.max(0, C - i);
+					g.fill(x - k, y, x - k + 1, y + 1, c);
+					if (x + lw - 1 + k < X1) g.fill(x + lw - 1 + k, y, x + lw + k, y + 1, c);
+				}
+			}
+		}
+		int c = argb(col, 255);
+		if (top && !Float.isNaN(swellX) && swellX > X0 - 40 && swellX < X1 + 40) {
+			int sxx = Math.round(swellX);
+			for (int dx = -36; dx <= 36; dx++) {
+				int x = sxx + dx;
+				if (x < X0 || x >= X1 - C) continue;
+				int a = Math.round(190 * (1 - Math.abs(dx) / 37f));
+				g.fill(x, Y0 - 2, x + 1, Y0 + lw + 2, argb(mix(col, 0xFFFFFF, 0.6f), a));
+			}
+		}
+		if (top) {
+			g.fill(X0, Y0, X1 - C, Y0 + lw, c);
+			for (int i = 0; i <= C; i++) { int x = X1 - C + i, y = Y0 + i; g.fill(Math.max(X0, x - lw), y, x, y + 1, c); }
+		} else {
+			g.fill(X0 + C, Y1 - lw, X1, Y1, c);
+			for (int i = 0; i <= C; i++) { int y = Y1 - 1 - i, x = X0 + Math.max(0, C - i); g.fill(x, y, Math.min(X1, x + lw), y + 1, c); }
+		}
+	}
+
+	/**
+	 * Faint circuit traces: horizontal run, one 45 deg jog, horizontal run, 2x2 vias at both ends. Laid out from the
+	 * seed and the strip size only (no jitter); a trace is kept only if every point is inside the glass with the inset
+	 * (the shape is convex, so checking the corner points of each segment is enough).
+	 */
+	private static void traces(Shape s, int seed, int in, int G, float physPer, int col, int limitX) {
+		java.util.Random r = new java.util.Random(seed * 7919L + 17);
+		int w = s.X1 - s.X0, h = s.Y1 - s.Y0, v = Math.max(2, G);
+		double t = System.currentTimeMillis() / 4000.0 * Math.PI * 2;
+		int a = (int) Math.round(255 * (0.32 + 0.16 * (0.5 + 0.5 * Math.sin(t))));   // 32% -> 48%
+		int gl = argb(col, 31), via = argb(col, 153);                                  // glow ~12%, vias ~60%
+		int want = Math.max(2, Math.min(5, w * h / 9000)), made = 0;
+		for (int tries = 0; tries < 80 && made < want; tries++) {
+			int D = Math.round((18 + r.nextFloat() * 6) * physPer);                    // drop: 6-8 GUI px, always down
+			int across = Math.max(1, Math.round(D * 4f / 7f));                         // ~60 deg from horizontal
+			int sx = s.X0 + in + v + (int) (r.nextFloat() * w * 0.55f);
+			int sy = s.Y0 + in + v + (int) (r.nextFloat() * Math.max(1, h - 2 * in - 2 * v - D));
+			int l1 = Math.round((10 + r.nextFloat() * 50) * physPer * 1.5f);
+			int l2 = Math.round((6 + r.nextFloat() * 24) * physPer * 1.5f);           // short run after the drop
+			int ax = sx + l1, bx = ax + across, by = sy + D, ex = bx + l2;
+			int m = in + v;
+			if (!s.inside(sx - v, sy - v, m - v) || !s.inside(sx - v, sy + v, m - v) || !s.inside(ax + 1, sy - 1, m - v)
+					|| !s.inside(bx + 1, by + 1, m - v) || !s.inside(ex + v, by - v, m - v) || !s.inside(ex + v, by + v, m - v)
+					|| ex + v > limitX) continue;
+			int c = argb(col, a);
+			int R = Float.isNaN(traceReveal) ? Integer.MAX_VALUE : Math.round(traceReveal);
+			if (R < sx) { made++; continue; }
+			// glow 1px either side, then the line (clipped at the boot reveal edge)
+			hfill(sx, ax, sy - 1, gl, R); hfill(sx, ax, sy + 1, gl, R);
+			hfill(bx, ex, by - 1, gl, R); hfill(bx, ex, by + 1, gl, R);
+			for (int y = 0; y <= D; y++) {
+				int x = ax + Math.round(y * across / (float) D);
+				if (x + 2 <= R) { g.fill(x - 1, sy + y, x, sy + y + 1, gl); g.fill(x + 1, sy + y, x + 2, sy + y + 1, gl); }
+			}
+			hfill(sx, ax, sy, c, R);
+			for (int y = 0; y <= D; y++) { int x = ax + Math.round(y * across / (float) D); if (x < R) g.fill(x, sy + y, x + 1, sy + y + 1, c); }
+			hfill(bx, ex, by, c, R);
+			g.fill(sx - v / 2, sy - v / 2, sx - v / 2 + v, sy - v / 2 + v, via);
+			if (ex <= R) g.fill(ex - v / 2, by - v / 2, ex - v / 2 + v, by - v / 2 + v, via);
+			// bright leading edge while the reveal sweeps through this trace
+			if (R != Integer.MAX_VALUE && R < ex + v) {
+				int hy = R <= ax ? sy : R >= bx ? by : sy + Math.round((R - ax) * D / (float) across);
+				g.fill(R - 1, hy - 1, R + 2, hy + 2, argb(0xFFFFFF, 230));
+				g.fill(R - 2, hy - 2, R + 3, hy + 3, argb(col, 90));
+			}
+			made++;
+		}
+	}
+
+	private static void hfill(int x0, int x1, int y, int c, int R) {
+		int e = Math.min(x1, R);
+		if (e > x0) g.fill(x0, y, e, y + 1, c);
 	}
 
 	// ---- icons ----
@@ -186,8 +369,10 @@ public final class Draw {
 
 	/** glyph() in uf.py: 22px icon centered at cx,cy with a soft glow. Uses the colored icon, or tints the white one. */
 	public static void glyph(String kind, float cx, float cy, int col, boolean tinted) {
-		Identifier white = tex(kind + "_white");
+		if (hideContent || iconPhase == 0) return;
 		int x = Math.round(cx - 11), y = Math.round(cy - 11);
+		if (iconPhase == 1) { rect(x + 2, y + 2, x + 20, y + 20, argb(col, 200)); return; }
+		Identifier white = tex(kind + "_white");
 		g.blit(RenderPipelines.GUI_TEXTURED, white, x - 4, y - 4, 0, 0, 30, 30, 11, 11, 11, 11, argb(col, 40));
 		g.blit(RenderPipelines.GUI_TEXTURED, white, x - 2, y - 2, 0, 0, 26, 26, 11, 11, 11, 11, argb(col, 45));
 		if (tinted) g.blit(RenderPipelines.GUI_TEXTURED, white, x, y, 0, 0, 22, 22, 11, 11, 11, 11, argb(col, 255));
@@ -236,6 +421,8 @@ public final class Draw {
 	 * @param ox,oy   extra offset in physical pixels (for glow copies)
 	 */
 	private static void core(String s, float px, float x, float y, float yAnchor, int rgb, int align, boolean shadow, int a, int ox, int oy) {
+		if (hideContent) return;
+		s = dec(s);
 		var font = Minecraft.getInstance().font;
 		int G = guiScale();
 		int k = fontPx(px);
@@ -257,6 +444,57 @@ public final class Draw {
 		int[][] offs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-2, 0}, {2, 0}};
 		for (int[] o : offs) core(s, px, x, baseline, 1f, rgb, align, false, 45, o[0], o[1]);
 		core(s, px, x, baseline, 1f, rgb, align, true, 255, 0, 0);
+	}
+
+	/** Width of a styled component in current pose units, at this mockup size. */
+	public static float textWidth(net.minecraft.network.chat.Component c, float px) {
+		int k = fontPx(px);
+		return Minecraft.getInstance().font.width(c) * k / (pose().m00() * guiScale());
+	}
+
+	/** Styled component (keeps its own colors / fonts), left-aligned at x, vertically centered on its capitals at y. */
+	public static void textComp(net.minecraft.network.chat.Component c, float px, float x, float y, int a, boolean shadow) {
+		if (hideContent) return;
+		if (!Float.isNaN(decode)) c = net.minecraft.network.chat.Component.literal(dec(c.getString()));
+		var font = Minecraft.getInstance().font;
+		int G = guiScale();
+		int k = fontPx(px);
+		Matrix3x2fStack p = pose();
+		org.joml.Vector2f v = p.transformPosition(x, y, new org.joml.Vector2f());
+		int X = Math.round(v.x * G);
+		int Y = Math.round(v.y * G - CAP * k * 0.5f);
+		p.pushMatrix();
+		p.identity();
+		p.translate(X / (float) G, Y / (float) G);
+		p.scale(k / (float) G);
+		g.text(font, c, 0, 0, argb(0xFFFFFF, a), shadow);
+		p.popMatrix();
+	}
+
+	/**
+	 * A tiny pixel glyph ('X' = lit) drawn on the same physical pixel grid and size as text of this mockup size,
+	 * right edge at x, vertically centered at y, with the vanilla-style drop shadow.
+	 */
+	public static void pixelGlyph(String[] rows, float px, float xRight, float yMid, int rgb) {
+		if (hideContent) return;
+		int G = guiScale();
+		int k = fontPx(px);
+		Matrix3x2fStack p = pose();
+		org.joml.Vector2f v = p.transformPosition(xRight, yMid, new org.joml.Vector2f());
+		int cols = rows[0].length();
+		int X = Math.round(v.x * G) - cols * k;
+		int Y = Math.round(v.y * G - rows.length * k / 2f);
+		int shadow = (rgb & 0xFCFCFC) >> 2;
+		p.pushMatrix();
+		p.identity();
+		p.scale(1f / G);
+		for (int pass = 0; pass < 2; pass++) {
+			int o = pass == 0 ? k : 0, col = argb(pass == 0 ? shadow : rgb, 255);
+			for (int r = 0; r < rows.length; r++)
+				for (int c = 0; c < cols; c++)
+					if (rows[r].charAt(c) == 'X') g.fill(X + c * k + o, Y + r * k + o, X + (c + 1) * k + o, Y + (r + 1) * k + o, col);
+		}
+		p.popMatrix();
 	}
 
 	private Draw() {}

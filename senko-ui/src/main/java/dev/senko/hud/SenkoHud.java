@@ -37,6 +37,9 @@ public class SenkoHud implements ClientModInitializer {
 			while (swapKey.consumeClick()) Swap.swap(mc);
 			while (editKey.consumeClick()) if (mc.gui.screen() == null && mc.player != null) mc.gui.setScreen(new EditScreen());
 			TargetTracker.tick(mc);
+			Durability.tick(mc);
+			HotbarAnim.tick(mc);
+			Boot.tick(mc);
 		});
 
 		// Hide the vanilla pieces we replace (spectators keep vanilla).
@@ -50,7 +53,7 @@ public class SenkoHud implements ClientModInitializer {
 			HudElementRegistry.replaceElement(bar, old -> (g, d) -> {
 				if (HudRenderer.useVanilla()) { old.extractRenderState(g, d); return; }
 				String state = infoBarState();
-				if (state.equals("EXPERIENCE") || state.equals("EMPTY")) return;
+				if (state.equals("EXPERIENCE") || state.equals("EMPTY") || state.equals("LOCATOR")) return; // locator: we draw our own
 				float[] b = Layout.bounds(Layout.El.HOTBAR, g.guiWidth() * 3f, g.guiHeight() * 3f);
 				float shift = Math.max(0, (g.guiHeight() - 29) - (b[1] / 3f - 3));
 				g.pose().pushMatrix();
@@ -59,13 +62,24 @@ public class SenkoHud implements ClientModInitializer {
 				g.pose().popMatrix();
 			});
 		}
+		// Boss bars: when the INFO strip sits over the boss bar area (top-center), push them down below it.
+		HudElementRegistry.replaceElement(VanillaHudElements.BOSS_BAR, old -> (g, d) -> {
+			float shift = HudRenderer.useVanilla() || Minecraft.getInstance().gui.hud.isHidden() ? 0 : InfoPanel.bossBarShift(g.guiWidth(), g.guiHeight());
+			if (shift <= 0) { old.extractRenderState(g, d); return; }
+			g.pose().pushMatrix();
+			g.pose().translate(0, shift);
+			old.extractRenderState(g, d);
+			g.pose().popMatrix();
+		});
+		// The held item name popup is redrawn by ItemName.
+		HudElementRegistry.replaceElement(VanillaHudElements.HELD_ITEM_TOOLTIP, old -> (g, d) -> { if (HudRenderer.useVanilla()) old.extractRenderState(g, d); });
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, id("frames"), HudRenderer::render);
 
 		// Clicking the A/B button while the inventory is open also swaps.
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (screen instanceof InventoryScreen) {
 				ScreenMouseEvents.allowMouseClick(screen).register((sc, ev) -> {
-					if (ev.button() == 0 && !HudRenderer.useVanilla()
+					if (ev.button() == InputConstants.MOUSE_BUTTON_LEFT && !HudRenderer.useVanilla()
 							&& HudRenderer.abButtonHit(w * 3f, h * 3f, (float) ev.x() * 3f, (float) ev.y() * 3f)) {
 						Swap.swap(client);
 						return false;
@@ -76,7 +90,7 @@ public class SenkoHud implements ClientModInitializer {
 		});
 	}
 
-	private static String infoBarState() {
+	static String infoBarState() {
 		try {
 			Pair<?, ?> pair = ((HudAccessor) Minecraft.getInstance().gui.hud).senkohud$getContextualInfoBar();
 			return pair == null ? "EMPTY" : String.valueOf(pair.getFirst());

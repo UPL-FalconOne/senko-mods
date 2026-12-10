@@ -10,6 +10,7 @@ public final class Swap {
 		Player p = mc.player;
 		if (p == null || mc.gameMode == null || p.isSpectator()) return;
 		if (p.containerMenu != p.inventoryMenu) return; // another container (chest etc.) is open
+		HotbarAnim.onSwap();
 		int base = 9 * Config.get().swapRow;      // inventory menu slots 9..35 = main inventory rows
 		int id = p.inventoryMenu.containerId;
 		for (int i = 0; i < 9; i++) mc.gameMode.handleContainerInput(id, base + i, i, ContainerInput.SWAP, p);

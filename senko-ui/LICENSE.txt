@@ -1,0 +1,12 @@
+Senkō HUD
+Copyright (c) 2026 Talon. All Rights Reserved.
+
+This mod, including its code, textures, icons and logo, may not be copied,
+modified, redistributed, re-uploaded or included in other distributions
+without written permission from the author.
+
+Downloading and using the mod for personal play is allowed.
+
+Bundled third-party fonts keep their own license:
+Zen Dots and Audiowide are licensed under the SIL Open Font License 1.1.
+See the licenses folder inside the jar.

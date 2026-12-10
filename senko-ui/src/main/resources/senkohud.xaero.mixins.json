@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "dev.senko.hud.mixin.compat",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["XaeroMinimapMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
