@@ -4,7 +4,7 @@ Home base for everything we build for the Senkō Bay SMP and the Senkō modpack.
 
 | Folder | What it is |
 | --- | --- |
-| `senko-ui/` | Senkō UI, the HUD mod (unit frames, hot bars, durability, day counter, info panel and the rest) |
+| `senko-ui/` | Senkō UI, the HUD mod (unit frames, hot bars, durability, day counter, info panel and the rest). The 26.4 port is on the `senko-ui-26.4` branch. |
 | `market-extensions/` | Senkō UI: Market Extensions, the Senkō skin for EconomyCraft menus |
 | `deepcore/` | Deepcore, the Pufferfish's Skills mining talent tree plus its datapack |
 
