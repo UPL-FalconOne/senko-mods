@@ -1,0 +1,10 @@
+Senkō UI: Market Extensions
+Copyright (c) 2026 UPL_FalconOne. All Rights Reserved.
+
+You may download and use this mod for personal play and in modpacks that link to the official CurseForge page.
+You may not re-upload, redistribute, modify, or sell this mod or its art without written permission.
+
+This mod contains no EconomyCraft code. EconomyCraft is a separate mod by its own authors.
+
+Bundled fonts: IBM Plex Mono and IBM Plex Sans JP, SIL Open Font License 1.1
+(see assets/senkouimarket/font/OFL-IBM-Plex.txt).

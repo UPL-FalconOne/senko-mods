@@ -1,0 +1,30 @@
+# Build output (rebuilt any time, never saved here)
+build/
+out/
+bin/
+run/
+.gradle/
+**/build/
+**/.gradle/
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.zip
+*.class
+*.log
+
+# Editors and OS clutter
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+
+# Secrets and local settings
+.env
+*.env
+local.properties
+secrets*
+*.keystore

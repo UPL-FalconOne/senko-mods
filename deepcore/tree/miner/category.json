@@ -1,0 +1,27 @@
+{
+	"title": "Deepcore",
+	"description": [
+		{
+			"text": "Senkō Zaibatsu Excavation Division.",
+			"color": "aqua"
+		},
+		{
+			"text": "\n\n"
+		},
+		{
+			"text": "The reclaimed land sits on old rock and older cable. Dig it out.",
+			"color": "gray",
+			"italic": true
+		}
+	],
+	"icon": {
+		"type": "item",
+		"data": {
+			"item": "minecraft:iron_pickaxe"
+		}
+	},
+	"background": "minecraft:textures/block/deepslate_tiles.png",
+	"unlocked_by_default": false,
+	"starting_points": 1,
+	"exclusive_root": false
+}

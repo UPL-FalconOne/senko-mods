@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.senko.uimarket.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ContainerScreenMixin", "ChestBackgroundMixin", "AnvilBackgroundMixin", "AnvilScreenAccessor", "HudSidebarMixin", "ContainerCloseMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
