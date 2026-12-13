@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "senkoui",
+  "version": "${version}",
+  "name": "Senkō UI",
+  "description": "Senkō UI: a full interface overhaul built for the Senkō Bay SMP: unit frames, a two-row hotbar, durability, day counter, info panel, look-at tab, restyled chat, a Xaero minimap frame, a boot-up animation and a drag-and-drop layout editor.",
+  "authors": ["Talon"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/senkoui/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.senko.ui.SenkoUi"]
+  },
+  "mixins": ["senkoui.mixins.json", "senkoui.xaero.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "breaks": {
+    "senkohud": "*"
+  }
+}
