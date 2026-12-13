@@ -1,0 +1,109 @@
+{
+	"level_limit": 65,
+	"experience_per_level": {
+		"type": "expression",
+		"data": {
+			"expression": "(129 + 11.5 * (level + 1) ^ 1.15) * (1 + clamp(level - 59, 0, 1)) + 620 * max(1 - level, 0)"
+		}
+	},
+	"sources": [
+		{
+			"type": "puffish_skills:kill_entity",
+			"data": {
+				"variables": {
+					"dropped": {
+						"operations": [
+							{
+								"type": "get_dropped_experience"
+							}
+						]
+					},
+					"hp": {
+						"operations": [
+							{
+								"type": "get_killed_living_entity"
+							},
+							{
+								"type": "get_max_health"
+							}
+						]
+					},
+					"player": {
+						"operations": [
+							{
+								"type": "get_killed_living_entity"
+							},
+							{
+								"type": "as_entity"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"entity_type": "minecraft:player"
+								}
+							}
+						]
+					},
+					"drowned": {
+						"operations": [
+							{
+								"type": "get_killed_living_entity"
+							},
+							{
+								"type": "as_entity"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"entity_type": "minecraft:drowned"
+								}
+							}
+						]
+					},
+					"guardian": {
+						"operations": [
+							{
+								"type": "get_killed_living_entity"
+							},
+							{
+								"type": "as_entity"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"entity_type": "minecraft:guardian"
+								}
+							}
+						]
+					},
+					"elder": {
+						"operations": [
+							{
+								"type": "get_killed_living_entity"
+							},
+							{
+								"type": "as_entity"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"entity_type": "minecraft:elder_guardian"
+								}
+							}
+						]
+					}
+				},
+				"experience": [
+					{
+						"condition": "dropped >= 5 & !player & (drowned | guardian | elder)",
+						"expression": "min(dropped * 3 + hp / 2, 500)"
+					}
+				],
+				"anti_farming": {
+					"limit_per_chunk": 10,
+					"reset_after_seconds": 300
+				}
+			}
+		}
+	]
+}

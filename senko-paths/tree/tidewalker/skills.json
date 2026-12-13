@@ -1,0 +1,558 @@
+{
+	"root": {
+		"x": -68,
+		"y": 0,
+		"definition": "root",
+		"root": true
+	},
+	"cargo_grip_1": {
+		"x": -360,
+		"y": -48,
+		"definition": "cargo_grip_1"
+	},
+	"cargo_grip_2": {
+		"x": -328,
+		"y": -48,
+		"definition": "cargo_grip_2"
+	},
+	"cargo_grip_3": {
+		"x": -296,
+		"y": -48,
+		"definition": "cargo_grip_3"
+	},
+	"fin_boots_1": {
+		"x": -100,
+		"y": -48,
+		"definition": "fin_boots_1"
+	},
+	"fin_boots_2": {
+		"x": -68,
+		"y": -48,
+		"definition": "fin_boots_2"
+	},
+	"fin_boots_3": {
+		"x": -36,
+		"y": -48,
+		"definition": "fin_boots_3"
+	},
+	"lucky_lure_1": {
+		"x": 160,
+		"y": -48,
+		"definition": "lucky_lure_1"
+	},
+	"lucky_lure_2": {
+		"x": 192,
+		"y": -48,
+		"definition": "lucky_lure_2"
+	},
+	"lucky_lure_3": {
+		"x": 224,
+		"y": -48,
+		"definition": "lucky_lure_3"
+	},
+	"dock_frame_1": {
+		"x": -360,
+		"y": -96,
+		"definition": "dock_frame_1"
+	},
+	"dock_frame_2": {
+		"x": -328,
+		"y": -96,
+		"definition": "dock_frame_2"
+	},
+	"sea_legs": {
+		"x": -252,
+		"y": -96,
+		"definition": "sea_legs"
+	},
+	"rebreather_1": {
+		"x": -100,
+		"y": -96,
+		"definition": "rebreather_1"
+	},
+	"rebreather_2": {
+		"x": -68,
+		"y": -96,
+		"definition": "rebreather_2"
+	},
+	"hydro_drill_1": {
+		"x": 8,
+		"y": -96,
+		"definition": "hydro_drill_1"
+	},
+	"hydro_drill_2": {
+		"x": 40,
+		"y": -96,
+		"definition": "hydro_drill_2"
+	},
+	"hydro_drill_3": {
+		"x": 72,
+		"y": -96,
+		"definition": "hydro_drill_3"
+	},
+	"bait_chemist_1": {
+		"x": 160,
+		"y": -96,
+		"definition": "bait_chemist_1"
+	},
+	"bait_chemist_2": {
+		"x": 192,
+		"y": -96,
+		"definition": "bait_chemist_2"
+	},
+	"dock_snacks": {
+		"x": 268,
+		"y": -96,
+		"definition": "dock_snacks"
+	},
+	"loader_rations_1": {
+		"x": -360,
+		"y": -144,
+		"definition": "loader_rations_1"
+	},
+	"loader_rations_2": {
+		"x": -328,
+		"y": -144,
+		"definition": "loader_rations_2"
+	},
+	"pier_runner_1": {
+		"x": -252,
+		"y": -144,
+		"definition": "pier_runner_1"
+	},
+	"pier_runner_2": {
+		"x": -220,
+		"y": -144,
+		"definition": "pier_runner_2"
+	},
+	"sonar_cloak_1": {
+		"x": -100,
+		"y": -144,
+		"definition": "sonar_cloak_1"
+	},
+	"sonar_cloak_2": {
+		"x": -68,
+		"y": -144,
+		"definition": "sonar_cloak_2"
+	},
+	"cold_water_1": {
+		"x": 8,
+		"y": -144,
+		"definition": "cold_water_1"
+	},
+	"cold_water_2": {
+		"x": 40,
+		"y": -144,
+		"definition": "cold_water_2"
+	},
+	"cold_water_3": {
+		"x": 72,
+		"y": -144,
+		"definition": "cold_water_3"
+	},
+	"treasure_sense_1": {
+		"x": 160,
+		"y": -144,
+		"definition": "treasure_sense_1"
+	},
+	"treasure_sense_2": {
+		"x": 192,
+		"y": -144,
+		"definition": "treasure_sense_2"
+	},
+	"treasure_sense_3": {
+		"x": 224,
+		"y": -144,
+		"definition": "treasure_sense_3"
+	},
+	"salt_skin_1": {
+		"x": 268,
+		"y": -144,
+		"definition": "salt_skin_1"
+	},
+	"salt_skin_2": {
+		"x": 300,
+		"y": -144,
+		"definition": "salt_skin_2"
+	},
+	"rope_work_1": {
+		"x": -360,
+		"y": -192,
+		"definition": "rope_work_1"
+	},
+	"rope_work_2": {
+		"x": -328,
+		"y": -192,
+		"definition": "rope_work_2"
+	},
+	"bubble_jet": {
+		"x": -100,
+		"y": -192,
+		"definition": "bubble_jet"
+	},
+	"deep_lungs": {
+		"x": 8,
+		"y": -192,
+		"definition": "deep_lungs"
+	},
+	"weigh_in_1": {
+		"x": 160,
+		"y": -192,
+		"definition": "weigh_in_1"
+	},
+	"weigh_in_2": {
+		"x": 192,
+		"y": -192,
+		"definition": "weigh_in_2"
+	},
+	"patience_1": {
+		"x": 268,
+		"y": -192,
+		"definition": "patience_1"
+	},
+	"patience_2": {
+		"x": 300,
+		"y": -192,
+		"definition": "patience_2"
+	},
+	"hull_plating_1": {
+		"x": -360,
+		"y": -240,
+		"definition": "hull_plating_1"
+	},
+	"hull_plating_2": {
+		"x": -328,
+		"y": -240,
+		"definition": "hull_plating_2"
+	},
+	"hull_plating_3": {
+		"x": -296,
+		"y": -240,
+		"definition": "hull_plating_3"
+	},
+	"saddle_hand_1": {
+		"x": -252,
+		"y": -240,
+		"definition": "saddle_hand_1"
+	},
+	"saddle_hand_2": {
+		"x": -220,
+		"y": -240,
+		"definition": "saddle_hand_2"
+	},
+	"saddle_hand_3": {
+		"x": -188,
+		"y": -240,
+		"definition": "saddle_hand_3"
+	},
+	"hydro_suit_1": {
+		"x": -100,
+		"y": -240,
+		"definition": "hydro_suit_1"
+	},
+	"hydro_suit_2": {
+		"x": -68,
+		"y": -240,
+		"definition": "hydro_suit_2"
+	},
+	"hydro_suit_3": {
+		"x": -36,
+		"y": -240,
+		"definition": "hydro_suit_3"
+	},
+	"deep_water_luck_1": {
+		"x": 160,
+		"y": -240,
+		"definition": "deep_water_luck_1"
+	},
+	"deep_water_luck_2": {
+		"x": 192,
+		"y": -240,
+		"definition": "deep_water_luck_2"
+	},
+	"deep_water_luck_3": {
+		"x": 224,
+		"y": -240,
+		"definition": "deep_water_luck_3"
+	},
+	"gaff_hook_1": {
+		"x": 268,
+		"y": -240,
+		"definition": "gaff_hook_1"
+	},
+	"gaff_hook_2": {
+		"x": 300,
+		"y": -240,
+		"definition": "gaff_hook_2"
+	},
+	"dock_brawler_1": {
+		"x": -360,
+		"y": -288,
+		"definition": "dock_brawler_1"
+	},
+	"dock_brawler_2": {
+		"x": -328,
+		"y": -288,
+		"definition": "dock_brawler_2"
+	},
+	"deck_balance_1": {
+		"x": -252,
+		"y": -288,
+		"definition": "deck_balance_1"
+	},
+	"deck_balance_2": {
+		"x": -220,
+		"y": -288,
+		"definition": "deck_balance_2"
+	},
+	"sonar_ping_1": {
+		"x": 8,
+		"y": -288,
+		"definition": "sonar_ping_1"
+	},
+	"sonar_ping_2": {
+		"x": 40,
+		"y": -288,
+		"definition": "sonar_ping_2"
+	},
+	"catch_release_1": {
+		"x": 160,
+		"y": -288,
+		"definition": "catch_release_1"
+	},
+	"catch_release_2": {
+		"x": 192,
+		"y": -288,
+		"definition": "catch_release_2"
+	},
+	"dock_frame_2_1": {
+		"x": -252,
+		"y": -336,
+		"definition": "dock_frame_2_1"
+	},
+	"dock_frame_2_2": {
+		"x": -220,
+		"y": -336,
+		"definition": "dock_frame_2_2"
+	},
+	"trident_rig_1": {
+		"x": -100,
+		"y": -336,
+		"definition": "trident_rig_1"
+	},
+	"trident_rig_2": {
+		"x": -68,
+		"y": -336,
+		"definition": "trident_rig_2"
+	},
+	"trident_rig_3": {
+		"x": -36,
+		"y": -336,
+		"definition": "trident_rig_3"
+	},
+	"seasoned_1": {
+		"x": 268,
+		"y": -336,
+		"definition": "seasoned_1"
+	},
+	"seasoned_2": {
+		"x": 300,
+		"y": -336,
+		"definition": "seasoned_2"
+	},
+	"seasoned_3": {
+		"x": 332,
+		"y": -336,
+		"definition": "seasoned_3"
+	},
+	"heavy_lifter_1": {
+		"x": -360,
+		"y": -384,
+		"definition": "heavy_lifter_1"
+	},
+	"heavy_lifter_2": {
+		"x": -328,
+		"y": -384,
+		"definition": "heavy_lifter_2"
+	},
+	"crane_operator_1": {
+		"x": -252,
+		"y": -384,
+		"definition": "crane_operator_1"
+	},
+	"crane_operator_2": {
+		"x": -220,
+		"y": -384,
+		"definition": "crane_operator_2"
+	},
+	"trench_drill_1": {
+		"x": -100,
+		"y": -384,
+		"definition": "trench_drill_1"
+	},
+	"trench_drill_2": {
+		"x": -68,
+		"y": -384,
+		"definition": "trench_drill_2"
+	},
+	"trench_drill_3": {
+		"x": -36,
+		"y": -384,
+		"definition": "trench_drill_3"
+	},
+	"barbed_head_1": {
+		"x": 8,
+		"y": -384,
+		"definition": "barbed_head_1"
+	},
+	"barbed_head_2": {
+		"x": 40,
+		"y": -384,
+		"definition": "barbed_head_2"
+	},
+	"barbed_head_3": {
+		"x": 72,
+		"y": -384,
+		"definition": "barbed_head_3"
+	},
+	"market_rep_1": {
+		"x": 160,
+		"y": -384,
+		"definition": "market_rep_1"
+	},
+	"market_rep_2": {
+		"x": 192,
+		"y": -384,
+		"definition": "market_rep_2"
+	},
+	"tide_reader_1": {
+		"x": 268,
+		"y": -384,
+		"definition": "tide_reader_1"
+	},
+	"tide_reader_2": {
+		"x": 300,
+		"y": -384,
+		"definition": "tide_reader_2"
+	},
+	"wharf_toughness_1": {
+		"x": -360,
+		"y": -432,
+		"definition": "wharf_toughness_1"
+	},
+	"wharf_toughness_2": {
+		"x": -328,
+		"y": -432,
+		"definition": "wharf_toughness_2"
+	},
+	"cargo_hook_1": {
+		"x": -252,
+		"y": -432,
+		"definition": "cargo_hook_1"
+	},
+	"cargo_hook_2": {
+		"x": -220,
+		"y": -432,
+		"definition": "cargo_hook_2"
+	},
+	"guardian_shielding_1": {
+		"x": -100,
+		"y": -432,
+		"definition": "guardian_shielding_1"
+	},
+	"guardian_shielding_2": {
+		"x": -68,
+		"y": -432,
+		"definition": "guardian_shielding_2"
+	},
+	"guardian_shielding_3": {
+		"x": -36,
+		"y": -432,
+		"definition": "guardian_shielding_3"
+	},
+	"old_net_sonar_1": {
+		"x": 268,
+		"y": -432,
+		"definition": "old_net_sonar_1"
+	},
+	"old_net_sonar_2": {
+		"x": 300,
+		"y": -432,
+		"definition": "old_net_sonar_2"
+	},
+	"night_shift_1": {
+		"x": -360,
+		"y": -480,
+		"definition": "night_shift_1"
+	},
+	"night_shift_2": {
+		"x": -328,
+		"y": -480,
+		"definition": "night_shift_2"
+	},
+	"harbor_steel_1": {
+		"x": -252,
+		"y": -480,
+		"definition": "harbor_steel_1"
+	},
+	"harbor_steel_2": {
+		"x": -220,
+		"y": -480,
+		"definition": "harbor_steel_2"
+	},
+	"abyss_adapt_1": {
+		"x": -100,
+		"y": -480,
+		"definition": "abyss_adapt_1"
+	},
+	"abyss_adapt_2": {
+		"x": -68,
+		"y": -480,
+		"definition": "abyss_adapt_2"
+	},
+	"kelp_rations_1": {
+		"x": 8,
+		"y": -480,
+		"definition": "kelp_rations_1"
+	},
+	"kelp_rations_2": {
+		"x": 40,
+		"y": -480,
+		"definition": "kelp_rations_2"
+	},
+	"oilskin_1": {
+		"x": 160,
+		"y": -480,
+		"definition": "oilskin_1"
+	},
+	"oilskin_2": {
+		"x": 192,
+		"y": -480,
+		"definition": "oilskin_2"
+	},
+	"sea_salt_cure_1": {
+		"x": 268,
+		"y": -480,
+		"definition": "sea_salt_cure_1"
+	},
+	"sea_salt_cure_2": {
+		"x": 300,
+		"y": -480,
+		"definition": "sea_salt_cure_2"
+	},
+	"crane_arm": {
+		"x": -360,
+		"y": -528,
+		"definition": "crane_arm"
+	},
+	"riptide_engine": {
+		"x": -100,
+		"y": -528,
+		"definition": "riptide_engine"
+	},
+	"black_tide": {
+		"x": 160,
+		"y": -528,
+		"definition": "black_tide"
+	}
+}

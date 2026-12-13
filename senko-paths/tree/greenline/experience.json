@@ -1,0 +1,176 @@
+{
+	"level_limit": 65,
+	"experience_per_level": {
+		"type": "expression",
+		"data": {
+			"expression": "(129 + 11.5 * (level + 1) ^ 1.15) * (1 + clamp(level - 59, 0, 1)) + 620 * max(1 - level, 0)"
+		}
+	},
+	"sources": [
+		{
+			"type": "puffish_skills:mine_block",
+			"data": {
+				"variables": {
+					"wheat": {
+						"operations": [
+							{
+								"type": "get_mined_block_state"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"block": "minecraft:wheat",
+									"state": {
+										"age": "7"
+									}
+								}
+							}
+						]
+					},
+					"carrots": {
+						"operations": [
+							{
+								"type": "get_mined_block_state"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"block": "minecraft:carrots",
+									"state": {
+										"age": "7"
+									}
+								}
+							}
+						]
+					},
+					"potatoes": {
+						"operations": [
+							{
+								"type": "get_mined_block_state"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"block": "minecraft:potatoes",
+									"state": {
+										"age": "7"
+									}
+								}
+							}
+						]
+					},
+					"beetroots": {
+						"operations": [
+							{
+								"type": "get_mined_block_state"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"block": "minecraft:beetroots",
+									"state": {
+										"age": "3"
+									}
+								}
+							}
+						]
+					},
+					"wart": {
+						"operations": [
+							{
+								"type": "get_mined_block_state"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"block": "minecraft:nether_wart",
+									"state": {
+										"age": "3"
+									}
+								}
+							}
+						]
+					},
+					"cocoa": {
+						"operations": [
+							{
+								"type": "get_mined_block_state"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"block": "minecraft:cocoa",
+									"state": {
+										"age": "2"
+									}
+								}
+							}
+						]
+					},
+					"berries": {
+						"operations": [
+							{
+								"type": "get_mined_block_state"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"block": "minecraft:sweet_berry_bush",
+									"state": {
+										"age": "3"
+									}
+								}
+							}
+						]
+					}
+				},
+				"experience": [
+					{
+						"condition": "wheat | carrots | potatoes | beetroots | wart",
+						"expression": "1"
+					},
+					{
+						"condition": "cocoa | berries",
+						"expression": "2"
+					}
+				]
+			}
+		},
+		{
+			"type": "puffish_skills:eat_food",
+			"data": {
+				"variables": {
+					"nutrition": {
+						"operations": [
+							{
+								"type": "get_eaten_item_stack"
+							},
+							{
+								"type": "get_nutrition"
+							}
+						]
+					},
+					"chorus": {
+						"operations": [
+							{
+								"type": "get_eaten_item_stack"
+							},
+							{
+								"type": "puffish_skills:test",
+								"data": {
+									"item": "minecraft:chorus_fruit"
+								}
+							}
+						]
+					}
+				},
+				"experience": [
+					{
+						"condition": "!chorus",
+						"expression": "nutrition * 2"
+					}
+				]
+			}
+		}
+	]
+}
