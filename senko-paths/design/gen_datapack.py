@@ -140,12 +140,10 @@ rc += [say(TRN, t("Talents wiped. All points refunded.",'green')), "playsound mi
 fn('respec/confirm', "\n".join(rc))
 
 # ---------- shared predicates / tags ----------
-js('data/senko/predicate/paths/sneaking.json', {"condition":"minecraft:entity_properties","entity":"this","predicate":{"flags":{"is_sneaking":True}}})
-js('data/senko/predicate/paths/sneak_air.json', {"condition":"minecraft:entity_properties","entity":"this","predicate":{"flags":{"is_sneaking":True,"is_on_ground":False,"is_flying":False}}})
-js('data/senko/predicate/paths/in_water.json', {"condition":"minecraft:any_of","terms":[
-    {"condition":"minecraft:location_check","predicate":{"fluid":{"fluids":"#minecraft:water"}}},
-    {"condition":"minecraft:location_check","offsetY":1,"predicate":{"fluid":{"fluids":"#minecraft:water"}}}]})
-for c in (20, 50): js(f'data/senko/predicate/paths/chance{c}.json', {"condition":"minecraft:random_chance","chance":c/100})
+js('data/senko/predicate/paths/sneaking.json', {"type":"minecraft:entity_properties","entity":"this","predicate":{"minecraft:flags":{"is_sneaking":True}}})
+js('data/senko/predicate/paths/sneak_air.json', {"type":"minecraft:entity_properties","entity":"this","predicate":{"minecraft:flags":{"is_sneaking":True,"is_on_ground":False,"is_fall_flying":False}}})
+js('data/senko/predicate/paths/in_water.json', {"type":"minecraft:entity_properties","entity":"this","predicate":{"minecraft:flags":{"is_in_water":True}}})
+for c in (20, 50): js(f'data/senko/predicate/paths/chance{c}.json', {"type":"minecraft:random_chance","chance":c/100})
 HOSTILE = ['zombie','husk','drowned','zombie_villager','skeleton','stray','bogged','wither_skeleton','creeper','spider','cave_spider',
            'enderman','endermite','silverfish','witch','slime','magma_cube','blaze','ghast','hoglin','zoglin','piglin_brute',
            'zombified_piglin','piglin','phantom','pillager','vindicator','evoker','ravager','vex','illusioner','guardian',
@@ -159,7 +157,7 @@ def adv(name, trigger, cond, func):
 fn('ronin/player', """
 execute if entity @s[tag=senko.wraith] run function senko:paths/ronin/wraith
 execute if entity @s[tag=senko.iron_wall] run function senko:paths/ronin/iron_wall""")
-adv('ronin_kill', 'minecraft:player_killed_entity', {"entity":[{"condition":"minecraft:entity_properties","entity":"this","predicate":{"type":"#senko:hostile"}}]}, 'senko:paths/ronin/on_kill')
+adv('ronin_kill', 'minecraft:player_killed_entity', {"entity":{"type":"minecraft:entity_properties","entity":"this","predicate":{"minecraft:entity_type":"#senko:hostile"}}}, 'senko:paths/ronin/on_kill')
 fn('ronin/on_kill', """
 advancement revoke @s only senko:paths/ronin_kill
 execute unless entity @s[tag=senko.kill_switch] run return 0

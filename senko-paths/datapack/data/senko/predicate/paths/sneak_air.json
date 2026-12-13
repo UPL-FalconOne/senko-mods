@@ -1,11 +1,11 @@
 {
-  "condition": "minecraft:entity_properties",
+  "type": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
-    "flags": {
+    "minecraft:flags": {
       "is_sneaking": true,
       "is_on_ground": false,
-      "is_flying": false
+      "is_fall_flying": false
     }
   }
 }
