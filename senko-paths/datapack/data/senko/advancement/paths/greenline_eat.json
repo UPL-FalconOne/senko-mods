@@ -1,0 +1,11 @@
+{
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {}
+    }
+  },
+  "rewards": {
+    "function": "senko:paths/greenline/on_eat"
+  }
+}

@@ -7,6 +7,7 @@ Home base for everything we build for the Senkō Bay SMP and the Senkō modpack.
 | `senko-ui/` | Senkō UI, the HUD mod (unit frames, hot bars, durability, day counter, info panel and the rest). |
 | `market-extensions/` | Senkō UI: Market Extensions, the Senkō skin for EconomyCraft menus |
 | `deepcore/` | Deepcore, the Pufferfish's Skills mining talent tree plus its datapack |
+| `senko-paths/` | Ronin, Tidewalker, Greenline and Reclamation trees, plus the one-path picker datapack |
 
 Only source goes in here: code, textures, configs and the scripts that build them. Finished jars and zips stay out on purpose (CurseForge is where the finished files go).
 

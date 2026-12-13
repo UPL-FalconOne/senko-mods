@@ -1,0 +1,6220 @@
+{
+	"root": {
+		"title": "Street Contract",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 1.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A name on a list and a number to call. Enough to get you through the gate.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"riot_plating_1": {
+		"title": "Riot Plating I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 1.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Old riot-police plates, cleaned and resold.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_chestplate"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"riot_plating_2": {
+		"title": "Riot Plating II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 3.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Old riot-police plates, cleaned and resold.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_chestplate"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"riot_plating_3": {
+		"title": "Riot Plating III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 3.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Old riot-police plates, cleaned and resold.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_chestplate"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"mono_edge_1": {
+		"title": "Monofilament Edge I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A blade honed down to a single molecule. Mostly marketing. Mostly.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"mono_edge_2": {
+		"title": "Monofilament Edge II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A blade honed down to a single molecule. Mostly marketing. Mostly.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"mono_edge_3": {
+		"title": "Monofilament Edge III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A blade honed down to a single molecule. Mostly marketing. Mostly.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"smart_optics_1": {
+		"title": "Smart Optics I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by 3%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Rangefinder in the eye. Wind, drop, distance. Done.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:spyglass"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_damage",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"smart_optics_2": {
+		"title": "Smart Optics II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by 9%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Rangefinder in the eye. Wind, drop, distance. Done.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:spyglass"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_damage",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"smart_optics_3": {
+		"title": "Smart Optics III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by 9%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Rangefinder in the eye. Wind, drop, distance. Done.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:spyglass"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_damage",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"subdermal_mesh_1": {
+		"title": "Subdermal Mesh I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Riot Plating",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1 heart.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 2 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A weave under the skin. It holds you together.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:apple"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 2,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"subdermal_mesh_2": {
+		"title": "Subdermal Mesh II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 2 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A weave under the skin. It holds you together.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:apple"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 2,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"brace": {
+		"title": "Brace",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Riot Plating",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Plant your feet. Let them come.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:obsidian"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:knockback_resistance",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"servo_wrist_1": {
+		"title": "Servo Wrist I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Monofilament Edge",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack speed by 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Actuators in the forearm. The second swing comes sooner.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:piston"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:attack_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"servo_wrist_2": {
+		"title": "Servo Wrist II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Actuators in the forearm. The second swing comes sooner.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:piston"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:attack_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"shred_edge_1": {
+		"title": "Shred Edge I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Monofilament Edge",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYour attacks ignore 5% of the target's armor.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYour attacks ignore 10% of the target's armor.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Serrated edge. Plates come apart at the seams.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:flint"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:armor_shred",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"shred_edge_2": {
+		"title": "Shred Edge II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYour attacks ignore 10% of the target's armor.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYour attacks ignore 15% of the target's armor.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Serrated edge. Plates come apart at the seams.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:flint"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:armor_shred",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"shred_edge_3": {
+		"title": "Shred Edge III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYour attacks ignore 15% of the target's armor.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Serrated edge. Plates come apart at the seams.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:flint"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:armor_shred",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"rail_bow_1": {
+		"title": "Rail Limbs I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Smart Optics",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases arrow speed from bows by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases arrow speed from bows by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Carbon limbs off a pre-Blackout drone.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:bow"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:bow_projectile_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"rail_bow_2": {
+		"title": "Rail Limbs II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases arrow speed from bows by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Carbon limbs off a pre-Blackout drone.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:bow"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:bow_projectile_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"quiet_boots": {
+		"title": "Quiet Boots",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Smart Optics",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sneaking speed by 10% of walking speed.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Gel soles. No sound on sheet metal.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:leather_boots"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:sneaking_speed",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"shock_gel_1": {
+		"title": "Shock Gel I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Subdermal Mesh",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces melee damage taken by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces melee damage taken by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Impact gel in every pad.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:slime_ball"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"shock_gel_2": {
+		"title": "Shock Gel II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces melee damage taken by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Impact gel in every pad.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:slime_ball"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"kevlar_lining_1": {
+		"title": "Kevlar Lining I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 1 point in Brace",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces damage taken from projectiles by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces damage taken from projectiles by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Sewn-in plates. Skeletons get tired before you do.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:shield"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"kevlar_lining_2": {
+		"title": "Kevlar Lining II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces damage taken from projectiles by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Sewn-in plates. Skeletons get tired before you do.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:shield"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"long_blade_1": {
+		"title": "Long Blade I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Servo Wrist",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack reach by 0.25 blocks.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack reach by 0.5 blocks.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Extra length on the grip. Strike first, from farther out.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stick"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:entity_interaction_range",
+					"value": 0.25,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"long_blade_2": {
+		"title": "Long Blade II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack reach by 0.5 blocks.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Extra length on the grip. Strike first, from farther out.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stick"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:entity_interaction_range",
+					"value": 0.25,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"katana_drills_1": {
+		"title": "Katana Drills I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Shred Edge",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A thousand cuts a day on the rooftop dojo.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:golden_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sword_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"katana_drills_2": {
+		"title": "Katana Drills II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A thousand cuts a day on the rooftop dojo.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:golden_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sword_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"katana_drills_3": {
+		"title": "Katana Drills III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A thousand cuts a day on the rooftop dojo.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:golden_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sword_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"thermal_cloak_1": {
+		"title": "Thermal Cloak I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Rail Limbs",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from 5% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from 10% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hides your heat signature. Mostly from things that see in heat.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:gray_wool"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stealth",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"thermal_cloak_2": {
+		"title": "Thermal Cloak II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from 10% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from 15% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hides your heat signature. Mostly from things that see in heat.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:gray_wool"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stealth",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"thermal_cloak_3": {
+		"title": "Thermal Cloak III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from 15% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hides your heat signature. Mostly from things that see in heat.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:gray_wool"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stealth",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"crossbow_rig_1": {
+		"title": "Crossbow Rig I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 1 point in Quiet Boots",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases bolt speed from crossbows by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases bolt speed from crossbows by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Winch assist, stiffer prod.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:crossbow"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:crossbow_projectile_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"crossbow_rig_2": {
+		"title": "Crossbow Rig II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases bolt speed from crossbows by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Winch assist, stiffer prod.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:crossbow"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:crossbow_projectile_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"toughened_plate_1": {
+		"title": "Toughened Plate I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Shock Gel",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor toughness by 1.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor toughness by 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Heat-treated twice. Big hits stop being big.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_ingot"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor_toughness",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"toughened_plate_2": {
+		"title": "Toughened Plate II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor toughness by 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Heat-treated twice. Big hits stop being big.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_ingot"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor_toughness",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"sweep_protocol": {
+		"title": "Sweep Protocol",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Long Blade",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nSweeping attacks deal 25% of your attack damage.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Wide arcs. Clear the alley.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:sweeping_damage_ratio",
+					"value": 0.25,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"breach_axe": {
+		"title": "Breach Axe",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Katana Drills",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Door-breaching tool, repurposed.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stone_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_damage",
+					"value": 0.04,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"ghost_step_1": {
+		"title": "Ghost Step I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Thermal Cloak",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Roof to roof. Land like you meant it.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:feather"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"ghost_step_2": {
+		"title": "Ghost Step II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Roof to roof. Land like you meant it.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:feather"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"silent_sprint_1": {
+		"title": "Silent Sprint I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Crossbow Rig",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 3%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Gone before they turn around.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sugar"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sprinting_speed",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"silent_sprint_2": {
+		"title": "Silent Sprint II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Gone before they turn around.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sugar"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sprinting_speed",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"bulwark_core_1": {
+		"title": "Bulwark Core I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Toughened Plate",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A gyro-stabilized core in the chest rig. You just stop moving when hit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:netherite_scrap"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:resistance",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"bulwark_core_2": {
+		"title": "Bulwark Core II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A gyro-stabilized core in the chest rig. You just stop moving when hit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:netherite_scrap"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:resistance",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"bulwark_core_3": {
+		"title": "Bulwark Core III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A gyro-stabilized core in the chest rig. You just stop moving when hit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:netherite_scrap"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:resistance",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"anchor_stance_1": {
+		"title": "Anchor Stance I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Kevlar Lining",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by an additional 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Magnet boots, tuned for the dock plates.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:anvil"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:knockback_resistance",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"anchor_stance_2": {
+		"title": "Anchor Stance II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by an additional 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by an additional 30%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Magnet boots, tuned for the dock plates.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:anvil"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:knockback_resistance",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"anchor_stance_3": {
+		"title": "Anchor Stance III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by an additional 30%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Magnet boots, tuned for the dock plates.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:anvil"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:knockback_resistance",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"adrenal_pump_1": {
+		"title": "Adrenal Pump I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 1 point in Sweep Protocol",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by an additional 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A little gland in a little box. It wakes up when you fight.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:redstone"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"adrenal_pump_2": {
+		"title": "Adrenal Pump II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A little gland in a little box. It wakes up when you fight.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:redstone"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"adrenal_pump_3": {
+		"title": "Adrenal Pump III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases melee damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A little gland in a little box. It wakes up when you fight.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:redstone"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"hollow_point_1": {
+		"title": "Hollow Point I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Ghost Step",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by an additional 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Custom heads from a back-alley fletcher.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:arrow"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"hollow_point_2": {
+		"title": "Hollow Point II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Custom heads from a back-alley fletcher.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:arrow"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"hollow_point_3": {
+		"title": "Hollow Point III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases ranged damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Custom heads from a back-alley fletcher.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:arrow"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"dampers_1": {
+		"title": "Dampers I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Crossbow Rig",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sneaking speed by an additional 5% of walking speed.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sneaking speed by an additional 10% of walking speed.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Knee braces with shock dampers. Crouch-walk all night.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:white_wool"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:sneaking_speed",
+					"value": 0.05,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"dampers_2": {
+		"title": "Dampers II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sneaking speed by an additional 10% of walking speed.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Knee braces with shock dampers. Crouch-walk all night.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:white_wool"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:sneaking_speed",
+					"value": 0.05,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"field_patch_1": {
+		"title": "Field Patch I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Bulwark Core",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Self-sealing med layer. Scabs in seconds.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:glistering_melon_slice"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:natural_regeneration",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"field_patch_2": {
+		"title": "Field Patch II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Self-sealing med layer. Scabs in seconds.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:glistering_melon_slice"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:natural_regeneration",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"spiked_plating_1": {
+		"title": "Spiked Plating I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Anchor Stance",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReturns 5% of melee damage you take back to the attacker.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReturns 10% of melee damage you take back to the attacker.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Bite the armor. The armor bites back.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:cactus"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:damage_reflection",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"spiked_plating_2": {
+		"title": "Spiked Plating II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReturns 10% of melee damage you take back to the attacker.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Bite the armor. The armor bites back.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:cactus"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:damage_reflection",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"impact_gloves_1": {
+		"title": "Impact Gloves I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Adrenal Pump",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback dealt by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback dealt by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Weighted knuckles. Keep them at blade's length.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:leather"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:knockback",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"impact_gloves_2": {
+		"title": "Impact Gloves II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback dealt by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Weighted knuckles. Keep them at blade's length.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:leather"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:knockback",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"signal_ghost_1": {
+		"title": "Signal Ghost I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Hollow Point",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from an additional 5% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from an additional 10% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Your rig spoofs a dead channel. Nothing hears you.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sculk_sensor"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stealth",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"signal_ghost_2": {
+		"title": "Signal Ghost II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from an additional 10% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Your rig spoofs a dead channel. Nothing hears you.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sculk_sensor"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stealth",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"subdermal_mesh_2_1": {
+		"title": "Subdermal Mesh Mk II I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Field Patch",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by an additional 1 heart.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by an additional 2 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Second layer. Military spec this time.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:golden_apple"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 2,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"subdermal_mesh_2_2": {
+		"title": "Subdermal Mesh Mk II II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by an additional 2 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Second layer. Military spec this time.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:golden_apple"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 2,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"blood_coil_1": {
+		"title": "Blood Coil I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Adrenal Pump",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for 1% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for 2% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Field-grade nanites. They take a little back with every hit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:fermented_spider_eye"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:life_steal",
+					"value": 0.01,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"blood_coil_2": {
+		"title": "Blood Coil II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for 2% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for 3% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Field-grade nanites. They take a little back with every hit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:fermented_spider_eye"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:life_steal",
+					"value": 0.01,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"blood_coil_3": {
+		"title": "Blood Coil III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for 3% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Field-grade nanites. They take a little back with every hit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:fermented_spider_eye"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:life_steal",
+					"value": 0.01,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"evasion_mesh_1": {
+		"title": "Evasion Mesh I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Signal Ghost",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces damage taken from projectiles by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces damage taken from projectiles by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Deflector weave. Arrows slide off at the wrong angle.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:chainmail_chestplate"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"evasion_mesh_2": {
+		"title": "Evasion Mesh II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces damage taken from projectiles by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces damage taken from projectiles by 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Deflector weave. Arrows slide off at the wrong angle.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:chainmail_chestplate"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"evasion_mesh_3": {
+		"title": "Evasion Mesh III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces damage taken from projectiles by 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Deflector weave. Arrows slide off at the wrong angle.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:chainmail_chestplate"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:ranged_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"stim_injector_1": {
+		"title": "Stim Injector I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Subdermal Mesh Mk II",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases all healing you receive by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases all healing you receive by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Auto-injector on the collar. It knows when you need it.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:potion"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:healing",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"stim_injector_2": {
+		"title": "Stim Injector II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases all healing you receive by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Auto-injector on the collar. It knows when you need it.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:potion"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:healing",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"riot_shield_1": {
+		"title": "Riot Discipline I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Subdermal Mesh Mk II",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces melee damage taken by an additional 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces melee damage taken by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Shield wall training. Elbows in, chin down.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:shield"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"riot_shield_2": {
+		"title": "Riot Discipline II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces melee damage taken by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Shield wall training. Elbows in, chin down.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:shield"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"heavy_edge_1": {
+		"title": "Heavy Edge I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Blood Coil",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by an additional 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"More steel behind the bit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"heavy_edge_2": {
+		"title": "Heavy Edge II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"More steel behind the bit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"heavy_edge_3": {
+		"title": "Heavy Edge III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"More steel behind the bit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"second_cut_1": {
+		"title": "Second Cut I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Blood Coil",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by an additional 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"The first cut opens. The second one closes the deal.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sword_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"second_cut_2": {
+		"title": "Second Cut II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"The first cut opens. The second one closes the deal.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sword_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"second_cut_3": {
+		"title": "Second Cut III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sword damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"The first cut opens. The second one closes the deal.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sword_damage",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"rooftop_runner_1": {
+		"title": "Rooftop Runner I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Evasion Mesh",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases jump strength by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases jump strength by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Spring-loaded heels. The gap is never as wide as it looks.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:rabbit_foot"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:jump",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"rooftop_runner_2": {
+		"title": "Rooftop Runner II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases jump strength by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Spring-loaded heels. The gap is never as wide as it looks.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:rabbit_foot"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:jump",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"tactical_retreat_1": {
+		"title": "Tactical Retreat I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Evasion Mesh",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases movement speed by 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases movement speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Every fight has an exit. You find it first.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:leather_boots"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:movement_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"tactical_retreat_2": {
+		"title": "Tactical Retreat II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases movement speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Every fight has an exit. You find it first.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:leather_boots"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:movement_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"hardpoint_1": {
+		"title": "Hardpoint I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Stim Injector",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by an additional 1.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by an additional 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Bolt-on plates over the joints.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_block"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"hardpoint_2": {
+		"title": "Hardpoint II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by an additional 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Bolt-on plates over the joints.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_block"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"leech_coil_1": {
+		"title": "Leech Coil I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Stim Injector",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for 1% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for 2% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Same nanites as the Edge runners. Slower burn.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:fermented_spider_eye"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:life_steal",
+					"value": 0.01,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"leech_coil_2": {
+		"title": "Leech Coil II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for 2% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Same nanites as the Edge runners. Slower burn.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:fermented_spider_eye"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:life_steal",
+					"value": 0.01,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"reflex_booster_1": {
+		"title": "Reflex Booster I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Blood Coil",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack speed by an additional 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack speed by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Black-clinic nerve job. The world slows down a hair.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:clock"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:attack_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"reflex_booster_2": {
+		"title": "Reflex Booster II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack speed by an additional 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack speed by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Black-clinic nerve job. The world slows down a hair.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:clock"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:attack_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"reflex_booster_3": {
+		"title": "Reflex Booster III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases attack speed by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Black-clinic nerve job. The world slows down a hair.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:clock"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:attack_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"splinter_rounds_1": {
+		"title": "Splinter Rounds I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Dampers",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYour attacks ignore 5% of the target's armor.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYour attacks ignore 10% of the target's armor.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Tips that come apart on impact. Armor doesn't help much.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:tipped_arrow"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:armor_shred",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"splinter_rounds_2": {
+		"title": "Splinter Rounds II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYour attacks ignore 10% of the target's armor.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Tips that come apart on impact. Armor doesn't help much.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:tipped_arrow"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:armor_shred",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"shock_absorber_1": {
+		"title": "Shock Absorber I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Hardpoint",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hydraulic knees. Drop a floor, walk it off.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:slime_block"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"shock_absorber_2": {
+		"title": "Shock Absorber II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hydraulic knees. Drop a floor, walk it off.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:slime_block"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"deep_reserve_1": {
+		"title": "Deep Reserve I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Hardpoint",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 10% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 20% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Built to hold the line all night.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:cooked_beef"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"deep_reserve_2": {
+		"title": "Deep Reserve II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 20% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Built to hold the line all night.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:cooked_beef"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"red_line_1": {
+		"title": "Red Line I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Reflex Booster",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for an additional 1% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for an additional 2% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Run the nanites hotter. Don't ask what they're burning.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:redstone_torch"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:life_steal",
+					"value": 0.01,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"red_line_2": {
+		"title": "Red Line II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nHeals you for an additional 2% of the melee damage you deal.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Run the nanites hotter. Don't ask what they're burning.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:redstone_torch"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:life_steal",
+					"value": 0.01,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"wire_step_1": {
+		"title": "Wire Step I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Reflex Booster",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases movement speed by 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases movement speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Light on your feet. Lighter on the wire.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:feather"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:movement_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"wire_step_2": {
+		"title": "Wire Step II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases movement speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Light on your feet. Lighter on the wire.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:feather"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:movement_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"night_ops_1": {
+		"title": "Night Ops I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Splinter Rounds",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Patch up in the dark. Back out before dawn.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:ender_eye"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:natural_regeneration",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"night_ops_2": {
+		"title": "Night Ops II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Patch up in the dark. Back out before dawn.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:ender_eye"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:natural_regeneration",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"light_frame_1": {
+		"title": "Light Frame I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Splinter Rounds",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by an additional 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hollow-bone implants. You weigh less than you look.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:phantom_membrane"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"light_frame_2": {
+		"title": "Light Frame II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by an additional 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hollow-bone implants. You weigh less than you look.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:phantom_membrane"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"iron_wall": {
+		"title": "Iron Wall",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 50 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Deep Reserve",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nDropping below 30% health gives you Absorption II (4 extra hearts) for 10 seconds. 60 second cooldown.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"When the frame redlines, the emergency plates deploy.\"",
+				"color": "gray",
+				"italic": true
+			},
+			{
+				"text": "\n\nBlack Protocol: locks out Kill Switch and Wraith Protocol.",
+				"color": "#888888",
+				"italic": false
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:netherite_chestplate"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "challenge"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:tag",
+				"data": {
+					"tag": "senko.iron_wall"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 50
+	},
+	"kill_switch": {
+		"title": "Kill Switch",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 50 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Red Line",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nEvery hostile kill gives you Speed I and Regeneration I for 4 seconds.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"When the target drops, the rig dumps the rest of the adrenaline into your legs.\"",
+				"color": "gray",
+				"italic": true
+			},
+			{
+				"text": "\n\nBlack Protocol: locks out Iron Wall and Wraith Protocol.",
+				"color": "#888888",
+				"italic": false
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:netherite_sword"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "challenge"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:tag",
+				"data": {
+					"tag": "senko.kill_switch"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 50
+	},
+	"wraith_protocol": {
+		"title": "Wraith Protocol",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 50 points in Ronin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Night Ops",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nStand still while sneaking for 2 seconds to turn invisible. It drops when you move, attack or stand up.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"The cloak bends light. It only works if you don't.\"",
+				"color": "gray",
+				"italic": true
+			},
+			{
+				"text": "\n\nBlack Protocol: locks out Iron Wall and Kill Switch.",
+				"color": "#888888",
+				"italic": false
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:ender_pearl"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "challenge"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:tag",
+				"data": {
+					"tag": "senko.wraith"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 50
+	}
+}

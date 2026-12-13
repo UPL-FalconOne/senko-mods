@@ -1,0 +1,26 @@
+# Reclamation: 111 nodes, 111 ranks (65 points available)
+armor                        addition      total +5   Salvager +2, Rigger +3
+axe_damage                   multiply_base total +0.15   Timber +0.15
+axe_speed                    multiply_base total +0.44   root +0.05, Timber +0.39
+block_interaction_range      addition      total +2   Timber +1, Rigger +1
+breaking_speed               multiply_base total +0.4   Timber +0.2, Salvager +0.1, Rigger +0.1
+experience                   multiply_base total +0.8   Timber +0.15, Salvager +0.65
+fall_reduction               multiply_base total +0.4   Rigger +0.4
+healing                      multiply_base total +0.4   Salvager +0.2, Rigger +0.2
+jump                         multiply_base total +0.15   Rigger +0.15
+knockback_resistance         addition      total +0.4   Salvager +0.2, Rigger +0.2
+luck                         addition      total +0.5   Salvager +0.5
+max_health                   addition      total +10   Timber +3, Salvager +3, Rigger +4
+melee_resistance             multiply_base total +0.05   Salvager +0.05
+mining_speed                 multiply_base total +0.06   Salvager +0.06
+movement_efficiency          addition      total +0.5   Rigger +0.5
+natural_regeneration         multiply_base total +0.3   Timber +0.1, Salvager +0.2
+oxygen_bonus                 addition      total +1   Salvager +1
+repair_cost                  multiply_base total -0.4   Salvager -0.4
+resistance                   multiply_base total +0.1   Salvager +0.04, Rigger +0.06
+safe_fall_distance           addition      total +5   Rigger +5
+sneaking_speed               addition      total +0.2   Rigger +0.2
+sprinting_speed              multiply_base total +0.12   Timber +0.06, Rigger +0.06
+stamina                      multiply_base total +0.7   Timber +0.3, Salvager +0.2, Rigger +0.2
+stealth                      multiply_base total +0.1   Timber +0.1
+step_height                  addition      total +0.5   Timber +0.5

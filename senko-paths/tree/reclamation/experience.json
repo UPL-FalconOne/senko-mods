@@ -1,0 +1,10 @@
+{
+	"level_limit": 65,
+	"experience_per_level": {
+		"type": "expression",
+		"data": {
+			"expression": "(129 + 11.5 * (level + 1) ^ 1.15) * (1 + clamp(level - 59, 0, 1)) + 620 * max(1 - level, 0)"
+		}
+	},
+	"sources": []
+}

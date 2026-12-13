@@ -1,0 +1,558 @@
+{
+	"root": {
+		"x": -68,
+		"y": 0,
+		"definition": "root",
+		"root": true
+	},
+	"quick_bites_1": {
+		"x": -360,
+		"y": -48,
+		"definition": "quick_bites_1"
+	},
+	"quick_bites_2": {
+		"x": -328,
+		"y": -48,
+		"definition": "quick_bites_2"
+	},
+	"quick_bites_3": {
+		"x": -296,
+		"y": -48,
+		"definition": "quick_bites_3"
+	},
+	"soil_sense_1": {
+		"x": -100,
+		"y": -48,
+		"definition": "soil_sense_1"
+	},
+	"soil_sense_2": {
+		"x": -68,
+		"y": -48,
+		"definition": "soil_sense_2"
+	},
+	"soil_sense_3": {
+		"x": -36,
+		"y": -48,
+		"definition": "soil_sense_3"
+	},
+	"pack_bond_1": {
+		"x": 160,
+		"y": -48,
+		"definition": "pack_bond_1"
+	},
+	"pack_bond_2": {
+		"x": 192,
+		"y": -48,
+		"definition": "pack_bond_2"
+	},
+	"pack_bond_3": {
+		"x": 224,
+		"y": -48,
+		"definition": "pack_bond_3"
+	},
+	"slow_burn_1": {
+		"x": -360,
+		"y": -96,
+		"definition": "slow_burn_1"
+	},
+	"slow_burn_2": {
+		"x": -328,
+		"y": -96,
+		"definition": "slow_burn_2"
+	},
+	"taste_test": {
+		"x": -252,
+		"y": -96,
+		"definition": "taste_test"
+	},
+	"field_boots_1": {
+		"x": -100,
+		"y": -96,
+		"definition": "field_boots_1"
+	},
+	"field_boots_2": {
+		"x": -68,
+		"y": -96,
+		"definition": "field_boots_2"
+	},
+	"quick_hands_1": {
+		"x": 8,
+		"y": -96,
+		"definition": "quick_hands_1"
+	},
+	"quick_hands_2": {
+		"x": 40,
+		"y": -96,
+		"definition": "quick_hands_2"
+	},
+	"quick_hands_3": {
+		"x": 72,
+		"y": -96,
+		"definition": "quick_hands_3"
+	},
+	"vet_kit_1": {
+		"x": 160,
+		"y": -96,
+		"definition": "vet_kit_1"
+	},
+	"vet_kit_2": {
+		"x": 192,
+		"y": -96,
+		"definition": "vet_kit_2"
+	},
+	"saddle_up": {
+		"x": 268,
+		"y": -96,
+		"definition": "saddle_up"
+	},
+	"broth_base_1": {
+		"x": -360,
+		"y": -144,
+		"definition": "broth_base_1"
+	},
+	"broth_base_2": {
+		"x": -328,
+		"y": -144,
+		"definition": "broth_base_2"
+	},
+	"spice_rack_1": {
+		"x": -252,
+		"y": -144,
+		"definition": "spice_rack_1"
+	},
+	"spice_rack_2": {
+		"x": -220,
+		"y": -144,
+		"definition": "spice_rack_2"
+	},
+	"irrigation_1": {
+		"x": -100,
+		"y": -144,
+		"definition": "irrigation_1"
+	},
+	"irrigation_2": {
+		"x": -68,
+		"y": -144,
+		"definition": "irrigation_2"
+	},
+	"harvester_1": {
+		"x": 8,
+		"y": -144,
+		"definition": "harvester_1"
+	},
+	"harvester_2": {
+		"x": 40,
+		"y": -144,
+		"definition": "harvester_2"
+	},
+	"harvester_3": {
+		"x": 72,
+		"y": -144,
+		"definition": "harvester_3"
+	},
+	"alpha_training_1": {
+		"x": 160,
+		"y": -144,
+		"definition": "alpha_training_1"
+	},
+	"alpha_training_2": {
+		"x": 192,
+		"y": -144,
+		"definition": "alpha_training_2"
+	},
+	"alpha_training_3": {
+		"x": 224,
+		"y": -144,
+		"definition": "alpha_training_3"
+	},
+	"horse_whisperer_1": {
+		"x": 268,
+		"y": -144,
+		"definition": "horse_whisperer_1"
+	},
+	"horse_whisperer_2": {
+		"x": 300,
+		"y": -144,
+		"definition": "horse_whisperer_2"
+	},
+	"iron_stomach_1": {
+		"x": -360,
+		"y": -192,
+		"definition": "iron_stomach_1"
+	},
+	"iron_stomach_2": {
+		"x": -328,
+		"y": -192,
+		"definition": "iron_stomach_2"
+	},
+	"raised_beds": {
+		"x": -100,
+		"y": -192,
+		"definition": "raised_beds"
+	},
+	"sun_hat": {
+		"x": 8,
+		"y": -192,
+		"definition": "sun_hat"
+	},
+	"pack_medic_1": {
+		"x": 160,
+		"y": -192,
+		"definition": "pack_medic_1"
+	},
+	"pack_medic_2": {
+		"x": 192,
+		"y": -192,
+		"definition": "pack_medic_2"
+	},
+	"trail_rider_1": {
+		"x": 268,
+		"y": -192,
+		"definition": "trail_rider_1"
+	},
+	"trail_rider_2": {
+		"x": 300,
+		"y": -192,
+		"definition": "trail_rider_2"
+	},
+	"full_belly_1": {
+		"x": -360,
+		"y": -240,
+		"definition": "full_belly_1"
+	},
+	"full_belly_2": {
+		"x": -328,
+		"y": -240,
+		"definition": "full_belly_2"
+	},
+	"full_belly_3": {
+		"x": -296,
+		"y": -240,
+		"definition": "full_belly_3"
+	},
+	"street_food_1": {
+		"x": -252,
+		"y": -240,
+		"definition": "street_food_1"
+	},
+	"street_food_2": {
+		"x": -220,
+		"y": -240,
+		"definition": "street_food_2"
+	},
+	"street_food_3": {
+		"x": -188,
+		"y": -240,
+		"definition": "street_food_3"
+	},
+	"rich_soil_1": {
+		"x": -100,
+		"y": -240,
+		"definition": "rich_soil_1"
+	},
+	"rich_soil_2": {
+		"x": -68,
+		"y": -240,
+		"definition": "rich_soil_2"
+	},
+	"rich_soil_3": {
+		"x": -36,
+		"y": -240,
+		"definition": "rich_soil_3"
+	},
+	"feed_formula_1": {
+		"x": 160,
+		"y": -240,
+		"definition": "feed_formula_1"
+	},
+	"feed_formula_2": {
+		"x": 192,
+		"y": -240,
+		"definition": "feed_formula_2"
+	},
+	"feed_formula_3": {
+		"x": 224,
+		"y": -240,
+		"definition": "feed_formula_3"
+	},
+	"rodeo_grip_1": {
+		"x": 268,
+		"y": -240,
+		"definition": "rodeo_grip_1"
+	},
+	"rodeo_grip_2": {
+		"x": 300,
+		"y": -240,
+		"definition": "rodeo_grip_2"
+	},
+	"bone_broth_1": {
+		"x": -360,
+		"y": -288,
+		"definition": "bone_broth_1"
+	},
+	"bone_broth_2": {
+		"x": -328,
+		"y": -288,
+		"definition": "bone_broth_2"
+	},
+	"hot_kitchen_1": {
+		"x": -252,
+		"y": -288,
+		"definition": "hot_kitchen_1"
+	},
+	"hot_kitchen_2": {
+		"x": -220,
+		"y": -288,
+		"definition": "hot_kitchen_2"
+	},
+	"compost_chem_1": {
+		"x": 8,
+		"y": -288,
+		"definition": "compost_chem_1"
+	},
+	"compost_chem_2": {
+		"x": 40,
+		"y": -288,
+		"definition": "compost_chem_2"
+	},
+	"shepherd_1": {
+		"x": 160,
+		"y": -288,
+		"definition": "shepherd_1"
+	},
+	"shepherd_2": {
+		"x": 192,
+		"y": -288,
+		"definition": "shepherd_2"
+	},
+	"hearty_1": {
+		"x": -252,
+		"y": -336,
+		"definition": "hearty_1"
+	},
+	"hearty_2": {
+		"x": -220,
+		"y": -336,
+		"definition": "hearty_2"
+	},
+	"long_rows_1": {
+		"x": -100,
+		"y": -336,
+		"definition": "long_rows_1"
+	},
+	"long_rows_2": {
+		"x": -68,
+		"y": -336,
+		"definition": "long_rows_2"
+	},
+	"long_rows_3": {
+		"x": -36,
+		"y": -336,
+		"definition": "long_rows_3"
+	},
+	"handler_frame_1": {
+		"x": 268,
+		"y": -336,
+		"definition": "handler_frame_1"
+	},
+	"handler_frame_2": {
+		"x": 300,
+		"y": -336,
+		"definition": "handler_frame_2"
+	},
+	"handler_frame_3": {
+		"x": 332,
+		"y": -336,
+		"definition": "handler_frame_3"
+	},
+	"line_cook_1": {
+		"x": -360,
+		"y": -384,
+		"definition": "line_cook_1"
+	},
+	"line_cook_2": {
+		"x": -328,
+		"y": -384,
+		"definition": "line_cook_2"
+	},
+	"comfort_food_1": {
+		"x": -252,
+		"y": -384,
+		"definition": "comfort_food_1"
+	},
+	"comfort_food_2": {
+		"x": -220,
+		"y": -384,
+		"definition": "comfort_food_2"
+	},
+	"field_hardened_1": {
+		"x": -100,
+		"y": -384,
+		"definition": "field_hardened_1"
+	},
+	"field_hardened_2": {
+		"x": -68,
+		"y": -384,
+		"definition": "field_hardened_2"
+	},
+	"field_hardened_3": {
+		"x": -36,
+		"y": -384,
+		"definition": "field_hardened_3"
+	},
+	"scarecrow_tech_1": {
+		"x": 8,
+		"y": -384,
+		"definition": "scarecrow_tech_1"
+	},
+	"scarecrow_tech_2": {
+		"x": 40,
+		"y": -384,
+		"definition": "scarecrow_tech_2"
+	},
+	"scarecrow_tech_3": {
+		"x": 72,
+		"y": -384,
+		"definition": "scarecrow_tech_3"
+	},
+	"lead_hand_1": {
+		"x": 160,
+		"y": -384,
+		"definition": "lead_hand_1"
+	},
+	"lead_hand_2": {
+		"x": 192,
+		"y": -384,
+		"definition": "lead_hand_2"
+	},
+	"ranch_boots_1": {
+		"x": 268,
+		"y": -384,
+		"definition": "ranch_boots_1"
+	},
+	"ranch_boots_2": {
+		"x": 300,
+		"y": -384,
+		"definition": "ranch_boots_2"
+	},
+	"night_market_1": {
+		"x": -360,
+		"y": -432,
+		"definition": "night_market_1"
+	},
+	"night_market_2": {
+		"x": -328,
+		"y": -432,
+		"definition": "night_market_2"
+	},
+	"heat_tolerance_1": {
+		"x": -252,
+		"y": -432,
+		"definition": "heat_tolerance_1"
+	},
+	"heat_tolerance_2": {
+		"x": -220,
+		"y": -432,
+		"definition": "heat_tolerance_2"
+	},
+	"seed_vault_1": {
+		"x": -100,
+		"y": -432,
+		"definition": "seed_vault_1"
+	},
+	"seed_vault_2": {
+		"x": -68,
+		"y": -432,
+		"definition": "seed_vault_2"
+	},
+	"seed_vault_3": {
+		"x": -36,
+		"y": -432,
+		"definition": "seed_vault_3"
+	},
+	"long_trails_1": {
+		"x": 268,
+		"y": -432,
+		"definition": "long_trails_1"
+	},
+	"long_trails_2": {
+		"x": 300,
+		"y": -432,
+		"definition": "long_trails_2"
+	},
+	"caravan_cook_1": {
+		"x": -360,
+		"y": -480,
+		"definition": "caravan_cook_1"
+	},
+	"caravan_cook_2": {
+		"x": -328,
+		"y": -480,
+		"definition": "caravan_cook_2"
+	},
+	"gut_armor_1": {
+		"x": -252,
+		"y": -480,
+		"definition": "gut_armor_1"
+	},
+	"gut_armor_2": {
+		"x": -220,
+		"y": -480,
+		"definition": "gut_armor_2"
+	},
+	"bulk_hauling_1": {
+		"x": -100,
+		"y": -480,
+		"definition": "bulk_hauling_1"
+	},
+	"bulk_hauling_2": {
+		"x": -68,
+		"y": -480,
+		"definition": "bulk_hauling_2"
+	},
+	"pollinator_1": {
+		"x": 8,
+		"y": -480,
+		"definition": "pollinator_1"
+	},
+	"pollinator_2": {
+		"x": 40,
+		"y": -480,
+		"definition": "pollinator_2"
+	},
+	"breeder_eye_1": {
+		"x": 160,
+		"y": -480,
+		"definition": "breeder_eye_1"
+	},
+	"breeder_eye_2": {
+		"x": 192,
+		"y": -480,
+		"definition": "breeder_eye_2"
+	},
+	"ranch_hardened_1": {
+		"x": 268,
+		"y": -480,
+		"definition": "ranch_hardened_1"
+	},
+	"ranch_hardened_2": {
+		"x": 300,
+		"y": -480,
+		"definition": "ranch_hardened_2"
+	},
+	"full_course": {
+		"x": -360,
+		"y": -528,
+		"definition": "full_course"
+	},
+	"bloom_protocol": {
+		"x": -100,
+		"y": -528,
+		"definition": "bloom_protocol"
+	},
+	"pack_leader": {
+		"x": 160,
+		"y": -528,
+		"definition": "pack_leader"
+	}
+}
