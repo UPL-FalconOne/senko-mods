@@ -1,0 +1,553 @@
+package com.senko.uiskills;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.senko.uiskills.Tree.Look;
+import com.senko.uiskills.Tree.Talent;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.ItemStack;
+import net.puffish.skillsmod.client.SkillsClientMod;
+import net.puffish.skillsmod.client.config.ClientIconConfig;
+import net.puffish.skillsmod.client.data.ClientCategoryData;
+import net.puffish.skillsmod.client.data.ClientSkillScreenData;
+import net.puffish.skillsmod.client.network.packets.out.SkillClickOutPacket;
+
+import java.util.*;
+
+import static com.senko.uiskills.Gfx.*;
+
+/**
+ * Design B "Dossier" (Talon, Dec 13): spec rail on the left, one spec's talents as cards in the middle,
+ * details of the hovered talent on the right. Laid out on a 960x540 canvas (GUI scale 2 at 1080p) and scaled to fit.
+ * Click a card to learn its next rank, the same click Pufferfish's own screen sends.
+ */
+public final class SenkoSkillsScreen extends Screen {
+    private static final int CW = 960, CH = 540;
+    private static final int PX = 24, PY = 12, PW = 912, PH = 516;
+    private static final int CARD_W = 150, CARD_H = 28;
+    private static final String[] SPEC_KEY = {"L", "C", "R"};
+
+    /** Spec names per tree (not in Pufferfish's data): left, centre, right; then roles. */
+    private static final Map<String, String[]> SPECS = Map.of(
+            "miner", new String[]{"TUNNEL RAT", "EXCAVATOR", "PROSPECTOR", "SURVIVAL", "SPEED", "LOOT"},
+            "ronin", new String[]{"BULWARK", "EDGE", "GHOST", "TANK", "MELEE", "RANGED / STEALTH"},
+            "tidewalker", new String[]{"DOCKHAND", "DIVER", "ANGLER", "HARBOR WORK", "UNDERWATER", "FISHING"},
+            "greenline", new String[]{"COOK", "GROWER", "RANCHER", "FOOD", "CROPS", "ANIMALS"},
+            "reclamation", new String[]{"RIGGER", "TIMBER", "SALVAGER", "BUILDING AT HEIGHT", "LUMBER", "REPAIR / RECYCLE"});
+
+    private static final Map<Identifier, Integer> lastSpec = new HashMap<>();
+
+    private final ClientSkillScreenData data;
+    private Identifier categoryId;
+    private int spec = -1;
+    private Talent shown;           // talent in the detail pane (last hovered)
+
+    private float s = 1f;
+    private float ox, oy;
+
+    /** Hit boxes of the last frame, canvas coordinates. */
+    private record Hit(int x, int y, int w, int h, Runnable action, Talent talent) {
+        boolean in(double mx, double my) { return mx >= x && my >= y && mx < x + w && my < y + h; }
+    }
+    private final List<Hit> hits = new ArrayList<>();
+
+    public SenkoSkillsScreen(ClientSkillScreenData data, Optional<Identifier> categoryId) {
+        super(Component.literal("Skills"));
+        this.data = data;
+        this.categoryId = categoryId.orElse(null);
+    }
+
+    /** True when every visible category follows the Senkō layout. */
+    public static boolean supports(ClientSkillScreenData data) {
+        if (data.getCategoriesCount() == 0) return false;
+        return data.streamCategories().allMatch(c -> Tree.of(c.getConfig()).isPresent());
+    }
+
+    private Optional<ClientCategoryData> category() {
+        if (categoryId != null) {
+            Optional<ClientCategoryData> c = data.getCategory(categoryId);
+            if (c.isPresent()) return c;
+        }
+        Optional<ClientCategoryData> first = data.streamCategories().findFirst();
+        first.ifPresent(c -> categoryId = c.getConfig().id());
+        return first;
+    }
+
+    @Override public boolean isPauseScreen() { return false; }
+
+    @Override public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        g.fill(0, 0, width, height, 0x90020308);
+    }
+
+    // ------------------------------------------------------------------ render
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        hits.clear();
+        Optional<ClientCategoryData> oc = category();
+        if (oc.isEmpty()) { onClose(); return; }
+        ClientCategoryData cat = oc.get();
+        Optional<Tree> ot = Tree.of(cat.getConfig());
+        if (ot.isEmpty()) { onClose(); return; }
+        Tree tree = ot.get();
+        if (spec < 0) spec = lastSpec.getOrDefault(categoryId, busiestSpec(tree, cat));
+
+        s = Math.min(width / (float) CW, height / (float) CH);
+        ox = (width - CW * s) / 2f;
+        oy = (height - CH * s) / 2f;
+        double mx = (mouseX - ox) / s, my = (mouseY - oy) / s;
+
+        Font font = this.font;
+        g.pose().pushMatrix();
+        g.pose().translate(ox, oy);
+        g.pose().scale(s, s);
+
+        glass(g, PX, PY, PW, PH);
+        Edges.draw(g, PX, PY, PX + PW, PY + PH, 8, Edges.CYAN, Edges.PINK);
+
+        String[] names = SPECS.getOrDefault(categoryId.getPath(), new String[]{"LEFT", "CENTER", "RIGHT", "", "", ""});
+        Talent hover = null;
+        for (Talent t : tree.specs.get(spec)) if (in(mx, my, cardX(t), cardY(t), CARD_W, CARD_H)) hover = t;
+        if (hover != null) shown = hover;
+        if (shown == null || !tree.talents.contains(shown) || shown.spec != spec) shown = firstUseful(tree, cat);
+
+        // --- layer 1: shapes and item icons
+        drawConnections(g, tree, cat);
+        for (Talent t : tree.specs.get(spec)) drawCard(g, tree, cat, t, t == hover);
+        drawRailShapes(g, tree, cat, names, mx, my);
+        drawDetailShapes(g, tree, cat);
+
+        // --- layer 2: dimming over icons, then all text
+        g.nextStratum();
+        for (Talent t : tree.specs.get(spec)) dimIcon(g, tree, cat, t);
+        drawHeader(g, font, cat, tree);
+        drawRailText(g, font, tree, cat, names);
+        drawCenterText(g, font, tree, cat, names);
+        for (Talent t : tree.specs.get(spec)) drawCardText(g, font, tree, cat, t);
+        drawDetailText(g, font, tree, cat, mx, my);
+        drawFooter(g, font, mx, my);
+
+        g.pose().popMatrix();
+    }
+
+    private static boolean in(double mx, double my, int x, int y, int w, int h) { return mx >= x && my >= y && mx < x + w && my < y + h; }
+
+    private int busiestSpec(Tree tree, ClientCategoryData cat) {
+        int best = 1, bp = -1;
+        for (int i = 0; i < 3; i++) { int p = tree.specPoints(cat, i); if (p > bp) { bp = p; best = i; } }
+        return bp == 0 ? 1 : best;
+    }
+
+    private Talent firstUseful(Tree tree, ClientCategoryData cat) {
+        List<Talent> list = tree.specs.get(spec);
+        for (Talent t : list) if (tree.canLearn(cat, t)) return t;
+        for (Talent t : list) if (Tree.rank(cat, t) < t.n()) return t;
+        return list.isEmpty() ? null : list.get(list.size() - 1);
+    }
+
+    // ------------------------------------------------------------------ layout
+
+    private static int cardX(Talent t) { return t.slot == 0 ? 268 : 438; }
+    private int cardY(Talent t) { return 80 + (t.tier - 1) * 39 + (t.tier >= 11 ? 8 : 0); }
+    private static int tierY(int tier) { return 80 + (tier - 1) * 39 + (tier >= 11 ? 8 : 0); }
+
+    // ------------------------------------------------------------------ header / footer
+
+    private void drawHeader(GuiGraphicsExtractor g, Font font, ClientCategoryData cat, Tree tree) {
+        text(g, font, "SENKŌ-OS // PATHS.SYS", F8, 40, 27, MUT);
+        int limit = cat.getConfig().levelLimit();
+        String lv = String.valueOf(cat.getCurrentLevel());
+        String tail = limit > 0 && limit < Integer.MAX_VALUE ? "/" + limit : "";
+        int x = 920 - width(font, tail, F8);
+        text(g, font, tail, F8, x, 27, MUT);
+        x -= width(font, lv, F8);
+        text(g, font, lv, F8, x, 27, CYAN);
+        x -= width(font, "LEVEL ", F8);
+        text(g, font, "LEVEL ", F8, x, 27, MUT);
+        rule(g, 36, 46, 888, 0x5A2EE6E6);
+    }
+
+    private void drawFooter(GuiGraphicsExtractor g, Font font, double mx, double my) {
+        String close = "[ CLOSE ]";
+        int w = width(font, close, F7) + 12, x = 920 - w, y = 488;
+        boolean h = in(mx, my, x, y, w, 15);
+        if (h) g.fill(x, y, x + w, y + 15, 0x29FF3EA5);
+        box(g, x, y, w, 15, PINK);
+        text(g, font, close, F7, x + 6, y + 4, PINK);
+        hits.add(new Hit(x, y, w, 15, this::onClose, null));
+    }
+
+    // ------------------------------------------------------------------ left rail
+
+    private void drawRailShapes(GuiGraphicsExtractor g, Tree tree, ClientCategoryData cat, String[] names, double mx, double my) {
+        if (cat.getConfig().icon() instanceof ClientIconConfig.ItemIconConfig ic) {
+            g.pose().pushMatrix();
+            g.pose().translate(36, 58);
+            g.pose().scale(1.5f, 1.5f);
+            g.item(ic.item(), 0, 0);
+            g.pose().popMatrix();
+        }
+        int y = 130;
+        for (int i = 0; i < 3; i++) {
+            boolean on = i == spec, h = in(mx, my, 36, y, 170, 46);
+            if (on) g.fill(36, y, 206, y + 46, 0x1A2EE6E6);
+            else if (h) g.fill(36, y, 206, y + 46, 0x0F2EE6E6);
+            box(g, 36, y, 170, 46, on ? CYAN : (h ? 0x802EE6E6 : 0x402EE6E6));
+            int p = tree.specPoints(cat, i), max = Math.max(1, tree.specRanks(i));
+            g.fill(44, y + 33, 198, y + 36, 0x262EE6E6);
+            g.fill(44, y + 33, 44 + Math.min(154, 154 * p / max), y + 36, CYAN);
+            final int idx = i;
+            hits.add(new Hit(36, y, 170, 46, () -> setSpec(idx), null));
+            y += 54;
+        }
+        rule(g, 36, 300, 170, 0x5A2EE6E6);
+        if (cat.hasExperience()) {
+            float prog = Math.max(0f, Math.min(1f, cat.getExperienceProgress()));
+            g.fill(36, 364, 206, 367, 0x26FF3EA5);
+            g.fill(36, 364, 36 + Math.round(170 * prog), 367, PINK);
+        }
+        // more than one path unlocked: arrows to switch
+        if (data.getCategoriesCount() > 1) {
+            hits.add(new Hit(150, 56, 24, 16, () -> cycleCategory(-1), null));
+            hits.add(new Hit(180, 56, 24, 16, () -> cycleCategory(1), null));
+        }
+    }
+
+    private void drawRailText(GuiGraphicsExtractor g, Font font, Tree tree, ClientCategoryData cat, String[] names) {
+        text(g, font, tree.pathName().toUpperCase(Locale.ROOT), F13, 68, 58, CYAN);
+        text(g, font, tree.division(), F65, 68, 76, MUT);
+        String lore = tree.lore();
+        if (!lore.isEmpty()) {
+            List<FormattedCharSequence> lines = font.split(t("\"" + lore + "\"", F7, Style.EMPTY.withItalic(true)), 170);
+            int y = 94;
+            for (FormattedCharSequence l : lines) { g.text(font, l, 36, y, GRAY, false); y += 10; if (y > 124) break; }
+        }
+        if (data.getCategoriesCount() > 1) {
+            text(g, font, "◂", F11, 156, 58, CYAN);
+            text(g, font, "▸", F11, 186, 58, CYAN);
+        }
+        int y = 130;
+        for (int i = 0; i < 3; i++) {
+            boolean on = i == spec;
+            text(g, font, names[i], F9, 44, y + 6, on ? CYAN : 0xFFB8D8DC);
+            textRight(g, font, String.valueOf(tree.specPoints(cat, i)), F9, 198, y + 6, PINK);
+            text(g, font, names[i + 3], F65, 44, y + 19, MUT);
+            y += 54;
+        }
+        text(g, font, "POINTS AVAILABLE", F7, 36, 310, MUT);
+        text(g, font, String.valueOf(cat.getPointsLeft()), F22, 36, 322, PINK);
+        int x = 36;
+        x += text(g, font, "SPENT ", F7, x, 352, MUT);
+        x += text(g, font, String.valueOf(cat.getSpentPoints()), F7, x, 352, CYAN);
+        if (cat.hasExperience()) {
+            text(g, font, " · NEXT LEVEL", F7, x, 352, MUT);
+            boolean max = cat.getCurrentLevel() >= cat.getConfig().levelLimit();
+            text(g, font, max ? "MAX LEVEL" : cat.getCurrentExperience() + " / " + cat.getRequiredExperience() + " XP", F65, 36, 372, MUT);
+        }
+        text(g, font, "CLICK: LEARN A RANK", F65, 36, 460, MUT);
+        text(g, font, "TAB: NEXT SPEC", F65, 36, 470, MUT);
+        text(g, font, "RESPEC: ZAIBATSU TRAINER", F65, 36, 480, MUT);
+    }
+
+    private void setSpec(int i) {
+        if (i == spec) return;
+        spec = i;
+        shown = null;
+        lastSpec.put(categoryId, i);
+        click();
+    }
+
+    private void cycleCategory(int dir) {
+        List<ClientCategoryData> list = data.streamCategories().toList();
+        if (list.size() < 2) return;
+        int i = 0;
+        for (int k = 0; k < list.size(); k++) if (list.get(k).getConfig().id().equals(categoryId)) i = k;
+        categoryId = list.get(Math.floorMod(i + dir, list.size())).getConfig().id();
+        spec = -1;
+        shown = null;
+        click();
+    }
+
+    // ------------------------------------------------------------------ centre: cards
+
+    private void drawCenterText(GuiGraphicsExtractor g, Font font, Tree tree, ClientCategoryData cat, String[] names) {
+        int x = 232;
+        x += text(g, font, names[spec], F11, x, 58, CYAN);
+        String role = names[spec + 3];
+        text(g, font, "  // " + (role.isEmpty() ? "" : role + " · ") + tree.specPoints(cat, spec) + " POINTS", F7, x, 61, MUT);
+        for (int tier = 1; tier <= tree.maxTier; tier++) {
+            int req = requiredFor(tree, tier);
+            textRight(g, font, String.valueOf(req), F65, 260, tierY(tier) + 10, cat.getSpentPoints() >= req ? CYAN : DARKNUM);
+        }
+        textRight(g, font, "BLACK PROTOCOL · ONE OF 3", F65, 590, tierY(tree.maxTier) - 14, PINK);
+    }
+
+    private int requiredFor(Tree tree, int tier) {
+        for (Talent t : tree.talents) if (t.tier == tier) return t.required();
+        return 0;
+    }
+
+    private void drawConnections(GuiGraphicsExtractor g, Tree tree, ClientCategoryData cat) {
+        g.fill(216, 56, 217, 516, 0x262EE6E6);
+        g.fill(612, 56, 613, 516, 0x262EE6E6);
+        int by = tierY(tree.maxTier) - 8;
+        rule(g, 262, by, 330, 0x8CFF3EA5);
+        List<Talent> list = tree.specs.get(spec);
+        for (Talent t : list) {
+            Talent p = t.parent;
+            if (p == null) continue;
+            boolean lit = Tree.rank(cat, p) >= p.n();
+            boolean done = Tree.rank(cat, t) >= t.n();
+            int col = lit && done ? PINK : (lit ? 0xFF2E8F96 : 0xFF1C282C);
+            int ax = cardX(p) + 12, ay = cardY(p) + CARD_H, bx = cardX(t) + 12, bot = cardY(t);
+            boolean blocked = false;
+            if (p.slot == t.slot)
+                for (Talent o : list) if (o != t && o != p && o.slot == t.slot && o.tier > p.tier && o.tier < t.tier) blocked = true;
+            if (p.slot == t.slot && !blocked) {
+                vline(g, ax, ay, bot, col);
+            } else if (p.slot == t.slot) {
+                int gx = cardX(t) - 8;
+                vline(g, ax, ay, ay + 5, col);
+                hline(g, ax, gx, ay + 5, col);
+                vline(g, gx, ay + 5, bot - 5, col);
+                hline(g, gx, bx, bot - 5, col);
+                vline(g, bx, bot - 5, bot, col);
+            } else {
+                vline(g, ax, ay, ay + 5, col);
+                hline(g, ax, bx, ay + 5, col);
+                vline(g, bx, ay + 5, bot, col);
+            }
+        }
+    }
+
+    private int border(Look l) {
+        return switch (l) {
+            case MAX -> PINK;
+            case PART, OPEN -> CYAN;
+            case GATED, NO_POINTS -> 0x4D2EE6E6;
+            case LOCKED, OUT -> 0xFF1F2A2E;
+            case SEALED -> 0xFF5A2040;
+        };
+    }
+
+    private int textColor(Look l) {
+        return switch (l) {
+            case MAX -> PINK;
+            case PART, OPEN -> CYAN;
+            case GATED, NO_POINTS -> 0xFF4F6E74;
+            case LOCKED, OUT -> 0xFF3A4A4E;
+            case SEALED -> 0xFF7A3A5A;
+        };
+    }
+
+    private void drawCard(GuiGraphicsExtractor g, Tree tree, ClientCategoryData cat, Talent t, boolean hover) {
+        Look l = tree.look(cat, t);
+        int x = cardX(t), y = cardY(t);
+        int bg = switch (l) {
+            case MAX -> 0x14FF3EA5;
+            case PART, OPEN -> 0x142EE6E6;
+            default -> 0xE605070D;
+        };
+        g.fill(x, y, x + CARD_W, y + CARD_H, bg);
+        if (hover) {
+            g.fill(x, y, x + CARD_W, y + CARD_H, 0x12FFFFFF);
+            box(g, x - 1, y - 1, CARD_W + 2, CARD_H + 2, 0x59FFFFFF);
+            box(g, x, y, CARD_W, CARD_H, 0xFFFFFFFF);
+        } else if (l == Look.GATED || l == Look.NO_POINTS) dashBox(g, x, y, CARD_W, CARD_H, border(l));
+        else box(g, x, y, CARD_W, CARD_H, border(l));
+        if (!t.icon.isEmpty()) g.item(t.icon, x + 5, y + 6);
+        // rank pips
+        int r = Tree.rank(cat, t), tc = textColor(l);
+        int px = x + 27, py = y + 18;
+        for (int i = 0; i < t.n(); i++) {
+            int c = i < r ? tc : ((l == Look.OPEN || l == Look.PART) ? 0x592EE6E6 : 0x405A6E78);
+            g.fill(px, py, px + 7, py + 3, c);
+            px += 9;
+        }
+        hits.add(new Hit(x, y, CARD_W, CARD_H, () -> learn(tree, cat, t), t));
+    }
+
+    private void dimIcon(GuiGraphicsExtractor g, Tree tree, ClientCategoryData cat, Talent t) {
+        Look l = tree.look(cat, t);
+        int a = switch (l) {
+            case GATED, NO_POINTS -> 0x8C;
+            case LOCKED, OUT, SEALED -> 0xB8;
+            default -> 0;
+        };
+        if (a > 0) g.fill(cardX(t) + 5, cardY(t) + 6, cardX(t) + 21, cardY(t) + 22, (a << 24) | 0x05070D);
+    }
+
+    private void drawCardText(GuiGraphicsExtractor g, Font font, Tree tree, ClientCategoryData cat, Talent t) {
+        Look l = tree.look(cat, t);
+        int x = cardX(t), y = cardY(t), tc = textColor(l);
+        text(g, font, t.name.toUpperCase(Locale.ROOT), F75, x + 27, y + 7, tc);
+        int r = Tree.rank(cat, t);
+        String right = switch (l) {
+            case MAX, PART, OPEN -> r + "/" + t.n();
+            case GATED -> t.required() + " PTS";
+            case NO_POINTS -> "NO POINTS";
+            case SEALED -> "SEALED";
+            case OUT -> "LOCKED OUT";
+            case LOCKED -> "";
+        };
+        int rc = l == Look.SEALED ? PINK : (l == Look.GATED || l == Look.NO_POINTS ? 0xFF4F6E74 : tc);
+        if (!right.isEmpty()) textRight(g, font, right, l == Look.MAX || l == Look.PART || l == Look.OPEN ? F7 : F65, x + CARD_W - 6, y + 11, rc);
+    }
+
+    // ------------------------------------------------------------------ right: details
+
+    private void drawDetailShapes(GuiGraphicsExtractor g, Tree tree, ClientCategoryData cat) {
+        if (shown == null) return;
+        Look l = tree.look(cat, shown);
+        boolean bp = tree.isProtocol(shown);
+        int bc = bp ? 0xFF5A2040 : border(l);
+        g.fill(628, 76, 668, 116, bp ? 0xFF12060C : 0xFF05070D);
+        if (l == Look.GATED || l == Look.NO_POINTS) dashBox(g, 628, 76, 40, 40, bc); else box(g, 628, 76, 40, 40, bc);
+        if (!shown.icon.isEmpty()) {
+            g.pose().pushMatrix();
+            g.pose().translate(632, 80);
+            g.pose().scale(2f, 2f);
+            g.item(shown.icon, 0, 0);
+            g.pose().popMatrix();
+        }
+    }
+
+    private void drawDetailText(GuiGraphicsExtractor g, Font font, Tree tree, ClientCategoryData cat, double mx, double my) {
+        text(g, font, "DETAILS", F7, 628, 60, MUT);
+        if (shown == null) return;
+        Talent t = shown;
+        Look l = tree.look(cat, t);
+        boolean bp = tree.isProtocol(t);
+        String[] names = SPECS.getOrDefault(categoryId.getPath(), new String[]{"LEFT", "CENTER", "RIGHT"});
+        text(g, font, t.name, F12, 678, 80, 0xFFFFFFFF);
+        text(g, font, (bp ? "BLACK PROTOCOL · " : "TIER " + t.tier + " · ") + names[t.spec], F7, 678, 98, bp ? PINK : MUT);
+
+        int y = 130;
+        for (FormattedCharSequence line : font.split(description(tree, cat, t), 290)) {
+            g.text(font, line, 628, y, 0xFFFFFFFF, false);
+            y += 12;
+            if (y > 250) break;
+        }
+
+        rule(g, 628, 262, 292, 0x5A2EE6E6);
+        int r = Tree.rank(cat, t);
+        if (r >= t.n()) {
+            text(g, font, "MAXED", F7, 628, 272, PINK);
+        } else {
+            text(g, font, "TO UNLOCK", F7, 628, 272, MUT);
+            int cy = 288;
+            int req = t.required();
+            cy = step(g, font, "Spend " + req + " points in " + tree.pathName(), cat.getSpentPoints() + " / " + req, cat.getSpentPoints() >= req, cy);
+            if (t.parent != null) {
+                int pr = Tree.rank(cat, t.parent);
+                cy = step(g, font, "Max " + t.parent.name, pr + " / " + t.parent.n(), pr >= t.parent.n(), cy);
+            }
+            if (l != Look.OUT) cy = step(g, font, "A free point", String.valueOf(cat.getPointsLeft()), cat.getPointsLeft() > 0, cy);
+            if (bp) step(g, font, "No other Black Protocol", l == Look.OUT ? "TAKEN" : "OK", l != Look.OUT, cy);
+        }
+
+        // learn button
+        String label;
+        boolean can = tree.canLearn(cat, t);
+        if (r >= t.n()) label = "[ MAXED ]";
+        else if (can) label = "[ LEARN RANK " + (r + 1) + " ]";
+        else if (l == Look.OUT) label = "[ LOCKED OUT ]";
+        else if (cat.getSpentPoints() < t.required()) label = "[ LEARN · NEEDS " + (t.required() - cat.getSpentPoints()) + " MORE POINTS SPENT ]";
+        else if (cat.getPointsLeft() <= 0) label = "[ NO POINTS LEFT ]";
+        else label = "[ LOCKED ]";
+        int w = width(font, label, F7) + 12, bx = 628, by = 488;
+        int col = can ? CYAN : 0xFF3D5A60;
+        if (can && in(mx, my, bx, by, w, 15)) g.fill(bx, by, bx + w, by + 15, 0x292EE6E6);
+        box(g, bx, by, w, 15, can ? CYAN : DARKNUM);
+        text(g, font, label, F7, bx + 6, by + 4, col);
+        if (can) hits.add(new Hit(bx, by, w, 15, () -> learn(tree, cat, t), null));
+    }
+
+    private int step(GuiGraphicsExtractor g, Font font, String what, String value, boolean done, int y) {
+        text(g, font, (done ? "■ " : "□ ") + what, F75, 628, y, done ? CYAN : GRAY);
+        textRight(g, font, done ? "✓" : value, F75, 920, y, done ? CYAN : PINK);
+        return y + 14;
+    }
+
+    /**
+     * The talent's own tooltip text, cleaned up: "Rank r/N" from live state, requirement lines only while unmet
+     * (the points one with progress), and at rank 0 no "Next rank" preview.
+     */
+    static Component description(Tree tree, ClientCategoryData cat, Talent t) {
+        int r = Tree.rank(cat, t);
+        int di = r == 0 ? 0 : Math.min(r, t.n()) - 1;
+        List<Tree.Piece> pieces = Tree.pieces(t.defs.get(di).description());
+        MutableComponent out = Component.empty();
+        boolean skipNext = false;
+        for (Tree.Piece p : pieces) {
+            String s = p.text();
+            String trimmed = s.strip();
+            if (skipNext) { skipNext = false; continue; }
+            if (trimmed.matches("Rank \\d+/\\d+")) {
+                s = s.replace(trimmed, "Rank " + r + "/" + t.n());
+            } else if (trimmed.startsWith("Requires ")) {
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("Requires (\\d+) points? in (.+)").matcher(trimmed);
+                if (m.matches()) {
+                    int n = Integer.parseInt(m.group(1));
+                    String what = m.group(2);
+                    if (what.equalsIgnoreCase(tree.pathName())) {
+                        if (cat.getSpentPoints() >= n) continue;
+                        s = s + " (" + cat.getSpentPoints() + "/" + n + ")";
+                    } else if (t.parent != null && Tree.rank(cat, t.parent) >= t.parent.n()) {
+                        continue;
+                    }
+                }
+            } else if (r == 0 && trimmed.equals("Next rank:")) {
+                skipNext = true;
+                continue;
+            }
+            out.append(Component.literal(s).withStyle(p.style().withFont(F8)));
+        }
+        return out;
+    }
+
+    // ------------------------------------------------------------------ input
+
+    private void learn(Tree tree, ClientCategoryData cat, Talent t) {
+        shown = t;
+        if (minecraft == null || minecraft.player == null || minecraft.player.isSpectator()) return;
+        if (!tree.canLearn(cat, t)) return;
+        Tree.next(cat, t).ifPresent(skill -> {
+            SkillsClientMod.getInstance().getPacketSender().send(new SkillClickOutPacket(cat.getConfig().id(), skill.id()));
+            click();
+        });
+    }
+
+    private void click() {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+            double mx = (event.x() - ox) / s, my = (event.y() - oy) / s;
+            for (Hit h : List.copyOf(hits)) if (h.in(mx, my)) { h.action().run(); return true; }
+        }
+        return super.mouseClicked(event, doubled);
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (SkillsClientMod.OPEN_KEY_BINDING.matches(event)) { onClose(); return true; }
+        if (event.key() == InputConstants.KEY_TAB) { setSpec((spec + 1) % 3); return true; }
+        return super.keyPressed(event);
+    }
+}
