@@ -3,9 +3,9 @@ package dev.senko.ui;
 import com.mojang.renderpearl.api.pipeline.BlendFactor;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -134,7 +134,7 @@ public final class Durability {
 			}
 			lastKey[i] = key; lastFrac[i] = f; lastSel[i] = s;
 		}
-		if (sound) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING.value(), 0.6f, 0.45f));
+		if (sound) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 0.6f, 0.45f));
 	}
 
 	// ------------------------------------------------------------------ colors
@@ -182,10 +182,8 @@ public final class Durability {
 
 	// ------------------------------------------------------------------ drawing
 
-	private static final RenderPipeline MULTIPLY = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
-			.withLocation(SenkoUi.id("pipeline/gui_multiply"))
-			.withColorTargetState(new ColorTargetState(new BlendFunction(BlendFactor.DST_COLOR, BlendFactor.ZERO)))
-			.build();
+	private static final GuiPipeline MULTIPLY = GuiPipeline.of(new GuiRenderPipelineVariant("senkoui_multiply", false,
+			new ColorTargetState(new BlendFunction(BlendFactor.DST_COLOR, BlendFactor.ZERO))));
 
 	private static final String[] INF = {".XX...XX.", "X..X.X..X", "X...X...X", "X..X.X..X", ".XX...XX."};
 
@@ -248,7 +246,7 @@ public final class Durability {
 			float[] box = iconBox(X + 11, cy, rowH);
 			switch (r.kind) {
 				case EMPTY -> {
-					inPhys(box, () -> g.blitSprite(RenderPipelines.GUI_TEXTURED, r.slot.empty, 0, 0, 16, 16, argb(rgb(150, 158, 175), 90)));
+					inPhys(box, () -> g.blitSprite(GuiPipeline.TEXTURED, r.slot.empty, 0, 0, 16, 16, argb(rgb(150, 158, 175), 90)));
 					sbar(barX0, barX1, cy - 3, 6, 0, STEEL, false, 3, 0x700E101E);
 					textMid("-", AUDIO, 14, valX, cy, rgb(80, 92, 115), RIGHT, true);
 				}

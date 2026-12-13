@@ -44,7 +44,7 @@ public final class Locator {
 			Waypoint.Icon icon = wp.icon();
 			WaypointStyle style = mc.gui.hud.getWaypointStyles().get(icon.style);
 			float dist = Mth.sqrt((float) wp.distanceSquared(cam));
-			float far = Mth.clamp((dist - style.nearDistance()) / (float) Math.max(1, style.farDistance() - style.nearDistance()), 0f, 1f);
+			float far = Math.clamp((dist - style.nearDistance()) / (float) Math.max(1, style.farDistance() - style.nearDistance()), 0f, 1f);
 			int col = icon.color.orElseGet(() -> wp.id().map(
 					u -> ARGB.setBrightness(ARGB.color(255, u.hashCode()), 0.9f),
 					s -> ARGB.setBrightness(ARGB.color(255, s.hashCode()), 0.9f)));

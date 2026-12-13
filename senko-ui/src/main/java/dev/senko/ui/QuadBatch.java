@@ -2,8 +2,7 @@ package dev.senko.ui;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -131,7 +130,7 @@ public final class QuadBatch implements GuiElementRenderState {
 		}
 	}
 
-	@Override public RenderPipeline pipeline() { return RenderPipelines.GUI; }
+	@Override public GuiPipeline pipeline() { return GuiPipeline.DEFAULT; }
 	@Override public TextureSetup textureSetup() { return TextureSetup.noTexture(); }
 	@Override public @Nullable ScreenRectangle scissorArea() { return scissor; }
 	@Override public @Nullable ScreenRectangle bounds() { return bounds; }

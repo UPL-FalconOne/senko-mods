@@ -64,7 +64,7 @@ public final class ItemName {
 		java.util.List<Style> styles = new java.util.ArrayList<>();
 		java.util.List<StringBuilder> texts = new java.util.ArrayList<>();
 		boolean[] space = {true};   // true at the start, so leading spaces are dropped
-		in.visit((FormattedText.StyledContentConsumer<Void>) (style, text) -> {
+		in.visitUnbounded((FormattedText.StyledContentConsumer<Void>) (style, text) -> {
 			var font = style.getFont();
 			if (font != null && !font.equals(net.minecraft.network.chat.FontDescription.DEFAULT)) return Optional.empty();
 			Style cur = style;
@@ -145,7 +145,7 @@ public final class ItemName {
 
 	private static int countColors(Component c) {
 		Map<Integer, Integer> count = new HashMap<>();
-		c.visit((FormattedText.StyledContentConsumer<Void>) (style, text) -> {
+		c.visitUnbounded((FormattedText.StyledContentConsumer<Void>) (style, text) -> {
 			TextColor tc = style.getColor();
 			int col = tc == null ? 0xFFFFFF : tc.getValue() & 0xFFFFFF;
 			int n = text.strip().length();

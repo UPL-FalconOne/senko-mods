@@ -4,7 +4,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -274,7 +274,7 @@ public final class HudRenderer {
 		int col = isDebuff(e) ? MG : CY;
 		rect(x, y, x + s, y + s, argb(0x0E101E, 200));
 		Holder<MobEffect> h = e.getEffect();
-		g.blitSprite(RenderPipelines.GUI_TEXTURED, Hud.getMobEffectSprite(h), Math.round(x + 1), Math.round(y + 1), s - 2, s - 2, argb(0xFFFFFF, 255));
+		g.blitSprite(GuiPipeline.TEXTURED, Hud.getMobEffectSprite(h), Math.round(x + 1), Math.round(y + 1), s - 2, s - 2, argb(0xFFFFFF, 255));
 		glowOutline(x - 2, y - 2, x + s + 2, y + s + 2, 2, col, 255, 3);
 		text(timer(e), AUDIO, 12, x + s / 2f, y + s + 15, col, CENTER, true);
 	}

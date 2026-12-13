@@ -2,12 +2,13 @@
 
 The Senkō HUD mod: unit frames (player + target, with the locator bar and item name popup), hot bars with animations, durability counter, day counter, the one-line info panel with the look-at tab, the Senkō chat, the Xaero minimap frame and the edit screen (F7) for moving everything around.
 
-| Line | Version | Minecraft | Where it lives |
-| --- | --- | --- | --- |
-| Main | 1.11.1 | 26.3 | this folder on `main` |
-| Port | 2.0.1+26.4 | 26.4 | the `senko-ui-26.4` branch |
+| Branch | Senkō UI version | Minecraft |
+| --- | --- | --- |
+| `26.3` | 1.11.1 | 26.3 |
+| `26.4` | 2.0.1+26.4 | 26.4 |
+| `main` | same as `26.3` for now | 26.3 |
 
-The two lines are the same mod with about 40 lines changed for 26.4's renamed Minecraft code. Think of them as the same blueprint in two editions: fix something on one, then copy the fix to the other.
+The two versions are the same mod with about 40 lines changed for 26.4's renamed Minecraft code. Think of them as one blueprint printed in two editions: fix something in one, then copy the fix to the other.
 
 The full history from your PC's Documents\SenkoHUD folder came along, so every version from 1.0.0 onward is in the log.
 

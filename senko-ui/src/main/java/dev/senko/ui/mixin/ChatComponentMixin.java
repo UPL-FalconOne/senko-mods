@@ -33,9 +33,9 @@ public abstract class ChatComponentMixin {
 		cir.setReturnValue(isChatFocused() ? ChatHud.heightFocused() : ChatHud.heightUnfocused());
 	}
 
-	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
 			at = @At("HEAD"), cancellable = true)
-	private void senkoui$panel(GuiGraphicsExtractor g, Font font, int ticks, int mx, int my, ChatComponent.DisplayMode mode, boolean ins, CallbackInfo ci) {
+	private void senkoui$panel(GuiGraphicsExtractor g, Font font, int ticks, ChatComponent.DisplayMode mode, boolean ins, CallbackInfo ci) {
 		ChatHud.current = (ChatComponent) (Object) this;
 		if (mode.foreground) ChatHud.drawPanel(g);
 		else if (Boot.chatAlpha() <= 0f) ci.cancel();
