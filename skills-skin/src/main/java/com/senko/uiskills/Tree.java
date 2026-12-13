@@ -24,6 +24,8 @@ public final class Tree {
     public final List<Talent> talents = new ArrayList<>();
     public final List<List<Talent>> specs = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
     public int maxTier = 0;
+    /** The starting node (Street Contract etc.), spec -1, tier 0; null if the tree has none. */
+    public Talent root;
 
     public static final class Talent {
         public final int spec, tier, slot;
@@ -60,7 +62,18 @@ public final class Tree {
         Map<String, Talent> bySkill = new HashMap<>();
         Map<Long, Talent> byKey = new HashMap<>();
         for (ClientSkillConfig s : config.skills().values()) {
-            if (s.isRoot()) continue;
+            if (s.isRoot()) {
+                if (t.root == null) {
+                    ClientSkillDefinitionConfig d = config.definitions().get(s.definitionId());
+                    if (d == null) return Optional.empty();
+                    t.root = new Talent(-1, 0, 0);
+                    t.root.ranks.add(s);
+                    t.root.defs.add(d);
+                    t.root.name = d.title().getString();
+                    if (d.icon() instanceof ClientIconConfig.ItemIconConfig ic) t.root.icon = ic.item();
+                }
+                continue;
+            }
             int spec = Math.round(s.x() / (float) SPEC_SPACING);
             if (spec < -1 || spec > 1) return Optional.empty();
             int rel = s.x() - spec * SPEC_SPACING;
@@ -94,6 +107,7 @@ public final class Tree {
                 Talent o = bySkill.get(id);
                 if (o != null && o != tal && o.tier < tal.tier) { tal.parent = o; break; }
             }
+            if (tal.parent == null && t.root != null && tal.tier == 1) tal.parent = t.root;
         }
         t.talents.addAll(byKey.values());
         t.talents.sort(Comparator.comparingInt((Talent a) -> a.tier).thenComparingInt(a -> a.slot));
@@ -119,7 +133,7 @@ public final class Tree {
         return r < t.n() ? Optional.of(t.ranks.get(r)) : Optional.empty();
     }
 
-    public boolean isProtocol(Talent t) { return t.tier == maxTier; }
+    public boolean isProtocol(Talent t) { return t.tier == maxTier && t.spec >= 0; }
 
     public Look look(ClientCategoryData data, Talent t) {
         int r = rank(data, t);
