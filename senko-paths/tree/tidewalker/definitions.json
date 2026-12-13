@@ -74,7 +74,7 @@
 		"icon": {
 			"type": "item",
 			"data": {
-				"item": "minecraft:chain"
+				"item": "minecraft:iron_chain"
 			}
 		},
 		"frame": {
@@ -127,7 +127,7 @@
 		"icon": {
 			"type": "item",
 			"data": {
-				"item": "minecraft:chain"
+				"item": "minecraft:iron_chain"
 			}
 		},
 		"frame": {
@@ -170,7 +170,7 @@
 		"icon": {
 			"type": "item",
 			"data": {
-				"item": "minecraft:chain"
+				"item": "minecraft:iron_chain"
 			}
 		},
 		"frame": {

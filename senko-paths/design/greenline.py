@@ -5,7 +5,7 @@ CATEGORY = category("Greenline", "Senkō Food Security Cooperative.",
     "The reclaimed land grows food again. Keep it that way.", "wheat", "minecraft:textures/block/moss_block.png")
 def crop(block, age): return var(op("get_mined_block_state"), test({"block":"minecraft:"+block, "state":{"age":str(age)}}))
 # Only FULLY GROWN crops count (block state age). Melons, pumpkins, cane, cactus and bamboo are left out: they can be placed and re-broken.
-# Breeding XP comes from the Senko Paths datapack (hourly cap). Eating XP skips chorus fruit (always edible, farmable).
+# Breeding XP comes from the Senko Paths datapack (hourly cap). Eating gives 6 XP per item (hunger limits how often), skips chorus fruit (always edible, farmable).
 EXPERIENCE = {"level_limit":65, "experience_per_level":CURVE, "sources":[
     {"type":"puffish_skills:mine_block","data":{"variables":{
         "wheat":crop("wheat",7),"carrots":crop("carrots",7),"potatoes":crop("potatoes",7),"beetroots":crop("beetroots",3),
@@ -13,9 +13,8 @@ EXPERIENCE = {"level_limit":65, "experience_per_level":CURVE, "sources":[
       "experience":[{"condition":"wheat | carrots | potatoes | beetroots | wart","expression":"1"},
                     {"condition":"cocoa | berries","expression":"2"}]}},
     {"type":"puffish_skills:eat_food","data":{"variables":{
-        "nutrition":var(op("get_eaten_item_stack"), op("get_nutrition")),
         "chorus":var(op("get_eaten_item_stack"), test({"item":"minecraft:chorus_fruit"}))},
-      "experience":[{"condition":"!chorus","expression":"nutrition * 2"}]}}]}
+      "experience":[{"condition":"!chorus","expression":"6"}]}}]}
 ROOT = dict(name="Co-op Card", icon="wheat_seeds", reward=(PA+'stamina','multiply_base',.05),
     eff="You get hungry 5% slower.", lore="Co-op member. First pick of the rations, last in line for the night shift.")
 T = TREE = Tree(); a = T.add

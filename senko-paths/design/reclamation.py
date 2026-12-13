@@ -55,7 +55,7 @@ a(('L',5,1),'deck_runner','Deck Runner','sugar',PA+'sprinting_speed','multiply_b
 a(('L',6,0),'gyro_balance','Gyro Balance','compass',MC+'knockback_resistance','addition',.1,'pct',"Increases knockback resistance by {}.","Gyro in the belt. Nothing knocks you off the beam.")
 a(('L',6,1),'air_brakes','Air Brakes','phantom_membrane',PA+'fall_reduction','multiply_base',.1,'pct',"Reduces fall damage taken by an additional {}.","Pop-out drag flaps on the jacket.")
 a(('L',7,1),'rigger_frame','Rigger\'s Frame','golden_apple',MC+'max_health','addition',2,'hp',"Increases maximum health by {}.","You've fallen off everything in this city. You got up every time.")
-a(('L',8,0),'load_bearing','Load Bearing','chain',PA+'stamina','multiply_base',.1,'pct',"You get hungry {} slower.","Carry steel up thirty floors on one rice ball.")
+a(('L',8,0),'load_bearing','Load Bearing','iron_chain',PA+'stamina','multiply_base',.1,'pct',"You get hungry {} slower.","Carry steel up thirty floors on one rice ball.")
 a(('L',8,1),'catwalk','Catwalk','iron_bars',MC+'sneaking_speed','addition',.1,'pct',"Increases sneaking speed by {} of walking speed.","Edge-walking is just walking, slower.")
 a(('L',9,0),'high_steel','High Steel','iron_block',PA+'resistance','multiply_base',.03,'pct',"Reduces all damage taken by {}.","Up here, you're tougher or you're gone.")
 a(('L',9,1),'spotter','Spotter','spyglass',PA+'healing','multiply_base',.1,'pct',"Increases all healing you receive by {}.","Somebody always has your back. And a med-kit.")
