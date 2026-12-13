@@ -47,7 +47,7 @@ a(('R',10,0),'oilskin','Oilskin Coat','leather_chestplate',MC+'armor','addition'
 a(('R',10,1),'sea_salt_cure','Sea Salt Cure','glow_ink_sac',PA+'natural_regeneration','multiply_base',.05,'pct',"Increases natural health regeneration by an additional {}.","Old harbor remedy. Stings like hell, works.")
 a(('R',11,0),'black_tide','Black Tide Haul','cod_bucket','TAG',None,['senko.black_tide'],None,"Every catch has a {} chance to land a second fish.","Night nets off the old seawall. The black tide always brings more.",disp=['20%'])
 # ---------- DOCKHAND (left): harbor work ----------
-a(('L',1,0),'cargo_grip','Cargo Grip','chain',MC+'knockback_resistance','addition',.1,'pct',"Increases knockback resistance by {}.","Hook boots and a low stance. The waves don't move you.")
+a(('L',1,0),'cargo_grip','Cargo Grip','iron_chain',MC+'knockback_resistance','addition',.1,'pct',"Increases knockback resistance by {}.","Hook boots and a low stance. The waves don't move you.")
 a(('L',2,0),'dock_frame','Dock Frame','apple',MC+'max_health','addition',2,'hp',"Increases maximum health by {}.","Built hauling crates since you could walk.")
 a(('L',2,1),'sea_legs','Sea Legs','kelp',MC+'movement_efficiency','addition',.25,'pct',"Reduces slowdown from soul sand, mud and other rough ground by {}.","Wet planks, mud flats, rocking decks. You walk them all.")
 a(('L',3,0),'loader_rations','Loader Rations','bread',PA+'stamina','multiply_base',.1,'pct',"You get hungry {} slower.","Double shift, single meal.")

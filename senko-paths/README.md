@@ -23,7 +23,7 @@ Every tree uses the Deepcore format: 65 levels (1 point each), 111 ranks so nobo
 ## XP sources
 - Ronin: hostile kills only (Puffish). Passive mobs and players give nothing; max 10 kills per chunk per 5 minutes.
 - Tidewalker: 10 XP per fishing catch (max 150 catches an hour, nothing if your view hasn't moved since the last catch), 5 XP per 50 blocks swum (max 600 XP an hour), drowned and guardian kills.
-- Greenline: fully grown crops only (melons, pumpkins, cane, cactus and bamboo left out), eating (nutrition x2, chorus fruit excluded), 12 XP per breed (max 60 an hour).
+- Greenline: fully grown crops only (melons, pumpkins, cane, cactus and bamboo left out), eating (6 XP per food item, chorus fruit excluded), 12 XP per breed (max 60 an hour).
 - Reclamation: 4 XP per log (max 400 logs an hour).
 - Hourly caps reset every 72,000 ticks.
 

@@ -140,16 +140,6 @@
 			"type": "puffish_skills:eat_food",
 			"data": {
 				"variables": {
-					"nutrition": {
-						"operations": [
-							{
-								"type": "get_eaten_item_stack"
-							},
-							{
-								"type": "get_nutrition"
-							}
-						]
-					},
 					"chorus": {
 						"operations": [
 							{
@@ -167,7 +157,7 @@
 				"experience": [
 					{
 						"condition": "!chorus",
-						"expression": "nutrition * 2"
+						"expression": "6"
 					}
 				]
 			}
