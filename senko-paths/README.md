@@ -1,10 +1,10 @@
 # Senkō Paths
 
-Four more Pufferfish's Skills trees that sit next to Deepcore, plus the datapack that makes players pick ONE path.
+Five talent trees for Pufferfish's Skills, plus a datapack that has every player pick ONE path. Needs Pufferfish's Skills 0.19.2 and Puffish Attributes 0.8.4 on Minecraft 26.3. Deepcore lives in `deepcore/` with its own datapack.
 
 | Path | Category id | Specs | Black Protocols |
 |---|---|---|---|
-| Deepcore | `miner` (in `deepcore/`) | Tunnel Rat / Excavator / Prospector | Bedrock Plating / Blackout Drive / Motherlode Protocol |
+| Deepcore | `miner` (in `deepcore/` here) | Tunnel Rat / Excavator / Prospector | Bedrock Plating / Blackout Drive / Motherlode Protocol |
 | Ronin | `ronin` | Bulwark / Edge / Ghost | Iron Wall / Kill Switch / Wraith Protocol |
 | Tidewalker | `tidewalker` | Dockhand / Diver / Angler | Crane Arm / Riptide Engine / Black Tide Haul |
 | Greenline | `greenline` | Cook / Grower / Rancher | Full Course / Bloom Protocol / Pack Leader |
