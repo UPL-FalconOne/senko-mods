@@ -1,5 +1,5 @@
 # Senkō Paths tree builder. Usage: python3 build_path.py <tree.py> <outdir>
-# Same layout, tooltip format and rules as Deepcore (deepcore/design/build.py).
+# Same layout, tooltip format and rules as Deepcore (deepcore/design/build.py, in this folder).
 import json, sys, os
 PA = "puffish_attributes:"; MC = "minecraft:"
 # Deepcore skeleton: (branch, tier, slot) -> (ranks, frame, parent key)

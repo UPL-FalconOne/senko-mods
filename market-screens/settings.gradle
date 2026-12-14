@@ -4,4 +4,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'senko-ui-market'
+rootProject.name = 'market-screens'
