@@ -44,7 +44,7 @@ final class HubSkin extends Skin {
     protected void rebuild(Minecraft mc, Component title) {
         Font f = mc.font;
         entries.clear();
-        sys = label(f, "SENKŌ-OS v2 // MARKET.SYS");
+        sys = label(f, SYS);
         menuTitle = label(f, "> MAIN MENU");
         user = label(f, "USER: " + (mc.player == null ? "" : upper(mc.player.getName())));
 
