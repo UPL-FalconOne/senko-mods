@@ -54,6 +54,8 @@ public final class SenkoSkillsScreen extends Screen {
     /** The mod's real version, shown in the title (Talon, Dec 13: "PATHS.SYS-0.1.4"). */
     private static final String VERSION = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("senkouiskills")
             .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
+    private static final String MC_VERSION = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("minecraft")
+            .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
 
     private static final Map<Identifier, Integer> lastSpec = new HashMap<>();
 
@@ -180,7 +182,13 @@ public final class SenkoSkillsScreen extends Screen {
     // ------------------------------------------------------------------ header / footer
 
     private void drawHeader(GuiGraphicsExtractor g, Font font, ClientCategoryData cat, Tree tree) {
-        text(g, font, "SENKŌ-OS // PATHS.SYS-" + VERSION, BODY, 40, 27, MUT);
+        // Unified Senkō UI title bar (Talon, Dec 13): ZAIBATSU-OS // PATHS.SYS-<mod version>+<MC version>
+        float tx = 40;
+        tx += text(g, font, "ZAIBATSU-OS ", BODY, tx, 27, GRAY);
+        tx += text(g, font, "// ", BODY, tx, 27, 0xFF3D5A60);
+        tx += text(g, font, "PATHS.SYS", BODY, tx, 27, CYAN);
+        tx += text(g, font, "-" + VERSION, BODY, tx, 27, 0xFFB8D8DC);
+        text(g, font, "+" + MC_VERSION, BODY, tx, 27, 0xFF3D5A60);
         int limit = cat.getConfig().levelLimit();
         String lv = String.valueOf(cat.getCurrentLevel());
         String tail = limit > 0 && limit < Integer.MAX_VALUE ? "/" + limit : "";
