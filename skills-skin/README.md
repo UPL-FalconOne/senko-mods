@@ -1,4 +1,4 @@
-# Senkō UI: Skills
+# Senkō UI: Skill Trees
 
 Client-side companion mod for Pufferfish's Skills 0.19.2 (MC 26.3, Fabric). Replaces the skills screen with
 Talon's chosen design **B "Dossier"** (mockups: project files `puffish-skills/skin-mockups/`):
