@@ -170,8 +170,8 @@ public final class SenkoSkillsScreen extends Screen {
 
     private static int cardX(Talent t) { return t.spec < 0 ? ROOT_X : (t.slot == 0 ? 268 : 438); }
     private static int cardW(Talent t) { return t.spec < 0 ? ROOT_W : CARD_W; }
-    private int cardY(Talent t) { return t.spec < 0 ? ROOT_Y : 80 + (t.tier - 1) * 39 + (t.tier >= 11 ? 8 : 0); }
-    private static int tierY(int tier) { return 80 + (tier - 1) * 39 + (tier >= 11 ? 8 : 0); }
+    private int cardY(Talent t) { return t.spec < 0 ? ROOT_Y : 80 + (t.tier - 1) * 39 + (t.tier >= 11 ? 22 : 0); }
+    private static int tierY(int tier) { return 80 + (tier - 1) * 39 + (tier >= 11 ? 22 : 0); }
 
     // ------------------------------------------------------------------ header / footer
 
@@ -308,12 +308,12 @@ public final class SenkoSkillsScreen extends Screen {
         int x = 232;
         x += text(g, font, names[spec], HEAD, x, 58, CYAN);
         String role = names[spec + 3];
-        text(g, font, "  // " + (role.isEmpty() ? "" : role + " · ") + tree.specPoints(cat, spec) + " POINTS", BODY, x, 61, MUT);
+        text(g, font, "  // " + (role.isEmpty() ? "" : role + " · ") + tree.specPoints(cat, spec) + " POINTS", BODY, x, 57.4f, MUT);
         for (int tier = 1; tier <= tree.maxTier; tier++) {
             int req = requiredFor(tree, tier);
             textRight(g, font, String.valueOf(req), BODY, 260, tierY(tier) + 10, cat.getSpentPoints() >= req ? CYAN : DARKNUM);
         }
-        textRight(g, font, "BLACK PROTOCOL · ONE OF 3", BODY, 590, tierY(tree.maxTier) - 23, VIOLET);
+        textRight(g, font, "BLACK PROTOCOL · ONE OF 3", BODY, 590, tierY(tree.maxTier) - 17, VIOLET);
     }
 
     private int requiredFor(Tree tree, int tier) {
@@ -324,7 +324,7 @@ public final class SenkoSkillsScreen extends Screen {
     private void drawConnections(GuiGraphicsExtractor g, Tree tree, ClientCategoryData cat) {
         fill(g, 216, 56, 217, 516, 0x262EE6E6);
         fill(g, 612, 56, 613, 516, 0x262EE6E6);
-        int by = tierY(tree.maxTier) - 8;
+        int by = tierY(tree.maxTier) - 19;
         rule(g, 262, by, 330, 0xA6B04DFF);
         List<Talent> list = tree.specs.get(spec);
         for (Talent t : list) {

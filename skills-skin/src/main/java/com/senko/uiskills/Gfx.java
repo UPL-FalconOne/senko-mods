@@ -106,7 +106,7 @@ final class Gfx {
     }
     static void vline(GuiGraphicsExtractor g, float x, float y0, float y1, int color) {
         Vector2f a = px(g, x, Math.min(y0, y1)), b = px(g, x, Math.max(y0, y1));
-        fillPx(g, (int) a.x, (int) a.y, (int) a.x + lw(), (int) b.y + lw(), color);
+        fillPx(g, (int) a.x, (int) a.y, (int) a.x + lw(), (int) b.y, color);   // stops at the card's top edge
     }
 
     /** Senkō glass: navy at 86%, cut top-right and bottom-left corners, scanline on every other pixel row. */
