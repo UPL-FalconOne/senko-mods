@@ -1,20 +1,39 @@
-# Senkō mods
+# Senkō UI
 
-Home base for everything we build for the Senkō Bay SMP and the Senkō modpack. Think of this repo as the master blueprint drawer: the jars you install are copies printed from these blueprints, so the blueprints live here and the prints can always be made again.
+**Plays like an RPG. Glows like Tokyo.**
 
-| Folder | What it is |
-| --- | --- |
-| `senko-ui/` | Senkō UI, the HUD mod (unit frames, hot bars, durability, day counter, info panel and the rest). |
-| `market-extensions/` | Senkō UI: Market Extensions, the Senkō skin for EconomyCraft menus |
-| `deepcore/` | Deepcore, the Pufferfish's Skills mining talent tree plus its datapack |
+Senkō UI is a family of Fabric mods that give Minecraft a neon, cyberpunk-city interface. They were made for the Senkō Bay SMP, and every piece works on its own, so grab the ones you want.
 
-Only source goes in here: code, textures, configs and the scripts that build them. Finished jars and zips stay out on purpose (CurseForge is where the finished files go).
+## The mods
 
-## Branches
-Think of branches as shelves in the drawer, one per Minecraft version.
+| Mod | What you get | Needs |
+| --- | --- | --- |
+| [Senkō UI: Overlay](overlay/) | A full HUD makeover: unit frames for you and your target, a two-row hotbar, durability panel, day counter, info bar, look-at tab, chat, minimap frame and a boot-up animation. Move and resize everything with F7. | Fabric API |
+| [Senkō UI: Market Screens](market-screens/) | EconomyCraft's shops, auction house, orders and sell menus, redrawn as Senkō terminals | Fabric API, EconomyCraft 1.12.0 |
+| [Senkō UI: Skill Trees](skill-trees/) | A new skills screen for Pufferfish's Skills: specs on the left, talents in the middle, details on the right | Fabric API, Pufferfish's Skills 0.19.2 |
 
-- `26.3` holds everything built for Minecraft 26.3 (what Casa Sagrada runs).
-- `26.4` holds the 26.4 versions. Right now only Senkō UI is ported. Market Extensions and Deepcore on this shelf are still their 26.3 copies until they get ported.
-- `main` is the shelf people see first. It matches `26.3` today and moves to `26.4` once everything is ported and the server switches over.
+All three run on Minecraft 26.3 with Fabric Loader 0.20.1 or newer. Overlay also has a 26.4 version. They're client-side, so you only need them on your own game, not the server.
 
-Every build from now on starts from this repo and ends with its changes saved back here.
+## Senkō Paths
+
+[Senkō Paths](senko-paths/) is the gameplay side: five WoW-style talent trees for Pufferfish's Skills, and a datapack that has every player pick one path.
+
+- **Deepcore**: mining
+- **Ronin**: combat
+- **Tidewalker**: fishing and the sea
+- **Greenline**: farming and food
+- **Reclamation**: logging and salvage
+
+Paths goes on the server (or your single-player world). It needs Pufferfish's Skills 0.19.2 and Puffish Attributes 0.8.4. Pair it with Skill Trees for the Senkō-styled screen.
+
+## Installing
+
+1. Install Fabric Loader for your Minecraft version.
+2. Drop Fabric API and the mods' requirements into your `mods` folder.
+3. Drop the Senkō UI jars you want in there too.
+4. Launch. Overlay's boot animation plays the first time you join a world.
+
+You'll know you're on Senkō UI when the title bar of a screen reads something like `ZAIBATSU-OS // MARKETS.SYS-0.3.17+26.3`. That's the mod and its version, handy for bug reports.
+
+## For developers
+Branches, build steps and house rules are in [CONTRIBUTING.md](CONTRIBUTING.md).

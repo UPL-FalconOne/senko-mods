@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "#senko:hostile"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "senko:paths/ronin/on_kill"
+  }
+}

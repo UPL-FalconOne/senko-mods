@@ -1,0 +1,6230 @@
+{
+	"root": {
+		"title": "Works Badge",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Reclamation Works ID. Good for one hard hat and a lot of overtime.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"harness_clip_1": {
+		"title": "Harness Clip I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou can fall 1 block farther before taking damage.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou can fall 2 blocks farther before taking damage.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Clip in. Always clip in.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:lead"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:safe_fall_distance",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"harness_clip_2": {
+		"title": "Harness Clip II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou can fall 2 blocks farther before taking damage.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou can fall 3 blocks farther before taking damage.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Clip in. Always clip in.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:lead"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:safe_fall_distance",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"harness_clip_3": {
+		"title": "Harness Clip III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou can fall 3 blocks farther before taking damage.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Clip in. Always clip in.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:lead"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:safe_fall_distance",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"chain_axe_1": {
+		"title": "Chain Axe I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by 8%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by 16%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Motorized edge. Loud, fast, illegal in three wards.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_speed",
+					"value": 0.08,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"chain_axe_2": {
+		"title": "Chain Axe II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by 16%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by 24%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Motorized edge. Loud, fast, illegal in three wards.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_speed",
+					"value": 0.08,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"chain_axe_3": {
+		"title": "Chain Axe III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by 24%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Motorized edge. Loud, fast, illegal in three wards.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_speed",
+					"value": 0.08,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"parts_bin_1": {
+		"title": "Parts Bin I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces anvil repair costs by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces anvil repair costs by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Every screw you ever found, sorted by size.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_nugget"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:repair_cost",
+					"value": -0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"parts_bin_2": {
+		"title": "Parts Bin II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces anvil repair costs by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces anvil repair costs by 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Every screw you ever found, sorted by size.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_nugget"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:repair_cost",
+					"value": -0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"parts_bin_3": {
+		"title": "Parts Bin III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces anvil repair costs by 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Every screw you ever found, sorted by size.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_nugget"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:repair_cost",
+					"value": -0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1
+	},
+	"scaffold_reach_1": {
+		"title": "Scaffold Reach I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Harness Clip",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block reach by 0.5 blocks.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block reach by 1 block.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Extended grip tool. Place it from where you're standing.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:scaffolding"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:block_interaction_range",
+					"value": 0.5,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"scaffold_reach_2": {
+		"title": "Scaffold Reach II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block reach by 1 block.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Extended grip tool. Place it from where you're standing.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:scaffolding"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:block_interaction_range",
+					"value": 0.5,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"spring_soles": {
+		"title": "Spring Soles",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Harness Clip",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases jump strength by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Coil springs in the heel.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:slime_ball"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:jump",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"bark_stripper_1": {
+		"title": "Bark Stripper I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Chain Axe",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by 5% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by 10% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Peel it, split it, stack it.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stripped_oak_log"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:breaking_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"bark_stripper_2": {
+		"title": "Bark Stripper II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by 10% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Peel it, split it, stack it.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stripped_oak_log"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:breaking_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"timber_rations_1": {
+		"title": "Timber Rations I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Chain Axe",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 5% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 10% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Rice balls in the tool bag.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:bread"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"timber_rations_2": {
+		"title": "Timber Rations II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 10% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 15% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Rice balls in the tool bag.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:bread"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"timber_rations_3": {
+		"title": "Timber Rations III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 15% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Rice balls in the tool bag.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:bread"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"signal_scrap_1": {
+		"title": "Signal Scrap I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Parts Bin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Old circuit boards still hold a little knowledge.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:experience_bottle"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"signal_scrap_2": {
+		"title": "Signal Scrap II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Old circuit boards still hold a little knowledge.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:experience_bottle"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"cut_gloves": {
+		"title": "Cut-Proof Gloves",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 5 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Parts Bin",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces melee damage taken by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Kevlar palms. Sharp scrap and sharp teeth both.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:leather"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:melee_resistance",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 5
+	},
+	"grip_gloves_1": {
+		"title": "Grip Gloves I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Scaffold Reach",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces slowdown from soul sand, mud and other rough ground by 25%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces slowdown from soul sand, mud and other rough ground by 50%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Grip on everything. Even the mud at the bottom of the pit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:leather"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:movement_efficiency",
+					"value": 0.25,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"grip_gloves_2": {
+		"title": "Grip Gloves II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces slowdown from soul sand, mud and other rough ground by 50%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Grip on everything. Even the mud at the bottom of the pit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:leather"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:movement_efficiency",
+					"value": 0.25,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"spring_soles_2_1": {
+		"title": "Spring Soles Mk II I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 1 point in Spring Soles",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases jump strength by an additional 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases jump strength by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Stiffer coils. Higher hop.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:slime_block"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:jump",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"spring_soles_2_2": {
+		"title": "Spring Soles Mk II II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases jump strength by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Stiffer coils. Higher hop.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:slime_block"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:jump",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"long_haft_1": {
+		"title": "Long Haft I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Bark Stripper",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block reach by 0.5 blocks.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block reach by 1 block.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Reach the top of the trunk without climbing it.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stick"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:block_interaction_range",
+					"value": 0.5,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"long_haft_2": {
+		"title": "Long Haft II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block reach by 1 block.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Reach the top of the trunk without climbing it.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stick"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:block_interaction_range",
+					"value": 0.5,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"loggers_back_1": {
+		"title": "Logger's Back I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Timber Rations",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by half a heart.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1 heart.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hauling trunks built a back like a trunk.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:oak_log"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"loggers_back_2": {
+		"title": "Logger's Back II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1 heart.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1.5 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hauling trunks built a back like a trunk.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:oak_log"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"loggers_back_3": {
+		"title": "Logger's Back III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1.5 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hauling trunks built a back like a trunk.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:oak_log"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"melt_down_1": {
+		"title": "Melt Down I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Signal Scrap",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Everything goes in the crucible. Some of it stays with you.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:furnace"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"melt_down_2": {
+		"title": "Melt Down II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Everything goes in the crucible. Some of it stays with you.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:furnace"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"melt_down_3": {
+		"title": "Melt Down III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Everything goes in the crucible. Some of it stays with you.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:furnace"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"scrap_armor_1": {
+		"title": "Scrap Armor I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 1 point in Cut-Proof Gloves",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 1.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hubcaps and road signs, riveted tight.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_chestplate"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"scrap_armor_2": {
+		"title": "Scrap Armor II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 10 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hubcaps and road signs, riveted tight.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_chestplate"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 10
+	},
+	"shock_struts_1": {
+		"title": "Shock Struts I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Grip Gloves",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Knee struts. They hiss when you land.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:piston"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"shock_struts_2": {
+		"title": "Shock Struts II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Knee struts. They hiss when you land.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:piston"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"canopy_step": {
+		"title": "Canopy Step",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Long Haft",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nLets you walk up a full block without jumping.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Roots, stumps, stacked logs. You just step over.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:oak_stairs"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:step_height",
+					"value": 0.5,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"sap_tap": {
+		"title": "Sap Tap",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Logger's Back",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Fresh sap, straight from the tree. Weirdly good for you.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:honey_bottle"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:natural_regeneration",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"field_engineer_1": {
+		"title": "Field Engineer I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Melt Down",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by 5% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by 10% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Pull it apart right and it comes apart fast.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:crafting_table"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:breaking_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"field_engineer_2": {
+		"title": "Field Engineer II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by 10% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Pull it apart right and it comes apart fast.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:crafting_table"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:breaking_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"scavenger_eye_1": {
+		"title": "Scavenger's Eye I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Scrap Armor",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases Luck by 0.25. Luck improves fishing and loot quality.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases Luck by 0.5. Luck improves fishing and loot quality.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"You see the good stuff in every pile.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:spyglass"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:luck",
+					"value": 0.25,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"scavenger_eye_2": {
+		"title": "Scavenger's Eye II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 15 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases Luck by 0.5. Luck improves fishing and loot quality.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"You see the good stuff in every pile.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:spyglass"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:luck",
+					"value": 0.25,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 15
+	},
+	"hard_hat_1": {
+		"title": "Hard Hat I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Shock Struts",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 1.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Rated for falling rivets. Mostly.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_helmet"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"hard_hat_2": {
+		"title": "Hard Hat II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 2.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 3.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Rated for falling rivets. Mostly.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_helmet"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"hard_hat_3": {
+		"title": "Hard Hat III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases armor by 3.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Rated for falling rivets. Mostly.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_helmet"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:armor",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"deck_runner_1": {
+		"title": "Deck Runner I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Spring Soles Mk II",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Run the beams like a sidewalk.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sugar"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sprinting_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"deck_runner_2": {
+		"title": "Deck Runner II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Run the beams like a sidewalk.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sugar"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sprinting_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"deck_runner_3": {
+		"title": "Deck Runner III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Run the beams like a sidewalk.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sugar"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sprinting_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"torque_saw_1": {
+		"title": "Torque Saw I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 1 point in Canopy Step",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by an additional 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Geared-down motor. Cuts through hardwood like it isn't there.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:diamond_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"torque_saw_2": {
+		"title": "Torque Saw II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by an additional 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Geared-down motor. Cuts through hardwood like it isn't there.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:diamond_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"torque_saw_3": {
+		"title": "Torque Saw III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe speed by an additional 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Geared-down motor. Cuts through hardwood like it isn't there.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:diamond_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"recycler_1": {
+		"title": "Recycler I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Field Engineer",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Waste nothing. Learn from everything.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:hopper"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"recycler_2": {
+		"title": "Recycler II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Waste nothing. Learn from everything.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:hopper"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"recycler_3": {
+		"title": "Recycler III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by an additional 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Waste nothing. Learn from everything.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:hopper"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"hard_knocks_1": {
+		"title": "Hard Knocks I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Scrap Armor",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Steel-toe everything.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:anvil"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:knockback_resistance",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"hard_knocks_2": {
+		"title": "Hard Knocks II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 20 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Steel-toe everything.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:anvil"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:knockback_resistance",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 20
+	},
+	"gyro_balance_1": {
+		"title": "Gyro Balance I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Hard Hat",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Gyro in the belt. Nothing knocks you off the beam.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:compass"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:knockback_resistance",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"gyro_balance_2": {
+		"title": "Gyro Balance II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases knockback resistance by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Gyro in the belt. Nothing knocks you off the beam.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:compass"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:knockback_resistance",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"air_brakes_1": {
+		"title": "Air Brakes I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Deck Runner",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by an additional 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by an additional 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Pop-out drag flaps on the jacket.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:phantom_membrane"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"air_brakes_2": {
+		"title": "Air Brakes II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces fall damage taken by an additional 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Pop-out drag flaps on the jacket.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:phantom_membrane"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:fall_reduction",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"brush_clearing_1": {
+		"title": "Brush Clearing I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Torque Saw",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by an additional 5% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by an additional 10% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Leaves, vines, brush. Gone in a sweep.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:shears"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:breaking_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"brush_clearing_2": {
+		"title": "Brush Clearing II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by an additional 10% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Leaves, vines, brush. Gone in a sweep.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:shears"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:breaking_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"junk_tech_1": {
+		"title": "Junk Tech I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Recycler",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A med-patch made from three broken med-patches.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:redstone"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:natural_regeneration",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"junk_tech_2": {
+		"title": "Junk Tech II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 25 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases natural health regeneration by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A med-patch made from three broken med-patches.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:redstone"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:natural_regeneration",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 25
+	},
+	"rigger_frame_1": {
+		"title": "Rigger's Frame I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Gyro Balance",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1 heart.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 2 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"You've fallen off everything in this city. You got up every time.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:golden_apple"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 2,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"rigger_frame_2": {
+		"title": "Rigger's Frame II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 2 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"You've fallen off everything in this city. You got up every time.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:golden_apple"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 2,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"forest_runner_1": {
+		"title": "Forest Runner I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Torque Saw",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"You know every deer path on the island.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sugar"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sprinting_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"forest_runner_2": {
+		"title": "Forest Runner II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"You know every deer path on the island.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sugar"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sprinting_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"forest_runner_3": {
+		"title": "Forest Runner III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sprint speed by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"You know every deer path on the island.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:sugar"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:sprinting_speed",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"salvage_frame_1": {
+		"title": "Salvage Frame I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Junk Tech",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by half a heart.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1 heart.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Built from parts, like everything else.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:apple"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"salvage_frame_2": {
+		"title": "Salvage Frame II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1 heart.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1.5 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Built from parts, like everything else.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:apple"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"salvage_frame_3": {
+		"title": "Salvage Frame III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 30 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases maximum health by 1.5 hearts.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Built from parts, like everything else.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:apple"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:max_health",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 30
+	},
+	"load_bearing_1": {
+		"title": "Load Bearing I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Rigger's Frame",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 10% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 20% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Carry steel up thirty floors on one rice ball.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_chain"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"load_bearing_2": {
+		"title": "Load Bearing II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 20% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Carry steel up thirty floors on one rice ball.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_chain"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"catwalk_1": {
+		"title": "Catwalk I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Rigger's Frame",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sneaking speed by 10% of walking speed.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sneaking speed by 20% of walking speed.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Edge-walking is just walking, slower.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_bars"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:sneaking_speed",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"catwalk_2": {
+		"title": "Catwalk II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases sneaking speed by 20% of walking speed.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Edge-walking is just walking, slower.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_bars"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:sneaking_speed",
+					"value": 0.1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"lumber_haul_1": {
+		"title": "Lumber Haul I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Forest Runner",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry an additional 5% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry an additional 10% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Pack a whole forest out on your back.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:chest"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"lumber_haul_2": {
+		"title": "Lumber Haul II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry an additional 10% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry an additional 15% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Pack a whole forest out on your back.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:chest"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"lumber_haul_3": {
+		"title": "Lumber Haul III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry an additional 15% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Pack a whole forest out on your back.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:chest"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"axe_fighter_1": {
+		"title": "Axe Fighter I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Forest Runner",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by 3%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Same swing for trees and for trouble.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stone_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_damage",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"axe_fighter_2": {
+		"title": "Axe Fighter II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by 9%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Same swing for trees and for trouble.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stone_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_damage",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"axe_fighter_3": {
+		"title": "Axe Fighter III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by 9%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Same swing for trees and for trouble.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:stone_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_damage",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"rust_proof_1": {
+		"title": "Rust Proof I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Salvage Frame",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 2%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Coated against the salt air and anything else.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:copper_ingot"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:resistance",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"rust_proof_2": {
+		"title": "Rust Proof II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 4%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Coated against the salt air and anything else.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:copper_ingot"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:resistance",
+					"value": 0.02,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"mule_pack_1": {
+		"title": "Mule Pack I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Salvage Frame",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 10% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 20% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hauling scrap is a full-body workout.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:bundle"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"mule_pack_2": {
+		"title": "Mule Pack II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 35 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou get hungry 20% slower.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Hauling scrap is a full-body workout.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:bundle"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stamina",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 35
+	},
+	"high_steel_1": {
+		"title": "High Steel I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Load Bearing",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 3%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Up here, you're tougher or you're gone.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_block"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:resistance",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"high_steel_2": {
+		"title": "High Steel II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces all damage taken by 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Up here, you're tougher or you're gone.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_block"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:resistance",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"spotter_1": {
+		"title": "Spotter I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Load Bearing",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases all healing you receive by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases all healing you receive by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Somebody always has your back. And a med-kit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:spyglass"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:healing",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"spotter_2": {
+		"title": "Spotter II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases all healing you receive by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Somebody always has your back. And a med-kit.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:spyglass"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:healing",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"mill_contract_1": {
+		"title": "Mill Contract I",
+		"description": [
+			{
+				"text": "Rank 1/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Forest Runner",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by 5%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Zaibatsu lumber mill. They pay in lessons, too.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:experience_bottle"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"mill_contract_2": {
+		"title": "Mill Contract II",
+		"description": [
+			{
+				"text": "Rank 2/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Zaibatsu lumber mill. They pay in lessons, too.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:experience_bottle"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"mill_contract_3": {
+		"title": "Mill Contract III",
+		"description": [
+			{
+				"text": "Rank 3/3",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases experience from orbs by 15%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Zaibatsu lumber mill. They pay in lessons, too.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:experience_bottle"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"toolsmith_1": {
+		"title": "Toolsmith I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Hard Knocks",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases mining speed by 3% when using the right tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases mining speed by 6% when using the right tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Every tool you carry, you rebuilt yourself.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:smithing_table"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:mining_speed",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"toolsmith_2": {
+		"title": "Toolsmith II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 40 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases mining speed by 6% when using the right tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Every tool you carry, you rebuilt yourself.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:smithing_table"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "goal"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:mining_speed",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 40
+	},
+	"safety_line_1": {
+		"title": "Safety Line I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in High Steel",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou can fall an additional 1 block farther before taking damage.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nYou can fall an additional 2 blocks farther before taking damage.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Second line, second anchor.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:string"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:safe_fall_distance",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"safety_line_2": {
+		"title": "Safety Line II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nYou can fall an additional 2 blocks farther before taking damage.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Second line, second anchor.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:string"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:safe_fall_distance",
+					"value": 1,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"builders_focus_1": {
+		"title": "Builder's Focus I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in High Steel",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by 5% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by 10% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Tear it down to build it right.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:bricks"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:breaking_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"builders_focus_2": {
+		"title": "Builder's Focus II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases block breaking speed by 10% with any tool.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Tear it down to build it right.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:bricks"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:breaking_speed",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"forest_ghost_1": {
+		"title": "Forest Ghost I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Mill Contract",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from 5% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from 10% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Bark-brown gear. You blend into the trunks.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:fern"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stealth",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"forest_ghost_2": {
+		"title": "Forest Ghost II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nMobs notice you from 10% shorter range.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Bark-brown gear. You blend into the trunks.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:fern"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:stealth",
+					"value": 0.05,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"heavy_swing_1": {
+		"title": "Heavy Swing I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 3 points in Mill Contract",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by an additional 3%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Full-body swing. Wood or bone, it splits.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_damage",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"heavy_swing_2": {
+		"title": "Heavy Swing II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases axe damage by an additional 6%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Full-body swing. Wood or bone, it splits.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:axe_damage",
+					"value": 0.03,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"wreck_diver_1": {
+		"title": "Wreck Diver I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Toolsmith",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nAdds 0.5 to your oxygen bonus, so you lose air more slowly underwater.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nAdds 1 to your oxygen bonus, so you lose air more slowly underwater.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"The best scrap is underwater.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:nautilus_shell"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:oxygen_bonus",
+					"value": 0.5,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"wreck_diver_2": {
+		"title": "Wreck Diver II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nAdds 1 to your oxygen bonus, so you lose air more slowly underwater.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"The best scrap is underwater.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:nautilus_shell"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "minecraft:oxygen_bonus",
+					"value": 0.5,
+					"operation": "addition"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"spare_parts_1": {
+		"title": "Spare Parts I",
+		"description": [
+			{
+				"text": "Rank 1/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Toolsmith",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases all healing you receive by 10%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\nNext rank:",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases all healing you receive by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Always a spare for everything. Even you.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_ingot"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:healing",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"spare_parts_2": {
+		"title": "Spare Parts II",
+		"description": [
+			{
+				"text": "Rank 2/2",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 45 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nIncreases all healing you receive by 20%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Always a spare for everything. Even you.\"",
+				"color": "gray",
+				"italic": true
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:iron_ingot"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "task"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:healing",
+					"value": 0.1,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 45
+	},
+	"skyhook": {
+		"title": "Skyhook",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 50 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Builder's Focus",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nSneak in midair to get Slow Falling until you land.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Grapple drone on your shoulder. It catches the line if you ask it to.\"",
+				"color": "gray",
+				"italic": true
+			},
+			{
+				"text": "\n\nBlack Protocol: locks out Felling Protocol and Scrap Engine.",
+				"color": "#888888",
+				"italic": false
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:elytra"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "challenge"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:tag",
+				"data": {
+					"tag": "senko.skyhook"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 50
+	},
+	"felling_protocol": {
+		"title": "Felling Protocol",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 50 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Forest Ghost",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nEvery 32 logs you chop triggers Overclock: Haste II and Speed I for 10 seconds.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"Override the saw's governor. Run it until it smokes.\"",
+				"color": "gray",
+				"italic": true
+			},
+			{
+				"text": "\n\nBlack Protocol: locks out Skyhook and Scrap Engine.",
+				"color": "#888888",
+				"italic": false
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:netherite_axe"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "challenge"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:tag",
+				"data": {
+					"tag": "senko.felling"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 50
+	},
+	"scrap_engine": {
+		"title": "Scrap Engine",
+		"description": [
+			{
+				"text": "Rank 1/1",
+				"color": "white",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 50 points in Reclamation",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nRequires 2 points in Wreck Diver",
+				"color": "#FF2020",
+				"italic": false
+			},
+			{
+				"text": "\nReduces anvil repair costs by an additional 25% and increases experience from orbs by an additional 25%.",
+				"color": "#FFD100",
+				"italic": false
+			},
+			{
+				"text": "\n\n\"A furnace that runs on junk and spits out progress.\"",
+				"color": "gray",
+				"italic": true
+			},
+			{
+				"text": "\n\nBlack Protocol: locks out Skyhook and Felling Protocol.",
+				"color": "#888888",
+				"italic": false
+			}
+		],
+		"icon": {
+			"type": "item",
+			"data": {
+				"item": "minecraft:blast_furnace"
+			}
+		},
+		"frame": {
+			"type": "advancement",
+			"data": {
+				"frame": "challenge"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:repair_cost",
+					"value": -0.25,
+					"operation": "multiply_base"
+				}
+			},
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "puffish_attributes:experience",
+					"value": 0.25,
+					"operation": "multiply_base"
+				}
+			}
+		],
+		"cost": 1,
+		"required_spent_points": 50
+	}
+}

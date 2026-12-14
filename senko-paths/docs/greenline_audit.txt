@@ -1,0 +1,26 @@
+# Greenline: 111 nodes, 111 ranks (65 points available)
+armor                        addition      total +2   Rancher +2
+attack_speed                 multiply_base total +0.06   Cook +0.06
+breaking_speed               multiply_base total +0.18   Grower +0.18
+burning_time                 addition      total -0.5   Cook -0.5
+consuming_speed              multiply_base total +0.6   Cook +0.6
+experience                   multiply_base total +0.45   Grower +0.1, Rancher +0.25, Cook +0.1
+fall_reduction               multiply_base total +0.2   Rancher +0.2
+fortune                      addition      total +0.3   Grower +0.3
+healing                      multiply_base total +0.4   Grower +0.1, Cook +0.3
+knockback_resistance         addition      total +0.2   Rancher +0.2
+luck                         addition      total +0.75   Grower +0.75
+magic_resistance             multiply_base total +0.1   Cook +0.1
+max_health                   addition      total +10   Grower +3, Rancher +3, Cook +4
+melee_damage                 multiply_base total +0.06   Rancher +0.06
+mount_speed                  multiply_base total +0.2   Rancher +0.2
+movement_efficiency          addition      total +1   Grower +0.5, Rancher +0.5
+natural_regeneration         multiply_base total +0.7   Grower +0.1, Rancher +0.2, Cook +0.4
+resistance                   multiply_base total +0.04   Cook +0.04
+sprinting_speed              multiply_base total +0.18   Grower +0.06, Rancher +0.06, Cook +0.06
+stamina                      multiply_base total +0.5   root +0.05, Grower +0.1, Cook +0.35
+stealth                      multiply_base total +0.15   Grower +0.15
+step_height                  addition      total +0.5   Grower +0.5
+tamed_damage                 multiply_base total +0.65   Rancher +0.65
+tamed_resistance             multiply_base total +0.5   Rancher +0.5
+water_movement_efficiency    addition      total +0.2   Grower +0.2

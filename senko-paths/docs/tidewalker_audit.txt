@@ -1,0 +1,26 @@
+# Tidewalker: 111 nodes, 111 ranks (65 points available)
+armor                        addition      total +5   Angler +2, Dockhand +3
+armor_toughness              addition      total +2   Dockhand +2
+block_interaction_range      addition      total +1   Dockhand +1
+entity_interaction_range     addition      total +0.5   Angler +0.5
+experience                   multiply_base total +0.4   Angler +0.4
+fall_reduction               multiply_base total +0.2   Dockhand +0.2
+healing                      multiply_base total +0.3   Diver +0.2, Angler +0.1
+knockback_resistance         addition      total +0.4   Dockhand +0.4
+luck                         addition      total +3   Angler +3
+magic_resistance             multiply_base total +0.15   Diver +0.15
+max_health                   addition      total +11   Angler +3, Dockhand +8
+melee_damage                 multiply_base total +0.06   Dockhand +0.06
+mount_speed                  multiply_base total +0.2   Dockhand +0.2
+movement_efficiency          addition      total +0.25   Dockhand +0.25
+natural_regeneration         multiply_base total +0.55   Diver +0.15, Angler +0.2, Dockhand +0.2
+oxygen_bonus                 addition      total +2   Diver +2
+repair_cost                  multiply_base total -0.1   Angler -0.1
+resistance                   multiply_base total +0.06   Dockhand +0.06
+safe_fall_distance           addition      total +2   Dockhand +2
+sprinting_speed              multiply_base total +0.06   Dockhand +0.06
+stamina                      multiply_base total +0.5   Diver +0.2, Angler +0.1, Dockhand +0.2
+stealth                      multiply_base total +0.2   Diver +0.2
+submerged_mining_speed       addition      total +0.6   Diver +0.6
+trident_damage               multiply_base total +0.21   Diver +0.21
+water_movement_efficiency    addition      total +0.85   root +0.1, Diver +0.55, Angler +0.2
