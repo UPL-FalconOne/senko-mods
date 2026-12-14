@@ -3,6 +3,7 @@ scoreboard players enable @s senko_path
 scoreboard players enable @s senko_respec
 execute if score @s senko_path matches 1.. run function senko:paths/picker/handle
 execute if score @s senko_respec matches 1.. run function senko:paths/respec/handle
+function senko:paths/deepcore/player
 execute if score @s senko.path matches 2 run function senko:paths/ronin/player
 execute if score @s senko.path matches 3 run function senko:paths/tidewalker/player
 execute if score @s senko.path matches 4 run function senko:paths/greenline/player

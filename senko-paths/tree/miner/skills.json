@@ -1,0 +1,558 @@
+{
+	"contract": {
+		"x": -68,
+		"y": 0,
+		"definition": "contract",
+		"root": true
+	},
+	"sure_footing_1": {
+		"x": -360,
+		"y": -48,
+		"definition": "sure_footing_1"
+	},
+	"sure_footing_2": {
+		"x": -328,
+		"y": -48,
+		"definition": "sure_footing_2"
+	},
+	"sure_footing_3": {
+		"x": -296,
+		"y": -48,
+		"definition": "sure_footing_3"
+	},
+	"quick_pick_1": {
+		"x": -100,
+		"y": -48,
+		"definition": "quick_pick_1"
+	},
+	"quick_pick_2": {
+		"x": -68,
+		"y": -48,
+		"definition": "quick_pick_2"
+	},
+	"quick_pick_3": {
+		"x": -36,
+		"y": -48,
+		"definition": "quick_pick_3"
+	},
+	"deep_vein_1": {
+		"x": 160,
+		"y": -48,
+		"definition": "deep_vein_1"
+	},
+	"deep_vein_2": {
+		"x": 192,
+		"y": -48,
+		"definition": "deep_vein_2"
+	},
+	"deep_vein_3": {
+		"x": 224,
+		"y": -48,
+		"definition": "deep_vein_3"
+	},
+	"hardy_1": {
+		"x": -360,
+		"y": -96,
+		"definition": "hardy_1"
+	},
+	"hardy_2": {
+		"x": -328,
+		"y": -96,
+		"definition": "hardy_2"
+	},
+	"deep_breath": {
+		"x": -252,
+		"y": -96,
+		"definition": "deep_breath"
+	},
+	"spade_1": {
+		"x": -100,
+		"y": -96,
+		"definition": "spade_1"
+	},
+	"spade_2": {
+		"x": -68,
+		"y": -96,
+		"definition": "spade_2"
+	},
+	"brute_1": {
+		"x": 8,
+		"y": -96,
+		"definition": "brute_1"
+	},
+	"brute_2": {
+		"x": 40,
+		"y": -96,
+		"definition": "brute_2"
+	},
+	"brute_3": {
+		"x": 72,
+		"y": -96,
+		"definition": "brute_3"
+	},
+	"ore_sense_1": {
+		"x": 160,
+		"y": -96,
+		"definition": "ore_sense_1"
+	},
+	"ore_sense_2": {
+		"x": 192,
+		"y": -96,
+		"definition": "ore_sense_2"
+	},
+	"prospectors_luck": {
+		"x": 268,
+		"y": -96,
+		"definition": "prospectors_luck"
+	},
+	"rooted_1": {
+		"x": -360,
+		"y": -144,
+		"definition": "rooted_1"
+	},
+	"rooted_2": {
+		"x": -328,
+		"y": -144,
+		"definition": "rooted_2"
+	},
+	"tunnel_runner_1": {
+		"x": -252,
+		"y": -144,
+		"definition": "tunnel_runner_1"
+	},
+	"tunnel_runner_2": {
+		"x": -220,
+		"y": -144,
+		"definition": "tunnel_runner_2"
+	},
+	"long_reach_1": {
+		"x": -100,
+		"y": -144,
+		"definition": "long_reach_1"
+	},
+	"long_reach_2": {
+		"x": -68,
+		"y": -144,
+		"definition": "long_reach_2"
+	},
+	"tireless_1": {
+		"x": 8,
+		"y": -144,
+		"definition": "tireless_1"
+	},
+	"tireless_2": {
+		"x": 40,
+		"y": -144,
+		"definition": "tireless_2"
+	},
+	"tireless_3": {
+		"x": 72,
+		"y": -144,
+		"definition": "tireless_3"
+	},
+	"gem_cutter_1": {
+		"x": 160,
+		"y": -144,
+		"definition": "gem_cutter_1"
+	},
+	"gem_cutter_2": {
+		"x": 192,
+		"y": -144,
+		"definition": "gem_cutter_2"
+	},
+	"gem_cutter_3": {
+		"x": 224,
+		"y": -144,
+		"definition": "gem_cutter_3"
+	},
+	"whetstone_1": {
+		"x": 268,
+		"y": -144,
+		"definition": "whetstone_1"
+	},
+	"whetstone_2": {
+		"x": 300,
+		"y": -144,
+		"definition": "whetstone_2"
+	},
+	"iron_stomach_1": {
+		"x": -360,
+		"y": -192,
+		"definition": "iron_stomach_1"
+	},
+	"iron_stomach_2": {
+		"x": -328,
+		"y": -192,
+		"definition": "iron_stomach_2"
+	},
+	"step_servos": {
+		"x": -100,
+		"y": -192,
+		"definition": "step_servos"
+	},
+	"flooded_shafts": {
+		"x": 8,
+		"y": -192,
+		"definition": "flooded_shafts"
+	},
+	"assay_1": {
+		"x": 160,
+		"y": -192,
+		"definition": "assay_1"
+	},
+	"assay_2": {
+		"x": 192,
+		"y": -192,
+		"definition": "assay_2"
+	},
+	"scrap_eye_1": {
+		"x": 268,
+		"y": -192,
+		"definition": "scrap_eye_1"
+	},
+	"scrap_eye_2": {
+		"x": 300,
+		"y": -192,
+		"definition": "scrap_eye_2"
+	},
+	"scar_tissue_1": {
+		"x": -360,
+		"y": -240,
+		"definition": "scar_tissue_1"
+	},
+	"scar_tissue_2": {
+		"x": -328,
+		"y": -240,
+		"definition": "scar_tissue_2"
+	},
+	"scar_tissue_3": {
+		"x": -296,
+		"y": -240,
+		"definition": "scar_tissue_3"
+	},
+	"safe_drop_1": {
+		"x": -252,
+		"y": -240,
+		"definition": "safe_drop_1"
+	},
+	"safe_drop_2": {
+		"x": -220,
+		"y": -240,
+		"definition": "safe_drop_2"
+	},
+	"safe_drop_3": {
+		"x": -188,
+		"y": -240,
+		"definition": "safe_drop_3"
+	},
+	"torque_1": {
+		"x": -100,
+		"y": -240,
+		"definition": "torque_1"
+	},
+	"torque_2": {
+		"x": -68,
+		"y": -240,
+		"definition": "torque_2"
+	},
+	"torque_3": {
+		"x": -36,
+		"y": -240,
+		"definition": "torque_3"
+	},
+	"core_sample_1": {
+		"x": 160,
+		"y": -240,
+		"definition": "core_sample_1"
+	},
+	"core_sample_2": {
+		"x": 192,
+		"y": -240,
+		"definition": "core_sample_2"
+	},
+	"core_sample_3": {
+		"x": 224,
+		"y": -240,
+		"definition": "core_sample_3"
+	},
+	"black_market_1": {
+		"x": 268,
+		"y": -240,
+		"definition": "black_market_1"
+	},
+	"black_market_2": {
+		"x": 300,
+		"y": -240,
+		"definition": "black_market_2"
+	},
+	"field_medic_1": {
+		"x": -360,
+		"y": -288,
+		"definition": "field_medic_1"
+	},
+	"field_medic_2": {
+		"x": -328,
+		"y": -288,
+		"definition": "field_medic_2"
+	},
+	"dead_signal_1": {
+		"x": -252,
+		"y": -288,
+		"definition": "dead_signal_1"
+	},
+	"dead_signal_2": {
+		"x": -220,
+		"y": -288,
+		"definition": "dead_signal_2"
+	},
+	"pressure_suit_1": {
+		"x": 8,
+		"y": -288,
+		"definition": "pressure_suit_1"
+	},
+	"pressure_suit_2": {
+		"x": 40,
+		"y": -288,
+		"definition": "pressure_suit_2"
+	},
+	"refinery_1": {
+		"x": 160,
+		"y": -288,
+		"definition": "refinery_1"
+	},
+	"refinery_2": {
+		"x": 192,
+		"y": -288,
+		"definition": "refinery_2"
+	},
+	"hardy_deep_1": {
+		"x": -252,
+		"y": -336,
+		"definition": "hardy_deep_1"
+	},
+	"hardy_deep_2": {
+		"x": -220,
+		"y": -336,
+		"definition": "hardy_deep_2"
+	},
+	"diamond_bit_1": {
+		"x": -100,
+		"y": -336,
+		"definition": "diamond_bit_1"
+	},
+	"diamond_bit_2": {
+		"x": -68,
+		"y": -336,
+		"definition": "diamond_bit_2"
+	},
+	"diamond_bit_3": {
+		"x": -36,
+		"y": -336,
+		"definition": "diamond_bit_3"
+	},
+	"deep_cache_1": {
+		"x": 268,
+		"y": -336,
+		"definition": "deep_cache_1"
+	},
+	"deep_cache_2": {
+		"x": 300,
+		"y": -336,
+		"definition": "deep_cache_2"
+	},
+	"deep_cache_3": {
+		"x": 332,
+		"y": -336,
+		"definition": "deep_cache_3"
+	},
+	"kevlar_weave_1": {
+		"x": -360,
+		"y": -384,
+		"definition": "kevlar_weave_1"
+	},
+	"kevlar_weave_2": {
+		"x": -328,
+		"y": -384,
+		"definition": "kevlar_weave_2"
+	},
+	"sure_grip_1": {
+		"x": -252,
+		"y": -384,
+		"definition": "sure_grip_1"
+	},
+	"sure_grip_2": {
+		"x": -220,
+		"y": -384,
+		"definition": "sure_grip_2"
+	},
+	"excavation_rig_1": {
+		"x": -100,
+		"y": -384,
+		"definition": "excavation_rig_1"
+	},
+	"excavation_rig_2": {
+		"x": -68,
+		"y": -384,
+		"definition": "excavation_rig_2"
+	},
+	"excavation_rig_3": {
+		"x": -36,
+		"y": -384,
+		"definition": "excavation_rig_3"
+	},
+	"hard_hat_1": {
+		"x": 8,
+		"y": -384,
+		"definition": "hard_hat_1"
+	},
+	"hard_hat_2": {
+		"x": 40,
+		"y": -384,
+		"definition": "hard_hat_2"
+	},
+	"hard_hat_3": {
+		"x": 72,
+		"y": -384,
+		"definition": "hard_hat_3"
+	},
+	"appraiser_1": {
+		"x": 160,
+		"y": -384,
+		"definition": "appraiser_1"
+	},
+	"appraiser_2": {
+		"x": 192,
+		"y": -384,
+		"definition": "appraiser_2"
+	},
+	"gem_lab_1": {
+		"x": 268,
+		"y": -384,
+		"definition": "gem_lab_1"
+	},
+	"gem_lab_2": {
+		"x": 300,
+		"y": -384,
+		"definition": "gem_lab_2"
+	},
+	"second_wind_1": {
+		"x": -360,
+		"y": -432,
+		"definition": "second_wind_1"
+	},
+	"second_wind_2": {
+		"x": -328,
+		"y": -432,
+		"definition": "second_wind_2"
+	},
+	"shock_mesh_1": {
+		"x": -252,
+		"y": -432,
+		"definition": "shock_mesh_1"
+	},
+	"shock_mesh_2": {
+		"x": -220,
+		"y": -432,
+		"definition": "shock_mesh_2"
+	},
+	"overclock_core_1": {
+		"x": -100,
+		"y": -432,
+		"definition": "overclock_core_1"
+	},
+	"overclock_core_2": {
+		"x": -68,
+		"y": -432,
+		"definition": "overclock_core_2"
+	},
+	"overclock_core_3": {
+		"x": -36,
+		"y": -432,
+		"definition": "overclock_core_3"
+	},
+	"lucky_strike_1": {
+		"x": 268,
+		"y": -432,
+		"definition": "lucky_strike_1"
+	},
+	"lucky_strike_2": {
+		"x": 300,
+		"y": -432,
+		"definition": "lucky_strike_2"
+	},
+	"med_tech_1": {
+		"x": -360,
+		"y": -480,
+		"definition": "med_tech_1"
+	},
+	"med_tech_2": {
+		"x": -328,
+		"y": -480,
+		"definition": "med_tech_2"
+	},
+	"deep_armor_1": {
+		"x": -252,
+		"y": -480,
+		"definition": "deep_armor_1"
+	},
+	"deep_armor_2": {
+		"x": -220,
+		"y": -480,
+		"definition": "deep_armor_2"
+	},
+	"seam_sense_1": {
+		"x": -100,
+		"y": -480,
+		"definition": "seam_sense_1"
+	},
+	"seam_sense_2": {
+		"x": -68,
+		"y": -480,
+		"definition": "seam_sense_2"
+	},
+	"extended_servo_1": {
+		"x": 8,
+		"y": -480,
+		"definition": "extended_servo_1"
+	},
+	"extended_servo_2": {
+		"x": 40,
+		"y": -480,
+		"definition": "extended_servo_2"
+	},
+	"vein_lock_1": {
+		"x": 160,
+		"y": -480,
+		"definition": "vein_lock_1"
+	},
+	"vein_lock_2": {
+		"x": 192,
+		"y": -480,
+		"definition": "vein_lock_2"
+	},
+	"old_net_cache_1": {
+		"x": 268,
+		"y": -480,
+		"definition": "old_net_cache_1"
+	},
+	"old_net_cache_2": {
+		"x": 300,
+		"y": -480,
+		"definition": "old_net_cache_2"
+	},
+	"stoneskin": {
+		"x": -360,
+		"y": -528,
+		"definition": "stoneskin"
+	},
+	"haste_of_the_deep": {
+		"x": -100,
+		"y": -528,
+		"definition": "haste_of_the_deep"
+	},
+	"motherlode": {
+		"x": 160,
+		"y": -528,
+		"definition": "motherlode"
+	}
+}

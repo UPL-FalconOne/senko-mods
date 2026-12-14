@@ -24,7 +24,17 @@ def btn(text, cmd, hover, color='gold'):
     return json.dumps({"text":text,"color":color,"bold":True,"click_event":{"action":"run_command","command":cmd},
                        "hover_event":{"action":"show_text","value":hover}}, ensure_ascii=False)
 
-js('pack.mcmeta', {"pack":{"description":"Senko Paths: path picker, respec, Black Protocols, capped XP","min_format":121,"max_format":121}})
+import shutil
+HERE = os.path.dirname(os.path.abspath(__file__))
+for kind in ('function', 'loot_table'):
+    src = os.path.join(HERE, 'deepcore_datapack', kind)
+    for root, _, files in os.walk(src):
+        for f in files:
+            rel = os.path.relpath(os.path.join(root, f), src)
+            text = open(os.path.join(root, f), encoding='utf-8').read()
+            w(f'data/senko/{kind}/paths/deepcore/{rel}', text)
+
+js('pack.mcmeta', {"pack":{"description":"Senko Paths: all five paths, path picker, respec, Black Protocols, capped XP","min_format":121,"max_format":121}})
 js('data/minecraft/tags/function/load.json', {"values":["senko:paths/load"]})
 js('data/minecraft/tags/function/tick.json', {"values":["senko:paths/tick"]})
 
@@ -40,7 +50,8 @@ objs += [f'sp.l.{l} minecraft.mined:minecraft.{l}' for l in LOGS]
 fn('load', "\n".join(f'scoreboard objectives add {o}' for o in objs) + """
 scoreboard players set #10 sp.tmp 10
 scoreboard players set #4 sp.tmp 4
-scoreboard players set #400 sp.tmp 400""")
+scoreboard players set #400 sp.tmp 400
+function senko:paths/deepcore/load""")
 fn('tick', """
 scoreboard players add #clock sp.clock 1
 execute if score #clock sp.clock matches 72000.. run function senko:paths/hourly_reset
@@ -60,6 +71,7 @@ scoreboard players enable @s senko_path
 scoreboard players enable @s senko_respec
 execute if score @s senko_path matches 1.. run function senko:paths/picker/handle
 execute if score @s senko_respec matches 1.. run function senko:paths/respec/handle
+function senko:paths/deepcore/player
 execute if score @s senko.path matches 2 run function senko:paths/ronin/player
 execute if score @s senko.path matches 3 run function senko:paths/tidewalker/player
 execute if score @s senko.path matches 4 run function senko:paths/greenline/player

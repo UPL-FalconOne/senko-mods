@@ -6,7 +6,7 @@
 | `overlay/` | Senkō UI: Overlay | `senkoui` | `senkoui-<ver>.jar` |
 | `market-screens/` | Senkō UI: Market Screens | `senkouimarket` | `senkoui-market-<ver>.jar` |
 | `skill-trees/` | Senkō UI: Skill Trees | `senkouiskills` | `senkoui-skills-<ver>.jar` |
-| `senko-paths/` | Senkō Paths trees + datapack (Deepcore in `senko-paths/deepcore/`) | n/a | datapack zip |
+| `senko-paths/` | Senkō Paths: all five trees (Deepcore included) + one datapack | n/a | datapack zip |
 
 Mod ids and CurseForge slugs are from before the rename. Don't change them, or players' configs and installs break.
 
