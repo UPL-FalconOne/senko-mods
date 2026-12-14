@@ -43,7 +43,7 @@ final class ShopListSkin extends Skin {
         rows.clear();
         footer = size - 9;
 
-        sys = label(f, "SENKŌ-OS v2 // MARKET.SYS");
+        sys = label(f, SYS);
         hasBal = present(footer);
         List<Component> balLore = Ec.lore(stack(footer));
         if (!balLore.isEmpty()) Ec.learn(Ec.plain(balLore.get(0)));

@@ -1,4 +1,4 @@
-# Senkō UI: Market Extensions
+# Senkō UI: Market Screens
 
 A client-side Fabric mod that gives EconomyCraft's `/eco` menus (shops, auction house, orders, sell, search, admin tools) and the balance sidebar the Senkō UI look. It only changes how things look. Every click still goes to EconomyCraft exactly like the normal chest menu would.
 

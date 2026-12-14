@@ -1,6 +1,6 @@
 {
-  "key.category.senkoui.main": "Senkō UI",
+  "key.category.senkoui.main": "Senkō UI: Overlay",
   "key.senkohud.swap": "Swap hotbar set (A/B)",
-  "key.senkohud.edit": "Edit Senkō UI layout",
-  "screen.senkoui.edit": "Senkō UI edit mode"
+  "key.senkohud.edit": "Edit Senkō UI: Overlay layout",
+  "screen.senkoui.edit": "Senkō UI: Overlay edit mode"
 }

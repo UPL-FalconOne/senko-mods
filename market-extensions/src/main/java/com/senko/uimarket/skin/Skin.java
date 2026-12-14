@@ -23,6 +23,16 @@ import java.util.List;
  *  - Tooltips are converted once per item, the first time it is hovered.
  */
 public abstract class Skin {
+    /** Unified Senkō UI title bar: ZAIBATSU-OS // MARKETS.SYS-<mod version>+<MC version>, read from mod metadata. */
+    protected static final String SYS = sysTitle();
+
+    private static String sysTitle() {
+        net.fabricmc.loader.api.FabricLoader fl = net.fabricmc.loader.api.FabricLoader.getInstance();
+        String v = fl.getModContainer("senkouimarket").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("?");
+        if (!v.contains("+")) v += fl.getModContainer("minecraft").map(m -> "+" + m.getMetadata().getVersion().getFriendlyString()).orElse("");
+        return "ZAIBATSU-OS // MARKETS.SYS-" + v;
+    }
+
     public static final int W = 320, H = 240;
     public static final int CYAN = 0xFF2EE6E6, PINK = 0xFFFF3EA5, DIM = 0xFF5F8C96;
     static final int HOVER = 0x242EE6E6, TRACK = 0x142EE6E6;
