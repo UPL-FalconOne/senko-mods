@@ -119,6 +119,7 @@ public class EditScreen extends Screen {
 
 		// title, how-to line, then the option list
 		float ty = H * 0.22f;
+		text(SenkoUi.SYS, AUDIO, 13, W / 2f, ty - 40, rgb(138, 163, 174), CENTER, true);
 		glowText("EDIT MODE", ZEN, 44, W / 2f, ty, CY, CENTER);
 		text("drag to move  ·  scroll to resize  ·  right-click to reset  ·  hold shift to skip snapping  ·  press your edit key to save and exit",
 				AUDIO, 13, W / 2f, ty + 40, rgb(235, 240, 250), CENTER, true);

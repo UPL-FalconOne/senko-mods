@@ -292,7 +292,7 @@ public final class Boot {
 		}
 	}
 
-	static final String BIOS = "SENKO UI BIOS v1.11  (C) 2077 SENKO ZAIBATSU";
+	static final String BIOS = SenkoUi.SYS + "  BIOS";
 
 	private static String linkName(Layout.El e) {
 		return switch (e) {
