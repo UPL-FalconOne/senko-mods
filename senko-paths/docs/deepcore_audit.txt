@@ -1,0 +1,29 @@
+# Deepcore: 111 nodes, 111 ranks (65 points available)
+armor                        addition      total +3   Excavator +3
+armor_toughness              addition      total +2   Tunnel Rat +2
+block_interaction_range      addition      total +2   Excavator +2
+breaking_speed               multiply_base total +0.25   Excavator +0.25
+consuming_speed              multiply_base total +0.2   Tunnel Rat +0.2
+damage_reflection            multiply_base total +0.1   Tunnel Rat +0.1
+experience                   multiply_base total +0.8   Prospector +0.8
+fall_reduction               multiply_base total +0.3   Tunnel Rat +0.3
+fortune                      addition      total +0.65   Prospector +0.65
+healing                      multiply_base total +0.2   Tunnel Rat +0.2
+knockback_resistance         addition      total +0.2   Tunnel Rat +0.2
+max_health                   addition      total +8   Tunnel Rat +8
+mining_speed                 multiply_base total +0.24   Excavator +0.24
+movement_efficiency          addition      total +0.5   Tunnel Rat +0.5
+natural_regeneration         multiply_base total +0.2   Tunnel Rat +0.2
+oxygen_bonus                 addition      total +1   Tunnel Rat +1
+pickaxe_speed                multiply_base total +0.44   root +0.05, Excavator +0.39
+ranged_resistance            multiply_base total +0.2   Tunnel Rat +0.2
+repair_cost                  multiply_base total -0.4   Prospector -0.4
+resistance                   multiply_base total +0.09   Tunnel Rat +0.09
+safe_fall_distance           addition      total +3   Tunnel Rat +3
+shovel_speed                 multiply_base total +0.5   Excavator +0.5
+sprinting_speed              multiply_base total +0.06   Tunnel Rat +0.06
+stamina                      multiply_base total +0.5   Excavator +0.3, Tunnel Rat +0.2
+stealth                      multiply_base total +0.2   Tunnel Rat +0.2
+step_height                  addition      total +0.5   Excavator +0.5
+submerged_mining_speed       addition      total +0.4   Excavator +0.4
+water_movement_efficiency    addition      total +0.66   Excavator +0.66
