@@ -15,24 +15,47 @@ final class Gfx {
             DARKNUM = 0xFF2C3D42, RED = 0xFFFF4040, GOLD = 0xFFFFD100;
 
     static FontDescription font(String name) { return new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouiskills", name)); }
-    static final FontDescription F65 = font("s65"), F7 = font("s7"), F75 = font("s75"), F8 = font("s8"), F9 = font("s9"),
-            F11 = font("s11"), F12 = font("s12"), F13 = font("s13"), F22 = font("s22");
+    /** One typeface (IBM Plex Mono SemiBold), three sizes, rasterised at their final on-screen size (Talon, Dec 13). */
+    static final FontDescription BODY = font("body"), HEAD = font("head"), BIG = font("big");
+    /** The canvas is drawn at this scale; fonts are authored at canvas size x SIZE so text lands on whole pixels. */
+    static float SIZE = 0.75f;
 
     static Component t(String s, FontDescription f) { return Component.literal(s).withStyle(st -> st.withFont(f)); }
     static Component t(String s, FontDescription f, Style style) { return Component.literal(s).withStyle(style.withFont(f)); }
 
+    /** Draws text undoing the canvas scale, so glyphs are not resampled. Returns the width in canvas units. */
+    static int text(GuiGraphicsExtractor g, Font font, Component c, float x, float y, int color) {
+        g.pose().pushMatrix();
+        g.pose().translate(x, y);
+        g.pose().scale(1f / SIZE, 1f / SIZE);
+        g.text(font, c, 0, 0, color, false);
+        g.pose().popMatrix();
+        return Math.round(font.width(c) / SIZE);
+    }
+
+    static void seq(GuiGraphicsExtractor g, Font font, net.minecraft.util.FormattedCharSequence c, float x, float y, int color) {
+        g.pose().pushMatrix();
+        g.pose().translate(x, y);
+        g.pose().scale(1f / SIZE, 1f / SIZE);
+        g.text(font, c, 0, 0, color, false);
+        g.pose().popMatrix();
+    }
+
     static int text(GuiGraphicsExtractor g, Font font, String s, FontDescription f, int x, int y, int color) {
-        Component c = t(s, f);
-        g.text(font, c, x, y, color, false);
-        return font.width(c);
+        return text(g, font, t(s, f), x, y, color);
     }
 
     static void textRight(GuiGraphicsExtractor g, Font font, String s, FontDescription f, int right, int y, int color) {
         Component c = t(s, f);
-        g.text(font, c, right - font.width(c), y, color, false);
+        text(g, font, c, right - font.width(c) / SIZE, y, color);
     }
 
-    static int width(Font font, String s, FontDescription f) { return font.width(t(s, f)); }
+    static int width(Font font, String s, FontDescription f) { return Math.round(font.width(t(s, f)) / SIZE); }
+
+    /** Word-wraps to a width in canvas units. */
+    static java.util.List<net.minecraft.util.FormattedCharSequence> split(Font font, net.minecraft.network.chat.FormattedText c, int width) {
+        return font.split(c, Math.round(width * SIZE));
+    }
 
     /** Senkō glass: navy at 86%, cut top-right and bottom-left corners, faint scanlines. */
     static void glass(GuiGraphicsExtractor g, int x, int y, int w, int h) {

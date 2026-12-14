@@ -39,7 +39,7 @@ public final class SenkoSkillsScreen extends Screen {
     private static final int PX = 24, PY = 12, PW = 912, PH = 516;
     private static final int CARD_W = 150, CARD_H = 28;
     /** Talon, Dec 13: 75% of full-screen size. */
-    private static final float SIZE = 0.75f;
+    private static final float SIZE = Gfx.SIZE;
     private static final int ROOT_X = 36, ROOT_Y = 120, ROOT_W = 170, SPEC_Y = 158;
     private static final String[] SPEC_KEY = {"L", "C", "R"};
 
@@ -176,26 +176,26 @@ public final class SenkoSkillsScreen extends Screen {
     // ------------------------------------------------------------------ header / footer
 
     private void drawHeader(GuiGraphicsExtractor g, Font font, ClientCategoryData cat, Tree tree) {
-        text(g, font, "SENKŌ-OS // PATHS.SYS", F8, 40, 27, MUT);
+        text(g, font, "SENKŌ-OS // PATHS.SYS", BODY, 40, 27, MUT);
         int limit = cat.getConfig().levelLimit();
         String lv = String.valueOf(cat.getCurrentLevel());
         String tail = limit > 0 && limit < Integer.MAX_VALUE ? "/" + limit : "";
-        int x = 920 - width(font, tail, F8);
-        text(g, font, tail, F8, x, 27, MUT);
-        x -= width(font, lv, F8);
-        text(g, font, lv, F8, x, 27, CYAN);
-        x -= width(font, "LEVEL ", F8);
-        text(g, font, "LEVEL ", F8, x, 27, MUT);
+        int x = 920 - width(font, tail, BODY);
+        text(g, font, tail, BODY, x, 27, MUT);
+        x -= width(font, lv, BODY);
+        text(g, font, lv, BODY, x, 27, CYAN);
+        x -= width(font, "LEVEL ", BODY);
+        text(g, font, "LEVEL ", BODY, x, 27, MUT);
         rule(g, 36, 46, 888, 0x5A2EE6E6);
     }
 
     private void drawFooter(GuiGraphicsExtractor g, Font font, double mx, double my) {
         String close = "[ CLOSE ]";
-        int w = width(font, close, F7) + 12, x = 920 - w, y = 488;
+        int w = width(font, close, BODY) + 12, x = 920 - w, y = 488;
         boolean h = in(mx, my, x, y, w, 15);
         if (h) g.fill(x, y, x + w, y + 15, 0x29FF3EA5);
         box(g, x, y, w, 15, PINK);
-        text(g, font, close, F7, x + 6, y + 4, PINK);
+        text(g, font, close, BODY, x + 6, y + 4, PINK);
         hits.add(new Hit(x, y, w, 15, this::onClose, null));
     }
 
@@ -236,39 +236,39 @@ public final class SenkoSkillsScreen extends Screen {
     }
 
     private void drawRailText(GuiGraphicsExtractor g, Font font, Tree tree, ClientCategoryData cat, String[] names) {
-        text(g, font, tree.pathName().toUpperCase(Locale.ROOT), F13, 68, 58, CYAN);
-        text(g, font, tree.division(), F65, 68, 76, MUT);
+        text(g, font, tree.pathName().toUpperCase(Locale.ROOT), HEAD, 68, 58, CYAN);
+        text(g, font, tree.division(), BODY, 68, 76, MUT);
         String lore = tree.lore();
         if (!lore.isEmpty()) {
-            List<FormattedCharSequence> lines = font.split(t("\"" + lore + "\"", F7, Style.EMPTY.withItalic(true)), 170);
+            List<FormattedCharSequence> lines = split(font, t("\"" + lore + "\"", BODY, Style.EMPTY.withItalic(true)), 170);
             int y = 94;
-            for (FormattedCharSequence l : lines) { g.text(font, l, 36, y, GRAY, false); y += 10; if (y > 104) break; }
+            for (FormattedCharSequence l : lines) { seq(g, font, l, 36, y, GRAY); y += 11; if (y > 105) break; }
         }
         if (data.getCategoriesCount() > 1) {
-            text(g, font, "◂", F11, 156, 58, CYAN);
-            text(g, font, "▸", F11, 186, 58, CYAN);
+            text(g, font, "<", HEAD, 158, 58, CYAN);
+            text(g, font, ">", HEAD, 188, 58, CYAN);
         }
         int y = SPEC_Y;
         for (int i = 0; i < 3; i++) {
             boolean on = i == spec;
-            text(g, font, names[i], F9, 44, y + 6, on ? CYAN : 0xFFB8D8DC);
-            textRight(g, font, String.valueOf(tree.specPoints(cat, i)), F9, 198, y + 6, PINK);
-            text(g, font, names[i + 3], F65, 44, y + 19, MUT);
+            text(g, font, names[i], BODY, 44, y + 6, on ? CYAN : 0xFFB8D8DC);
+            textRight(g, font, String.valueOf(tree.specPoints(cat, i)), BODY, 198, y + 6, PINK);
+            text(g, font, names[i + 3], BODY, 44, y + 19, MUT);
             y += 52;
         }
-        text(g, font, "POINTS AVAILABLE", F7, 36, 330, MUT);
-        text(g, font, String.valueOf(cat.getPointsLeft()), F22, 36, 352, PINK);
+        text(g, font, "POINTS AVAILABLE", BODY, 36, 330, MUT);
+        text(g, font, String.valueOf(cat.getPointsLeft()), BIG, 36, 352, PINK);
         int x = 36;
-        x += text(g, font, "SPENT ", F7, x, 380, MUT);
-        x += text(g, font, String.valueOf(cat.getSpentPoints()), F7, x, 380, CYAN);
+        x += text(g, font, "SPENT ", BODY, x, 380, MUT);
+        x += text(g, font, String.valueOf(cat.getSpentPoints()), BODY, x, 380, CYAN);
         if (cat.hasExperience()) {
-            text(g, font, " · NEXT LEVEL", F7, x, 380, MUT);
+            text(g, font, " · NEXT LEVEL", BODY, x, 380, MUT);
             boolean max = cat.getCurrentLevel() >= cat.getConfig().levelLimit();
-            text(g, font, max ? "MAX LEVEL" : cat.getCurrentExperience() + " / " + cat.getRequiredExperience() + " XP", F65, 36, 400, MUT);
+            text(g, font, max ? "MAX LEVEL" : cat.getCurrentExperience() + " / " + cat.getRequiredExperience() + " XP", BODY, 36, 400, MUT);
         }
-        text(g, font, "CLICK: LEARN A RANK", F65, 36, 460, MUT);
-        text(g, font, "TAB: NEXT SPEC", F65, 36, 470, MUT);
-        text(g, font, "RESPEC: ZAIBATSU TRAINER", F65, 36, 480, MUT);
+        text(g, font, "CLICK: LEARN A RANK", BODY, 36, 460, MUT);
+        text(g, font, "TAB: NEXT SPEC", BODY, 36, 470, MUT);
+        text(g, font, "RESPEC: ZAIBATSU TRAINER", BODY, 36, 480, MUT);
     }
 
     private void setSpec(int i) {
@@ -294,14 +294,14 @@ public final class SenkoSkillsScreen extends Screen {
 
     private void drawCenterText(GuiGraphicsExtractor g, Font font, Tree tree, ClientCategoryData cat, String[] names) {
         int x = 232;
-        x += text(g, font, names[spec], F11, x, 58, CYAN);
+        x += text(g, font, names[spec], HEAD, x, 58, CYAN);
         String role = names[spec + 3];
-        text(g, font, "  // " + (role.isEmpty() ? "" : role + " · ") + tree.specPoints(cat, spec) + " POINTS", F7, x, 61, MUT);
+        text(g, font, "  // " + (role.isEmpty() ? "" : role + " · ") + tree.specPoints(cat, spec) + " POINTS", BODY, x, 61, MUT);
         for (int tier = 1; tier <= tree.maxTier; tier++) {
             int req = requiredFor(tree, tier);
-            textRight(g, font, String.valueOf(req), F65, 260, tierY(tier) + 10, cat.getSpentPoints() >= req ? CYAN : DARKNUM);
+            textRight(g, font, String.valueOf(req), BODY, 260, tierY(tier) + 10, cat.getSpentPoints() >= req ? CYAN : DARKNUM);
         }
-        textRight(g, font, "BLACK PROTOCOL · ONE OF 3", F65, 590, tierY(tree.maxTier) - 14, PINK);
+        textRight(g, font, "BLACK PROTOCOL · ONE OF 3", BODY, 590, tierY(tree.maxTier) - 14, PINK);
     }
 
     private int requiredFor(Tree tree, int tier) {
@@ -424,7 +424,7 @@ public final class SenkoSkillsScreen extends Screen {
     private void drawCardText(GuiGraphicsExtractor g, Font font, Tree tree, ClientCategoryData cat, Talent t) {
         Look l = tree.look(cat, t);
         int x = cardX(t), y = cardY(t), tc = textColor(l), CARD_W = cardW(t);
-        text(g, font, t.name.toUpperCase(Locale.ROOT), F75, x + 27, y + 7, tc);
+        text(g, font, t.name.toUpperCase(Locale.ROOT), BODY, x + 27, y + 7, tc);
         int r = Tree.rank(cat, t);
         String right = switch (l) {
             case MAX, PART, OPEN -> r + "/" + t.n();
@@ -435,7 +435,7 @@ public final class SenkoSkillsScreen extends Screen {
             case LOCKED -> "";
         };
         int rc = l == Look.SEALED ? PINK : (l == Look.GATED || l == Look.NO_POINTS ? 0xFF4F6E74 : tc);
-        if (!right.isEmpty()) textRight(g, font, right, l == Look.MAX || l == Look.PART || l == Look.OPEN ? F7 : F65, x + CARD_W - 6, y + 11, rc);
+        if (!right.isEmpty()) textRight(g, font, right, l == Look.MAX || l == Look.PART || l == Look.OPEN ? BODY : BODY, x + CARD_W - 6, y + 11, rc);
     }
 
     // ------------------------------------------------------------------ right: details
@@ -457,18 +457,18 @@ public final class SenkoSkillsScreen extends Screen {
     }
 
     private void drawDetailText(GuiGraphicsExtractor g, Font font, Tree tree, ClientCategoryData cat, double mx, double my) {
-        text(g, font, "DETAILS", F7, 628, 60, MUT);
+        text(g, font, "DETAILS", BODY, 628, 60, MUT);
         if (shown == null) return;
         Talent t = shown;
         Look l = tree.look(cat, t);
         boolean bp = tree.isProtocol(t);
         String[] names = SPECS.getOrDefault(categoryId.getPath(), new String[]{"LEFT", "CENTER", "RIGHT"});
-        text(g, font, t.name, F12, 678, 80, 0xFFFFFFFF);
-        text(g, font, t.spec < 0 ? "STARTING CONTRACT · " + tree.pathName().toUpperCase(Locale.ROOT) : (bp ? "BLACK PROTOCOL · " : "TIER " + t.tier + " · ") + names[t.spec], F7, 678, 98, bp ? PINK : MUT);
+        text(g, font, t.name, HEAD, 678, 80, 0xFFFFFFFF);
+        text(g, font, t.spec < 0 ? "STARTING CONTRACT · " + tree.pathName().toUpperCase(Locale.ROOT) : (bp ? "BLACK PROTOCOL · " : "TIER " + t.tier + " · ") + names[t.spec], BODY, 678, 98, bp ? PINK : MUT);
 
         int y = 130;
-        for (FormattedCharSequence line : font.split(description(tree, cat, t), 290)) {
-            g.text(font, line, 628, y, 0xFFFFFFFF, false);
+        for (FormattedCharSequence line : split(font, description(tree, cat, t), 290)) {
+            seq(g, font, line, 628, y, 0xFFFFFFFF);
             y += 12;
             if (y > 250) break;
         }
@@ -476,9 +476,9 @@ public final class SenkoSkillsScreen extends Screen {
         rule(g, 628, 262, 292, 0x5A2EE6E6);
         int r = Tree.rank(cat, t);
         if (r >= t.n()) {
-            text(g, font, "MAXED", F7, 628, 272, PINK);
+            text(g, font, "MAXED", BODY, 628, 272, PINK);
         } else {
-            text(g, font, "TO UNLOCK", F7, 628, 272, MUT);
+            text(g, font, "TO UNLOCK", BODY, 628, 272, MUT);
             int cy = 288;
             int req = t.required();
             if (req > 0) cy = step(g, font, "Spend " + req + " points in " + tree.pathName(), cat.getSpentPoints() + " / " + req, cat.getSpentPoints() >= req, cy);
@@ -499,17 +499,18 @@ public final class SenkoSkillsScreen extends Screen {
         else if (cat.getSpentPoints() < t.required()) label = "[ LEARN · NEEDS " + (t.required() - cat.getSpentPoints()) + " MORE POINTS SPENT ]";
         else if (cat.getPointsLeft() <= 0) label = "[ NO POINTS LEFT ]";
         else label = "[ LOCKED ]";
-        int w = width(font, label, F7) + 12, bx = 628, by = 488;
+        int w = width(font, label, BODY) + 12, bx = 628, by = 488;
         int col = can ? CYAN : 0xFF3D5A60;
         if (can && in(mx, my, bx, by, w, 15)) g.fill(bx, by, bx + w, by + 15, 0x292EE6E6);
         box(g, bx, by, w, 15, can ? CYAN : DARKNUM);
-        text(g, font, label, F7, bx + 6, by + 4, col);
+        text(g, font, label, BODY, bx + 6, by + 4, col);
         if (can) hits.add(new Hit(bx, by, w, 15, () -> learn(tree, cat, t), null));
     }
 
     private int step(GuiGraphicsExtractor g, Font font, String what, String value, boolean done, int y) {
-        text(g, font, (done ? "■ " : "□ ") + what, F75, 628, y, done ? CYAN : GRAY);
-        textRight(g, font, done ? "✓" : value, F75, 920, y, done ? CYAN : PINK);
+        if (done) g.fill(628, y + 1, 633, y + 6, CYAN); else box(g, 628, y + 1, 5, 5, GRAY);
+        text(g, font, what, BODY, 638, y, done ? CYAN : GRAY);
+        textRight(g, font, done ? "✓" : value, BODY, 920, y, done ? CYAN : PINK);
         return y + 14;
     }
 
@@ -545,7 +546,7 @@ public final class SenkoSkillsScreen extends Screen {
                 skipNext = true;
                 continue;
             }
-            out.append(Component.literal(s).withStyle(p.style().withFont(F8)));
+            out.append(Component.literal(s).withStyle(p.style().withFont(BODY)));
         }
         return out;
     }

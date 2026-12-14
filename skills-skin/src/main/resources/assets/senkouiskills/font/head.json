@@ -2,12 +2,12 @@
   "providers": [
     {
       "type": "ttf",
-      "file": "senkouiskills:plexmono.ttf",
-      "size": 7.5,
+      "file": "senkouiskills:plexmono_sb.ttf",
+      "size": 9.0,
       "oversample": 2.0,
       "shift": [
         0.0,
-        -1.0
+        0.0
       ]
     },
     {
