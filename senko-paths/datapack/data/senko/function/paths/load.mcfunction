@@ -41,3 +41,4 @@ scoreboard objectives add sp.l.warped_stem minecraft.mined:minecraft.warped_stem
 scoreboard players set #10 sp.tmp 10
 scoreboard players set #4 sp.tmp 4
 scoreboard players set #400 sp.tmp 400
+function senko:paths/deepcore/load

@@ -52,9 +52,10 @@ def build(M, out):
     ids = [v['id'] for v in t.S.values()]; assert len(ids) == len(set(ids))
     def nid(k, i): v = t.S[k]; return v['id'] if len(v['vals']) == 1 else f"{v['id']}_{i+1}"
     bps = [t.S[(b,11,0)] for b in 'LCR']
-    skills = {'root': {"x":-68, "y":0, "definition":"root", "root":True}}
+    RID = getattr(M, 'ROOT_ID', 'root')
+    skills = {RID: {"x":-68, "y":0, "definition":RID, "root":True}}
     rt = M.ROOT
-    defs = {'root': {"title":rt['name'], "description":[seg("Rank 1/1",WH), seg("\n"+rt['eff'],Y), seg(f"\n\n\"{rt['lore']}\"",G,True)],
+    defs = {RID: {"title":rt['name'], "description":[seg("Rank 1/1",WH), seg("\n"+rt['eff'],Y), seg(f"\n\n\"{rt['lore']}\"",G,True)],
         "icon":{"type":"item","data":{"item":"minecraft:"+rt['icon']}}, "frame":{"type":"advancement","data":{"frame":"goal"}},
         "rewards":rewards(*rt['reward']), "cost":1}}
     conns = []
@@ -73,7 +74,8 @@ def build(M, out):
             L.append(seg(f"\n\n\"{v['lore']}\"", G, True))
             if tier == 11:
                 o = [x['name'] for x in bps if x is not v]
-                L.append(seg(f"\n\nBlack Protocol: locks out {o[0]} and {o[1]}.", LG))
+                lk = getattr(M, 'LOCK', {}).get(v['id'], f"{o[0]} and {o[1]}")
+                L.append(seg(f"\n\nBlack Protocol: locks out {lk}.", LG))
             d = {"title": v['name']+('' if n == 1 else ' '+ROMAN[i]), "description": L,
                  "icon": {"type":"item","data":{"item":"minecraft:"+v['icon']}},
                  "frame": {"type":"advancement","data":{"frame":SKEL[key][1]}},
@@ -81,9 +83,9 @@ def build(M, out):
             if tier > 1: d["required_spent_points"] = 5*(tier-1)
             defs[k] = d
             if i > 0: conns.append([nid(key, i-1), k])
-        conns.append([nid(parent, len(t.S[parent]['vals'])-1) if parent else 'root', nid(key, 0)])
+        conns.append([nid(parent, len(t.S[parent]['vals'])-1) if parent else RID, nid(key, 0)])
     bpids = [x['id'] for x in bps]
-    excl = [[bpids[0], bpids[1]], [bpids[0], bpids[2]], [bpids[1], bpids[2]]]
+    excl = getattr(M, 'EXCLUSIVE', [[bpids[0], bpids[1]], [bpids[0], bpids[2]], [bpids[1], bpids[2]]])
     os.makedirs(out, exist_ok=True)
     J = lambda n, o: json.dump(o, open(os.path.join(out, n), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
     J('skills.json', skills); J('definitions.json', defs)
