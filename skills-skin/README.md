@@ -1,4 +1,4 @@
-# Senkō UI: Skills
+# Senkō UI: Paths
 
 Client-side companion mod for Pufferfish's Skills 0.19.2 (MC 26.3, Fabric). Replaces the skills screen with
 Talon's chosen design **B "Dossier"** (mockups: project files `puffish-skills/skin-mockups/`):
@@ -19,7 +19,7 @@ there when a new path is added.
 
 ## Build
 Copy `puffish_skills-0.19.2-26.3-fabric.jar` from the mods folder into `libs/` (jars are not in git), then
-`./gradlew build` with JDK 25. Output: `build/libs/senkoui-skills-<ver>.jar`.
+`./gradlew build` with JDK 25. Output: `build/libs/senkoui-paths-<ver>.jar`.
 
 `tools/LayoutCheck.java` runs the tree parser and tooltip clean-up against a tree folder offline
 (classpath from `./gradlew printCp` plus `build/classes/java/main`).

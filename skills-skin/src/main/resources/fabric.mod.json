@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "senkouiskills",
+  "id": "senkouipaths",
   "version": "${version}",
-  "name": "Senkō UI: Skills",
+  "name": "Senkō UI: Paths",
   "description": "Senkō UI's neon terminal look for Pufferfish's Skills: one button per talent with a rank counter, dimmed talents you can't learn yet, sealed Black Protocols. Changes how the skills screen looks, never what it does. Client only.",
   "authors": ["UPL_FalconOne"],
   "license": "All-Rights-Reserved",
