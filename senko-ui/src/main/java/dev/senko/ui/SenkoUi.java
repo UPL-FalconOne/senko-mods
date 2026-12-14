@@ -20,6 +20,15 @@ import org.slf4j.LoggerFactory;
 public class SenkoUi implements ClientModInitializer {
 	public static final String MOD_ID = "senkoui";
 	public static final Logger LOG = LoggerFactory.getLogger("Senko UI");
+	/** Unified Senkō UI title bar: ZAIBATSU-OS // HUD.SYS-<mod version>+<MC version>, read from mod metadata. */
+	public static final String SYS = sysTitle();
+
+	private static String sysTitle() {
+		net.fabricmc.loader.api.FabricLoader fl = net.fabricmc.loader.api.FabricLoader.getInstance();
+		String v = fl.getModContainer("senkoui").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("?");
+		if (!v.contains("+")) v += fl.getModContainer("minecraft").map(m -> "+" + m.getMetadata().getVersion().getFriendlyString()).orElse("");
+		return "ZAIBATSU-OS // HUD.SYS-" + v;
+	}
 
 	public static KeyMapping swapKey, editKey;
 	/** Client ticks since start (20 per second): lets per-frame code refresh a cached value at most once per tick. */

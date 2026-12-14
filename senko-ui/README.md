@@ -1,4 +1,4 @@
-# Senkō UI
+# Senkō UI: Overlay
 
 The Senkō HUD mod: unit frames (player + target, with the locator bar and item name popup), hot bars with animations, durability counter, day counter, the one-line info panel with the look-at tab, the Senkō chat, the Xaero minimap frame and the edit screen (F7) for moving everything around.
 

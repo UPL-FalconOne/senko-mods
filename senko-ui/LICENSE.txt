@@ -1,4 +1,4 @@
-Senkō HUD
+Senkō UI: Overlay
 Copyright (c) 2026 Talon. All Rights Reserved.
 
 This mod, including its code, textures, icons and logo, may not be copied,
