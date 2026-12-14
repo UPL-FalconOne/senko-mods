@@ -51,6 +51,10 @@ public final class SenkoSkillsScreen extends Screen {
             "greenline", new String[]{"COOK", "GROWER", "RANCHER", "FOOD", "CROPS", "ANIMALS"},
             "reclamation", new String[]{"RIGGER", "TIMBER", "SALVAGER", "BUILDING AT HEIGHT", "LUMBER", "REPAIR / RECYCLE"});
 
+    /** The mod's real version, shown in the title (Talon, Dec 13: "PATHS.SYS-0.1.4"). */
+    private static final String VERSION = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("senkouiskills")
+            .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
+
     private static final Map<Identifier, Integer> lastSpec = new HashMap<>();
 
     private final ClientSkillScreenData data;
@@ -176,7 +180,7 @@ public final class SenkoSkillsScreen extends Screen {
     // ------------------------------------------------------------------ header / footer
 
     private void drawHeader(GuiGraphicsExtractor g, Font font, ClientCategoryData cat, Tree tree) {
-        text(g, font, "SENKŌ-OS v2 // PATHS.SYS", BODY, 40, 27, MUT);
+        text(g, font, "SENKŌ-OS // PATHS.SYS-" + VERSION, BODY, 40, 27, MUT);
         int limit = cat.getConfig().levelLimit();
         String lv = String.valueOf(cat.getCurrentLevel());
         String tail = limit > 0 && limit < Integer.MAX_VALUE ? "/" + limit : "";
