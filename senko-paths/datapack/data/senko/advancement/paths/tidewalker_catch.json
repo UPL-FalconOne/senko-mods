@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "count": {
+            "min": 1
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "senko:paths/tidewalker/on_catch"
+  }
+}

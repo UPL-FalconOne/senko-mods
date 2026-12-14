@@ -1,0 +1,27 @@
+{
+	"title": "Reclamation",
+	"description": [
+		{
+			"text": "Senkō Reclamation Works.",
+			"color": "aqua"
+		},
+		{
+			"text": "\n\n"
+		},
+		{
+			"text": "They built this city on fill and scrap. You keep building it.",
+			"color": "gray",
+			"italic": true
+		}
+	],
+	"icon": {
+		"type": "item",
+		"data": {
+			"item": "minecraft:iron_axe"
+		}
+	},
+	"background": "minecraft:textures/block/stripped_spruce_log.png",
+	"unlocked_by_default": false,
+	"starting_points": 1,
+	"exclusive_root": false
+}

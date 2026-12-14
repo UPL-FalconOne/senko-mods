@@ -1,0 +1,27 @@
+{
+	"title": "Tidewalker",
+	"description": [
+		{
+			"text": "Senkō Bay Harbor Authority.",
+			"color": "aqua"
+		},
+		{
+			"text": "\n\n"
+		},
+		{
+			"text": "Half the old city is under the bay. Somebody has to work the water.",
+			"color": "gray",
+			"italic": true
+		}
+	],
+	"icon": {
+		"type": "item",
+		"data": {
+			"item": "minecraft:fishing_rod"
+		}
+	},
+	"background": "minecraft:textures/block/dark_prismarine.png",
+	"unlocked_by_default": false,
+	"starting_points": 1,
+	"exclusive_root": false
+}

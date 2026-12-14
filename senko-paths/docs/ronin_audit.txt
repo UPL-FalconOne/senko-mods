@@ -1,0 +1,30 @@
+# Ronin: 111 nodes, 111 ranks (65 points available)
+armor                        addition      total +6   root +1, Bulwark +5
+armor_shred                  multiply_base total +0.25   Edge +0.15, Ghost +0.1
+armor_toughness              addition      total +2   Bulwark +2
+attack_speed                 multiply_base total +0.1   Edge +0.1
+axe_damage                   multiply_base total +0.1   Edge +0.1
+bow_projectile_speed         multiply_base total +0.1   Ghost +0.1
+crossbow_projectile_speed    multiply_base total +0.1   Ghost +0.1
+damage_reflection            multiply_base total +0.1   Bulwark +0.1
+entity_interaction_range     addition      total +0.5   Edge +0.5
+fall_reduction               multiply_base total +0.6   Ghost +0.4, Bulwark +0.2
+healing                      multiply_base total +0.2   Bulwark +0.2
+jump                         multiply_base total +0.1   Ghost +0.1
+knockback                    multiply_base total +0.2   Edge +0.2
+knockback_resistance         addition      total +0.4   Bulwark +0.4
+life_steal                   multiply_base total +0.07   Edge +0.05, Bulwark +0.02
+max_health                   addition      total +8   Bulwark +8
+melee_damage                 multiply_base total +0.12   Edge +0.12
+melee_resistance             multiply_base total +0.2   Bulwark +0.2
+movement_speed               multiply_base total +0.08   Edge +0.04, Ghost +0.04
+natural_regeneration         multiply_base total +0.4   Ghost +0.2, Bulwark +0.2
+ranged_damage                multiply_base total +0.15   Ghost +0.15
+ranged_resistance            multiply_base total +0.25   Ghost +0.15, Bulwark +0.1
+resistance                   multiply_base total +0.06   Bulwark +0.06
+sneaking_speed               addition      total +0.2   Ghost +0.2
+sprinting_speed              multiply_base total +0.06   Ghost +0.06
+stamina                      multiply_base total +0.2   Bulwark +0.2
+stealth                      multiply_base total +0.25   Ghost +0.25
+sweeping_damage_ratio        addition      total +0.25   Edge +0.25
+sword_damage                 multiply_base total +0.12   Edge +0.12

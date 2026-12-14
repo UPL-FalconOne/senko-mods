@@ -1,0 +1,27 @@
+{
+	"title": "Ronin",
+	"description": [
+		{
+			"text": "Senkō Zaibatsu Security Contractors.",
+			"color": "aqua"
+		},
+		{
+			"text": "\n\n"
+		},
+		{
+			"text": "No master, no badge, no backup. The bay pays by the head.",
+			"color": "gray",
+			"italic": true
+		}
+	],
+	"icon": {
+		"type": "item",
+		"data": {
+			"item": "minecraft:iron_sword"
+		}
+	},
+	"background": "minecraft:textures/block/polished_blackstone_bricks.png",
+	"unlocked_by_default": false,
+	"starting_points": 1,
+	"exclusive_root": false
+}
