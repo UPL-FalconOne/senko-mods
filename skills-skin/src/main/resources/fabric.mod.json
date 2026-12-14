@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "senkouiskills",
+  "version": "${version}",
+  "name": "Senkō UI: Skill Trees",
+  "description": "Senkō UI's neon terminal look for Pufferfish's Skills: one button per talent with a rank counter, dimmed talents you can't learn yet, sealed Black Protocols. Changes how the skills screen looks, never what it does. Client only.",
+  "authors": ["UPL_FalconOne"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": { "client": ["com.senko.uiskills.SenkoUiSkillsClient"] },
+  "mixins": ["senkouiskills.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "puffish_skills": ">=0.19.2"
+  },
+  "recommends": { "senkoui": "*" }
+}
