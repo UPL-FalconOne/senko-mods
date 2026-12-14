@@ -1,0 +1,19 @@
+# One roll per ore type mined this tick. No bonus with Silk Touch.
+execute if score @s dc.m.coal_ore matches 1.. run function senko:paths/deepcore/ml/coal_ore
+execute if score @s dc.m.deepslate_coal_ore matches 1.. run function senko:paths/deepcore/ml/deepslate_coal_ore
+execute if score @s dc.m.iron_ore matches 1.. run function senko:paths/deepcore/ml/iron_ore
+execute if score @s dc.m.deepslate_iron_ore matches 1.. run function senko:paths/deepcore/ml/deepslate_iron_ore
+execute if score @s dc.m.copper_ore matches 1.. run function senko:paths/deepcore/ml/copper_ore
+execute if score @s dc.m.deepslate_copper_ore matches 1.. run function senko:paths/deepcore/ml/deepslate_copper_ore
+execute if score @s dc.m.gold_ore matches 1.. run function senko:paths/deepcore/ml/gold_ore
+execute if score @s dc.m.deepslate_gold_ore matches 1.. run function senko:paths/deepcore/ml/deepslate_gold_ore
+execute if score @s dc.m.nether_gold_ore matches 1.. run function senko:paths/deepcore/ml/nether_gold_ore
+execute if score @s dc.m.redstone_ore matches 1.. run function senko:paths/deepcore/ml/redstone_ore
+execute if score @s dc.m.deepslate_redstone_ore matches 1.. run function senko:paths/deepcore/ml/deepslate_redstone_ore
+execute if score @s dc.m.lapis_ore matches 1.. run function senko:paths/deepcore/ml/lapis_ore
+execute if score @s dc.m.deepslate_lapis_ore matches 1.. run function senko:paths/deepcore/ml/deepslate_lapis_ore
+execute if score @s dc.m.diamond_ore matches 1.. run function senko:paths/deepcore/ml/diamond_ore
+execute if score @s dc.m.deepslate_diamond_ore matches 1.. run function senko:paths/deepcore/ml/deepslate_diamond_ore
+execute if score @s dc.m.emerald_ore matches 1.. run function senko:paths/deepcore/ml/emerald_ore
+execute if score @s dc.m.deepslate_emerald_ore matches 1.. run function senko:paths/deepcore/ml/deepslate_emerald_ore
+execute if score @s dc.m.nether_quartz_ore matches 1.. run function senko:paths/deepcore/ml/nether_quartz_ore
