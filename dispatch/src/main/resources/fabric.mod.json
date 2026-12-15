@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "senkouidispatch",
+  "version": "${version}",
+  "name": "Senkō UI: Dispatch",
+  "description": "Senkō UI's quest journal for Theseus: your active quests grouped by type, a dossier for each one with objectives, rewards and who gave it, and pins for the HUD tracker. Changes how the quest book looks, never how quests work. Client only.",
+  "authors": ["UPL_FalconOne"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/senkouidispatch/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["com.senko.uidispatch.DispatchClient"] },
+  "mixins": ["senkouidispatch.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "theseus": ">=1.1.0"
+  },
+  "recommends": { "senkoui": "*" }
+}

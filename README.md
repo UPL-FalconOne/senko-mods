@@ -11,6 +11,7 @@ Senkō UI is a family of Fabric mods that give Minecraft a neon, cyberpunk-city 
 | [Senkō UI: Overlay](overlay/) | A full HUD makeover: unit frames for you and your target, a two-row hotbar, durability panel, day counter, info bar, look-at tab, chat, minimap frame and a boot-up animation. Move and resize everything with F7. | Fabric API |
 | [Senkō UI: Market Screens](market-screens/) | EconomyCraft's shops, auction house, orders and sell menus, redrawn as Senkō terminals | Fabric API, EconomyCraft 1.12.0 |
 | [Senkō UI: Skill Trees](skill-trees/) | A new skills screen for Pufferfish's Skills: specs on the left, talents in the middle, details on the right | Fabric API, Pufferfish's Skills 0.19.2 |
+| [Senkō UI: Dispatch](dispatch/) | A quest journal for Theseus: open quests grouped by type, a dossier for each one, track and pin to the HUD | Fabric API, Theseus 1.1.0 |
 
 All three run on Minecraft 26.3 with Fabric Loader 0.20.1 or newer. Overlay also has a 26.4 version. They're client-side, so you only need them on your own game, not the server.
 
