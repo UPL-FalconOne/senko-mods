@@ -138,6 +138,62 @@ final class Gfx {
     /** Small inset glass block (cards, boxes): flat dark fill, no sheen. */
     static void panel(GuiGraphicsExtractor g, float x, float y, float w, float h, int color) { fill(g, x, y, x + w, y + h, color); }
 
+    // ------------------------------------------------------------------ pixel icons
+    // Drawn from small bitmaps on whole screen pixels, so every copy is the same size and sits on the text's centre
+    // line (Plex Mono has none of these glyphs; Minecraft's fallback font drew them chunky and uneven).
+
+    static final String[] STAR = {
+            "....#....",
+            "...###...",
+            "...###...",
+            "#########",
+            ".#######.",
+            "..#####..",
+            "..#####..",
+            ".###.###.",
+            ".##...##."};
+    static final String[] PIN = {
+            "...#...",
+            "..#.#..",
+            ".#...#.",
+            "#..#..#",
+            ".#...#.",
+            "..#.#..",
+            "...#..."};
+    static final String[] GEM = {
+            "..#..",
+            ".###.",
+            "#####",
+            ".###.",
+            "..#.."};
+    static final String[] SQUARE = {"#####", "#####", "#####", "#####", "#####"};
+    static final String[] BOX = {"#####", "#...#", "#...#", "#...#", "#####"};
+    static final String[] OPEN = {"#####", ".###.", "..#.."};
+    static final String[] SHUT = {"#..", "##.", "###", "##.", "#.."};
+    static final String[] NEXT = {"#..", "##.", "###", "##.", "#.."};
+
+    /** Screen pixels per bitmap cell: 1 at 1080p, 2 at 4K. */
+    private static int cell(GuiGraphicsExtractor g) { return Math.max(1, Math.round(g.pose().m00() * G() * 0.67f)); }
+
+    /** Draws a bitmap with its left edge at x and its middle on the BODY text line at y. Returns its width in canvas units. */
+    static float mark(GuiGraphicsExtractor g, String[] mask, float x, float y, int color) {
+        int c = cell(g);
+        float mid = y + capOffset(BODY) + 0.35f * S_BODY / SIZE;
+        Vector2f p = px(g, x, mid);
+        int h = mask.length * c, w = mask[0].length() * c;
+        int X0 = (int) p.x, Y0 = (int) p.y - h / 2;
+        for (int r = 0; r < mask.length; r++) {
+            String row = mask[r];
+            int start = -1;
+            for (int k = 0; k <= row.length(); k++) {
+                boolean on = k < row.length() && row.charAt(k) == '#';
+                if (on && start < 0) start = k;
+                if (!on && start >= 0) { fillPx(g, X0 + start * c, Y0 + r * c, X0 + k * c, Y0 + (r + 1) * c, color); start = -1; }
+            }
+        }
+        return w / (g.pose().m00() * G());
+    }
+
     // ------------------------------------------------------------------ text
 
     private static float size(FontDescription f) { return f == BIG ? S_BIG : f == HEAD ? S_HEAD : S_BODY; }

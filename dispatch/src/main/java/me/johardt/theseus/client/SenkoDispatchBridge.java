@@ -50,6 +50,18 @@ public final class SenkoDispatchBridge {
         }
     }
 
+    /** Cheap change check: differs whenever anything Dispatch shows could have changed. */
+    public static long fingerprint() {
+        QuestClientSnapshot snap = current();
+        long h = System.identityHashCode(snap) * 31L + snap.loadedChapters().size();
+        for (QuestClientSnapshot.ClientQuest q : snap.quests()) {
+            h = h * 31 + q.progress().hashCode();
+            h = h * 31 + (q.unlocked() ? 1 : 0) + (q.complete() ? 2 : 0) + (q.claimed() ? 4 : 0) + (q.pinned() ? 8 : 0)
+                    + (q.raw().has("progress") ? 16 : 0) + q.claimedRewards().size() * 32;
+        }
+        return h * 31 + snap.quests().size();
+    }
+
     public static Snapshot read() {
         QuestClientSnapshot snap = current();
         Map<String, QuestClientSnapshot.ClientQuest> byId = new HashMap<>();

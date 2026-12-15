@@ -51,6 +51,13 @@ public final class DispatchScreen extends Screen {
 
     private float s = 1f, ox, oy;
     private int frames;
+    private final long openedAt = System.currentTimeMillis();
+    private List<Line> lines;
+    private int linesVersion = -1;
+    private final Map<String, String> fits = new HashMap<>();
+    private String descFor;
+    private int descVersion = -1;
+    private List<FormattedCharSequence> descCache = List.of();
 
     private record Hit(float x, float y, float w, float h, Runnable action) {
         boolean in(double mx, double my) { return mx >= x && my >= y && mx < x + w && my < y + h; }
@@ -59,7 +66,7 @@ public final class DispatchScreen extends Screen {
 
     public DispatchScreen() { super(Component.literal("Dispatch")); }
 
-    public void refresh() { frames = 0; }
+    public void refresh() { frames = 0; lines = null; }
 
     @Override public boolean isPauseScreen() { return false; }
 
@@ -77,7 +84,7 @@ public final class DispatchScreen extends Screen {
         List<Line> out = new ArrayList<>();
         if ("CHAPTERS".equals(Journal.tab)) {
             for (String c : Journal.chapters()) {
-                List<Quest> chain = Journal.chain(c).stream().filter(Quest::visible).toList();
+                List<Quest> chain = Journal.visibleChain(c);
                 if (chain.isEmpty()) continue;
                 out.add(new Line(null, null, 0, null, 0, c));
                 if (openChapters.contains(c)) for (Quest q : chain) out.add(new Line(null, null, 0, q, Journal.number(q), null));
@@ -134,8 +141,8 @@ public final class DispatchScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        if (frames++ % 10 == 0) {
-            try { Journal.update(); }
+        if (frames++ % 5 == 0) {
+            try { if (Journal.update()) this.lines = null; }
             catch (RuntimeException e) { classic = true; SenkoDispatchBridge.openTheseus(); onClose(); return; }
         }
         hits.clear();
@@ -145,6 +152,10 @@ public final class DispatchScreen extends Screen {
         double mx = (mouseX - ox) / s, my = (mouseY - oy) / s;
         Font font = this.font;
 
+        // While the first sync is still arriving (about a quarter second), show nothing rather than a half-filled panel.
+        boolean show = Journal.complete() || System.currentTimeMillis() - openedAt > 1500;
+        if (!show) return;
+
         g.pose().pushMatrix();
         g.pose().translate(ox, oy);
         g.pose().scale(s, s);
@@ -153,8 +164,9 @@ public final class DispatchScreen extends Screen {
         Edges.draw(g, PX, PY, PX + PW, PY + PH, 8, Edges.CYAN, Edges.PINK);
         fill(g, 302, 52, 303, 518, 0x242EE6E6);
 
-        Quest q = Journal.ready() ? current() : null;
-        List<Line> lines = Journal.ready() ? lines() : List.of();
+        Quest q = current();
+        if ((lines == null || linesVersion != Journal.version)) { lines = lines(); linesVersion = Journal.version; fits.clear(); }
+        List<Line> lines = this.lines;
 
         // layer 1: shapes + item icons
         drawTabsShapes(g, mx, my);
@@ -182,7 +194,7 @@ public final class DispatchScreen extends Screen {
         }
         drawLegend(g, font);
         if (q != null) drawDossierText(g, font, q, mx, my);
-        else text(g, font, Journal.ready() ? "NO QUESTS YET" : "LOADING QUESTS…", HEAD, X, 70, MUT);
+        else text(g, font, "NO QUESTS YET", HEAD, X, 70, MUT);
 
         g.pose().popMatrix();
     }
@@ -217,7 +229,7 @@ public final class DispatchScreen extends Screen {
             if (on) fill(g, x, 54, x + 72, 71, 0x1F2EE6E6);
             box(g, x, 54, 72, 17, on ? CYAN : 0x402EE6E6);
             String t = TABS[i];
-            hits.add(new Hit(x, 54, 72, 17, () -> { Journal.tab = t; scroll = 0; Journal.savePrefs(); click(); }));
+            hits.add(new Hit(x, 54, 72, 17, () -> { Journal.tab = t; scroll = 0; lines = null; Journal.savePrefs(); click(); }));
         }
     }
 
@@ -234,11 +246,15 @@ public final class DispatchScreen extends Screen {
             text(g, font, "DIFFICULTY", BODY, 38, y, MUT);
             float x = 38;
             for (Difficulty d : Difficulty.values()) {
-                fill(g, x, y + 16, x + 5, y + 21, d.color);
-                x += 8 + text(g, font, d.name(), BODY, x + 8, y + 13, d.color) + 8;
+                x += mark(g, SQUARE, x, y + 13, d.color) + 4;
+                x += text(g, font, d.name(), BODY, x, y + 13, d.color) + 9;
             }
         }
-        text(g, font, "◈ PINNED TO HUD · ★ TRACKED · TAB: SWITCH VIEW", BODY, 38, y + 28, MUT);
+        float x = 38;
+        x += mark(g, PIN, x, y + 28, CYAN) + 4;
+        x += text(g, font, "PINNED TO HUD · ", BODY, x, y + 28, MUT);
+        x += mark(g, STAR, x, y + 28, PINK) + 4;
+        text(g, font, "TRACKED · TAB: SWITCH VIEW", BODY, x, y + 28, MUT);
     }
 
     // ------------------------------------------------------------------ left list
@@ -254,7 +270,7 @@ public final class DispatchScreen extends Screen {
         }
         if (l.chapter != null) {
             boolean open = openChapters.contains(l.chapter);
-            List<Quest> chain = Journal.chain(l.chapter).stream().filter(Quest::visible).toList();
+            List<Quest> chain = Journal.visibleChain(l.chapter);
             long done = chain.stream().filter(Quest::complete).count();
             boolean anyOpen = chain.stream().anyMatch(Quest::unlocked);
             box(g, LX, y, LW, 24, open ? CYAN : (anyOpen ? 0x402EE6E6 : 0x403C505A));
@@ -281,7 +297,6 @@ public final class DispatchScreen extends Screen {
             hits.add(new Hit(LX, y, LW, ROW, () -> { selected = q.id(); click(); }));
         }
         Difficulty d = Journal.difficulty(q);
-        if (d != null && Journal.state(q) != State.LOCKED) fill(g, ix + 20, y + 8, ix + 25, y + 13, d.color);
     }
 
     private void drawLineText(GuiGraphicsExtractor g, Font font, Line l, float y) {
@@ -289,11 +304,13 @@ public final class DispatchScreen extends Screen {
         if (l.header != null) {
             boolean c = Journal.collapsed.contains(l.key);
             int col = l.header.equals("LOCKED") ? 0xFF33464C : MUT;
-            text(g, font, (c ? "▸ " : "▾ ") + l.header + " · " + l.count, BODY, LX + 2, midY(BODY, y, HEAD_H), col);
+            float hy = midY(BODY, y, HEAD_H);
+            mark(g, c ? SHUT : OPEN, LX + 2, hy, col);
+            text(g, font, l.header + " · " + l.count, BODY, LX + 12, hy, col);
             return;
         }
         if (l.chapter != null) {
-            List<Quest> chain = Journal.chain(l.chapter).stream().filter(Quest::visible).toList();
+            List<Quest> chain = Journal.visibleChain(l.chapter);
             long done = chain.stream().filter(Quest::complete).count();
             boolean anyOpen = chain.stream().anyMatch(Quest::unlocked);
             boolean open = openChapters.contains(l.chapter);
@@ -315,6 +332,8 @@ public final class DispatchScreen extends Screen {
             case DONE -> GRAY;
             default -> d != null ? d.color : (sel ? WHITE : CYAN);
         };
+        float ry0 = midY(BODY, y, ROW);
+        if (d != null && st != State.LOCKED) mark(g, SQUARE, ix + 20, ry0, d.color);
         float nx = ix + (d != null && st != State.LOCKED ? 31 : 22);
         String right = switch (st) {
             case CLAIM -> "CLAIM";
@@ -325,25 +344,35 @@ public final class DispatchScreen extends Screen {
         };
         int rc = switch (st) { case CLAIM, NEW -> GOLD; case DONE -> CYAN; case LOCKED -> DIM; default -> sel ? PINK : GRAY; };
         float rw = width(font, right, BODY);
-        String marks = (q.id().equals(Journal.tracked) ? "★" : "") + (q.pinned() ? "◈" : "");
-        float mw = marks.isEmpty() ? 0 : width(font, marks, BODY) + 6;
+        boolean tr = q.id().equals(Journal.tracked);
+        float mw = (tr ? 13 : 0) + (q.pinned() ? 11 : 0);
+        if (mw > 0) mw += 4;
         text(g, font, fit(font, q.title(), (int) (LX + LW - 8 - rw - 6 - mw - nx)), BODY, nx, midY(BODY, y, ROW), col);
         textRight(g, font, right, BODY, LX + LW - 8, midY(BODY, y, ROW), rc);
-        if (!marks.isEmpty()) {
+        if (mw > 0) {
             float mx = LX + LW - 8 - rw - 6 - mw;
-            if (q.id().equals(Journal.tracked)) mx += text(g, font, "★", BODY, mx, midY(BODY, y, ROW), PINK);
-            if (q.pinned()) text(g, font, "◈", BODY, mx, midY(BODY, y, ROW), CYAN);
+            if (tr) mx += mark(g, STAR, mx, ry0, PINK) + 4;
+            if (q.pinned()) mark(g, PIN, mx, ry0, CYAN);
         }
     }
 
-    private static String fit(Font font, String s, int w) {
-        if (width(font, s, BODY) <= w) return s;
-        while (s.length() > 1 && width(font, s + "…", BODY) > w) s = s.substring(0, s.length() - 1);
-        return s + "…";
+    private String fit(Font font, String s, int w) {
+        String key = w + "|" + s;
+        String hit = fits.get(key);
+        if (hit != null) return hit;
+        String out = s;
+        if (width(font, s, BODY) > w) {
+            while (out.length() > 1 && width(font, out + "…", BODY) > w) out = out.substring(0, out.length() - 1);
+            out = out + "…";
+        }
+        if (fits.size() > 2000) fits.clear();
+        fits.put(key, out);
+        return out;
     }
 
     private void toggle(Set<String> set, String key) {
         if (!set.remove(key)) set.add(key);
+        lines = null;
         Journal.savePrefs();
         click();
     }
@@ -353,6 +382,7 @@ public final class DispatchScreen extends Screen {
     private int descLines;
 
     private List<FormattedCharSequence> description(Font font, Quest q) {
+        if (q.id().equals(descFor) && descVersion == Journal.version) return descCache;
         List<FormattedCharSequence> desc = new ArrayList<>();
         if (!q.detailed()) desc.addAll(split(font, t("Loading…", BODY), 300));
         else for (String line : q.description()) {
@@ -361,6 +391,9 @@ public final class DispatchScreen extends Screen {
         }
         if (desc.isEmpty() && !q.subtitle().isBlank()) desc.addAll(split(font, t(q.subtitle(), BODY), 300));
         descLines = Math.min(desc.size(), 6);
+        descFor = q.id();
+        descVersion = Journal.version;
+        descCache = desc;
         return desc;
     }
 
@@ -378,7 +411,7 @@ public final class DispatchScreen extends Screen {
         g.pose().popMatrix();
 
         // chain strip
-        List<Quest> chain = Journal.chain(q.chapter()).stream().filter(Quest::visible).toList();
+        List<Quest> chain = Journal.visibleChain(q.chapter());
         int n = Math.min(chain.size(), 24);
         float cell = n > 16 ? 9 : 11, gap = 4, cx = X + RW - n * (cell + gap) + gap;
         for (int i = 0; i < n; i++) {
@@ -415,11 +448,11 @@ public final class DispatchScreen extends Screen {
         }
         // rewards
         float ry = 142;
-        for (Reward r : q.rewards()) {
+        for (Reward r : shownRewards(q)) {
             boolean ryo = isRyo(r);
             int bc = r.claimed() ? 0x403C505A : (ryo ? 0x66FFD100 : 0x592EE6E6);
             box(g, R2, ry, 280, 30, bc);
-            if (!ryo) {
+            if (!ryo && !r.kind().equals("COMMAND")) {
                 g.item(r.icon(), R2 + 10, (int) ry + 7);
                 if (r.claimed()) fill(g, R2 + 10, ry + 7, R2 + 26, ry + 23, 0x90060812);
             }
@@ -428,22 +461,35 @@ public final class DispatchScreen extends Screen {
         }
         // buttons
         float bx = X;
-        bx = button(g, bx, "★ " + (q.id().equals(Journal.tracked) ? "UNTRACK" : "TRACK"), PINK, true, mx, my, () -> {
-            Journal.tracked = q.id().equals(Journal.tracked) ? null : q.id(); Journal.savePrefs(); click(); });
+        bx = button(g, bx, STAR, q.id().equals(Journal.tracked) ? "UNTRACK" : "TRACK", PINK, true, mx, my, () -> {
+            Journal.tracked = q.id().equals(Journal.tracked) ? null : q.id(); Journal.savePrefs(); lines = null; click(); });
         long pins = Journal.quests().stream().filter(Quest::pinned).count();
-        bx = button(g, bx, "◈ " + (q.pinned() ? "UNPIN" : "PIN TO HUD") + " · " + pins, CYAN, q.unlocked() && !q.complete() || q.pinned(), mx, my, () -> {
+        bx = button(g, bx, PIN, (q.pinned() ? "UNPIN" : "PIN TO HUD") + " · " + pins, CYAN, q.unlocked() && !q.complete() || q.pinned(), mx, my, () -> {
             SenkoDispatchBridge.pin(q.id()); click(); refresh(); });
         boolean selectable = q.rewards().stream().anyMatch(r -> r.selectable() && !r.claimed());
         if (q.rewardsAvailable() && selectable)
-            bx = button(g, bx, "CHOOSE REWARD", GOLD, true, mx, my, this::openClassic);
+            bx = button(g, bx, null, "CHOOSE REWARD", GOLD, true, mx, my, this::openClassic);
         else
-            bx = button(g, bx, q.rewardsAvailable() ? "CLAIM" : (q.complete() ? "CLAIMED" : "CLAIM · NOT READY"), GOLD, q.rewardsAvailable(), mx, my, () -> {
+            bx = button(g, bx, null, q.rewardsAvailable() ? "CLAIM" : (q.complete() ? "CLAIMED" : "CLAIM · NOT READY"), GOLD, q.rewardsAvailable(), mx, my, () -> {
                 SenkoDispatchBridge.claim(q.id()); click(); refresh(); });
-        button(g, bx, "CLASSIC VIEW", MUT, true, mx, my, this::openClassic);
+        button(g, bx, null, "CLASSIC VIEW", MUT, true, mx, my, this::openClassic);
         closeButton(g, mx, my);
     }
 
     private static boolean isRyo(Reward r) { return r.kind().equals("COMMAND") && r.title().contains("Ryō"); }
+
+    /** Rewards worth showing: command rewards without a real title are bookkeeping (tags, scores), not prizes. */
+    private static List<Reward> shownRewards(Quest q) {
+        List<Reward> out = new ArrayList<>();
+        for (Reward r : q.rewards()) {
+            if (r.kind().equals("COMMAND")) {
+                String t = r.title().trim();
+                if (t.isEmpty() || t.equals(r.id()) || t.equalsIgnoreCase("Reward") || t.equalsIgnoreCase("Command reward")) continue;
+            }
+            out.add(r);
+        }
+        return out;
+    }
 
     private boolean hasGiverBox(Quest q) { return !q.meta("giver").isEmpty() || !q.meta("where").isEmpty() || !q.meta("turnin").isEmpty() || q.tasks().stream().anyMatch(Task::manual); }
     private float giverH(Quest q) {
@@ -453,16 +499,16 @@ public final class DispatchScreen extends Screen {
     private float giverTop(Quest q) { return 126 + Math.max(2, descLines) * 13 + 12; }
 
     private final Map<String, float[]> buttons = new HashMap<>();
-    private record Btn(float x, float w, String label, int color, boolean enabled, boolean hover) {}
+    private record Btn(float x, float w, String[] icon, String label, int color, boolean enabled, boolean hover) {}
     private final List<Btn> btns = new ArrayList<>();
 
-    private float button(GuiGraphicsExtractor g, float x, String label, int color, boolean enabled, double mx, double my, Runnable action) {
-        float w = width(font, "[ " + label + " ]", BODY) + 14;
+    private float button(GuiGraphicsExtractor g, float x, String[] icon, String label, int color, boolean enabled, double mx, double my, Runnable action) {
+        float w = width(font, "[ " + label + " ]", BODY) + 14 + (icon != null ? 16 : 0);
         boolean hov = enabled && mx >= x && mx < x + w && my >= 490 && my < 506;
         int c = enabled ? color : DIM;
         if (hov) fill(g, x, 490, x + w, 506, (0x1F << 24) | (color & 0xFFFFFF));
         box(g, x, 490, w, 16, c);
-        btns.add(new Btn(x, w, label, c, enabled, hov));
+        btns.add(new Btn(x, w, icon, label, c, enabled, hov));
         if (enabled) hits.add(new Hit(x, 490, w, 16, action));
         return x + w + 8;
     }
@@ -472,7 +518,7 @@ public final class DispatchScreen extends Screen {
         boolean hov = mx >= x && mx < x + w && my >= 490 && my < 506;
         fill(g, x, 490, x + w, 506, hov ? 0x33FF3EA5 : 0x14FF3EA5);
         box(g, x, 490, w, 16, PINK);
-        btns.add(new Btn(x, w, "CLOSE", PINK, true, hov));
+        btns.add(new Btn(x, w, null, "CLOSE", PINK, true, hov));
         hits.add(new Hit(x, 490, w, 16, this::onClose));
     }
 
@@ -482,7 +528,7 @@ public final class DispatchScreen extends Screen {
         text(g, font, fit(font, q.title(), 330), BIG, X + 60, 62, WHITE);
         float x = X + 60;
         Difficulty d = Journal.difficulty(q);
-        if (d != null) x += text(g, font, "■ " + d.name() + " ", BODY, x, 82, d.color);
+        if (d != null) { x += mark(g, SQUARE, x, 82, d.color) + 5; x += text(g, font, d.name() + " ", BODY, x, 82, d.color); }
         String where = Journal.section(q) + " · " + q.chapter().toUpperCase(Locale.ROOT) + " · " + String.format("%02d", Math.max(1, Journal.number(q)));
         text(g, font, (d != null ? "· " : "") + fit(font, where, (int) (X + 430 - x)), BODY, x, 82, MUT);
         String status = switch (st) {
@@ -490,8 +536,8 @@ public final class DispatchScreen extends Screen {
         };
         int sc = switch (st) { case ACTIVE -> PINK; case NEW, CLAIM -> GOLD; case DONE -> CYAN; default -> DIM; };
         float sx = X + 60 + text(g, font, status, BODY, X + 60, 95, sc);
-        if (q.id().equals(Journal.tracked)) text(g, font, "  ★ TRACKING", BODY, sx, 95, PINK);
-        List<Quest> chain = Journal.chain(q.chapter()).stream().filter(Quest::visible).toList();
+        if (q.id().equals(Journal.tracked)) { sx += 10; sx += mark(g, STAR, sx, 95, PINK) + 5; text(g, font, "TRACKING", BODY, sx, 95, PINK); }
+        List<Quest> chain = Journal.visibleChain(q.chapter());
         long done = chain.stream().filter(Quest::complete).count();
         textRight(g, font, q.chapter().toUpperCase(Locale.ROOT).replaceAll(":.*", "") + " · " + done + " / " + chain.size(), BODY, X + RW, 82, MUT);
 
@@ -503,7 +549,12 @@ public final class DispatchScreen extends Screen {
         float gy = giverTop(q);
         if (hasGiverBox(q)) {
             float y = gy + 6;
-            if (!q.meta("giver").isEmpty()) { kv(g, font, "GIVER", "◆ " + q.meta("giver"), y, WHITE); y += 12; }
+            if (!q.meta("giver").isEmpty()) {
+                text(g, font, "GIVER", BODY, X + 8, y, MUT);
+                mark(g, GEM, X + 60, y, GOLD);
+                text(g, font, fit(font, q.meta("giver"), 222), BODY, X + 69, y, WHITE);
+                y += 12;
+            }
             if (!q.meta("where").isEmpty()) { kv(g, font, "WHERE", q.meta("where"), y, WHITE); y += 12; }
             String turn = q.meta("turnin");
             if (turn.isEmpty()) turn = q.tasks().stream().anyMatch(Task::manual) ? "Hand in items below when you have them" : "Automatic when all objectives are done";
@@ -517,7 +568,8 @@ public final class DispatchScreen extends Screen {
         for (Task t : q.tasks()) {
             boolean dn = t.done();
             if (!dn) left += t.target() - t.progress();
-            text(g, font, (dn ? "■ " : "□ ") + fit(font, t.title(), 220), BODY, X, oy, dn ? CYAN : WHITE);
+            mark(g, dn ? SQUARE : BOX, X, oy, dn ? CYAN : WHITE);
+            text(g, font, fit(font, t.title(), 220), BODY, X + 10, oy, dn ? CYAN : WHITE);
             if (t.manual() && !dn && q.unlocked() && !q.complete()) {
                 textRight(g, font, "[ HAND IN ]", BODY, X + 300, oy, GOLD);
             } else {
@@ -534,15 +586,17 @@ public final class DispatchScreen extends Screen {
         fill(g, R2 - 12, 124, R2 - 11, 374, 0x242EE6E6);
         text(g, font, "REWARDS", BODY, R2, 126, MUT);
         float ry = 142;
-        if (q.rewards().isEmpty()) text(g, font, "—", BODY, R2, ry + 4, MUT);
-        for (Reward r : q.rewards()) {
+        List<Reward> shown = shownRewards(q);
+        if (shown.isEmpty()) text(g, font, "—", BODY, R2, ry + 4, MUT);
+        for (Reward r : shown) {
             boolean ryo = isRyo(r);
             int col = r.claimed() ? GRAY : WHITE;
             if (ryo) {
                 text(g, font, "両", HEAD, R2 + 12, midY(HEAD, ry, 30), r.claimed() ? GRAY : GOLD);
                 text(g, font, r.title(), HEAD, R2 + 34, midY(HEAD, ry, 30), col);
             } else {
-                String title = r.title() + (r.kind().equals("ITEM") && r.amount() > 1 && !r.title().contains("×") ? " ×" + r.amount() : "");
+                if (r.kind().equals("COMMAND")) mark(g, GEM, R2 + 14, midY(BODY, ry, 30), r.claimed() ? GRAY : GOLD);
+                String title = r.title() + (r.kind().equals("ITEM") && r.amount() > 1 && !r.title().matches(".*\\d.*") ? " ×" + r.amount() : "");
                 text(g, font, fit(font, title, 200), HEAD, R2 + 34, midY(HEAD, ry, 30), col);
             }
             String tag = r.claimed() ? "CLAIMED" : (ryo ? "PAID ON CLAIM" : "");
@@ -579,7 +633,14 @@ public final class DispatchScreen extends Screen {
         }
 
         // buttons
-        for (Btn b : btns) textCenter(g, font, "[ " + b.label + " ]", BODY, b.x + b.w / 2f, midY(BODY, 490, 16), b.color);
+        for (Btn b : btns) {
+            float by = midY(BODY, 490, 16);
+            if (b.icon == null) { textCenter(g, font, "[ " + b.label + " ]", BODY, b.x + b.w / 2f, by, b.color); continue; }
+            float tx = b.x + 7;
+            tx += text(g, font, "[ ", BODY, tx, by, b.color);
+            tx += mark(g, b.icon, tx, by, b.color) + 5;
+            text(g, font, b.label + " ]", BODY, tx, by, b.color);
+        }
         btns.clear();
     }
 
@@ -587,7 +648,8 @@ public final class DispatchScreen extends Screen {
         Difficulty d = Journal.difficulty(o);
         State st = Journal.state(o);
         int col = st == State.LOCKED ? GRAY : (d != null ? d.color : CYAN);
-        text(g, font, "▸ " + fit(font, o.title(), 220), BODY, R2, y, col);
+        mark(g, NEXT, R2, y, col);
+        text(g, font, fit(font, o.title(), 220), BODY, R2 + 9, y, col);
         hits.add(new Hit(R2, y - 2, 280, 13, () -> { selected = o.id(); click(); }));
         return y + 14;
     }
@@ -637,6 +699,7 @@ public final class DispatchScreen extends Screen {
         if (event.key() == 258 /* Tab */) {
             Journal.tab = "JOURNAL".equals(Journal.tab) ? "CHAPTERS" : "JOURNAL";
             scroll = 0;
+            lines = null;
             Journal.savePrefs();
             return true;
         }

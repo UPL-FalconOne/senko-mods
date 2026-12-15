@@ -38,12 +38,20 @@ final class Journal {
     private static final Map<String, Quest> byId = new LinkedHashMap<>();
     /** chapter -> quests in chain order */
     private static final Map<String, List<Quest>> chains = new LinkedHashMap<>();
-    private static final Set<Object> requestedFor = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Map<String, List<Quest>> visibleChains = new LinkedHashMap<>();
 
     /** Re-reads Theseus's data when it changed; asks for any chapter whose full data isn't loaded yet. */
-    static void update() {
+    private static long fingerprint;
+    /** Bumped whenever the data changes, so the screen can cache its layout. */
+    static int version;
+    private static boolean anyDifficulty;
+
+    /** Re-reads Theseus's data only when it changed (cheap fingerprint first). Returns true when it changed. */
+    static boolean update() {
+        long fp = SenkoDispatchBridge.fingerprint();
+        if (snap != null && fp == fingerprint) return false;
+        fingerprint = fp;
         Snapshot s = SenkoDispatchBridge.read();
-        if (snap != null && s.identity() == identity && s.loaded().equals(snap.loaded()) && sameStates(s)) return;
         Map<String, Quest> before = new HashMap<>(byId);
         identity = s.identity();
         snap = s;
@@ -58,18 +66,17 @@ final class Journal {
         }
         buildChains();
         log(before);
-        if (requestedFor.add(s.identity()) || !s.loaded().containsAll(s.chapters())) {
-            for (String c : s.chapters()) if (!s.loaded().contains(c)) SenkoDispatchBridge.loadChapter(c);
-        }
+        anyDifficulty = false;
+        for (Quest q : byId.values()) if (difficulty(q) != null) { anyDifficulty = true; break; }
+        for (String c : s.chapters()) if (!s.loaded().contains(c)) SenkoDispatchBridge.loadChapter(c);
+        version++;
+        return true;
     }
 
-    private static boolean sameStates(Snapshot s) {
-        if (s.quests().size() != byId.size()) return false;
-        for (Quest q : s.quests()) {
-            Quest o = byId.get(q.id());
-            if (o == null || o.unlocked() != q.unlocked() || o.complete() != q.complete() || o.pinned() != q.pinned()
-                    || o.rewardsAvailable() != q.rewardsAvailable() || o.detailed() != q.detailed() || o.progressSum() != q.progressSum()) return false;
-        }
+    /** True once every chapter's full data has arrived (or was kept from an earlier sync). */
+    static boolean complete() {
+        if (snap == null) return false;
+        for (Quest q : byId.values()) if (!q.detailed()) return false;
         return true;
     }
 
@@ -78,16 +85,19 @@ final class Journal {
     static Quest quest(String id) { return id == null ? null : byId.get(id); }
     static Collection<Quest> quests() { return byId.values(); }
     static List<Quest> chain(String chapter) { return chains.getOrDefault(chapter, List.of()); }
+    static List<Quest> visibleChain(String chapter) { return visibleChains.getOrDefault(chapter, List.of()); }
 
     /** Chain order inside a chapter: by dependency depth, then by position on Theseus's map. */
     private static void buildChains() {
         chains.clear();
+        visibleChains.clear();
         Map<String, Integer> depth = new HashMap<>();
         for (String c : snap.chapters()) {
             List<Quest> list = new ArrayList<>();
             for (Quest q : byId.values()) if (q.chapter().equals(c)) list.add(q);
             list.sort(Comparator.comparingInt((Quest q) -> depth(q, c, depth, new HashSet<>())).thenComparingInt(Quest::y).thenComparingInt(Quest::x));
             chains.put(c, list);
+            visibleChains.put(c, list.stream().filter(Quest::visible).toList());
         }
     }
 
@@ -105,7 +115,11 @@ final class Journal {
     }
 
     /** 1-based place of a quest in its chapter's chain. */
-    static int number(Quest q) { return chain(q.chapter()).indexOf(q) + 1; }
+    static int number(Quest q) {
+        List<Quest> c = chain(q.chapter());
+        for (int i = 0; i < c.size(); i++) if (c.get(i).id().equals(q.id())) return i + 1;
+        return 0;
+    }
 
     /** Quests that list this one as a dependency. */
     static List<Quest> unlocksNext(Quest q) {
@@ -168,10 +182,7 @@ final class Journal {
         return null;
     }
 
-    static boolean anyDifficulty() {
-        for (Quest q : byId.values()) if (difficulty(q) != null) return true;
-        return false;
-    }
+    static boolean anyDifficulty() { return anyDifficulty; }
 
     // ------------------------------------------------------------------ recent log (this session only)
 
