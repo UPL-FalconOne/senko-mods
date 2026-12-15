@@ -25,7 +25,7 @@ import static dev.senko.ui.Draw.*;
 /**
  * Senkō chat: the vanilla chat, moved to the CHAT element and restyled.
  * Closed: messages float over a light glass strip with a cyan line on the left (vanilla fade timing).
- * Open: a full glass panel (cyan top, pink bottom, cut corners, scanlines, no traces), HH:MM timestamps in a gutter on
+ * Open: a full glass panel (cyan top, pink bottom, cut corners, frosted glass), HH:MM timestamps in a gutter on
  * the left, a thin scrollbar, and a dark input bar with a cyan outline and a ">" prompt.
  * Names: own name cyan, other players a stable colour per name, server announcements / joins amber, advancements green.
  * Everything vanilla does (hover, click, tab-complete, history, suggestions) still works: the chat is only translated.
@@ -128,7 +128,7 @@ public final class ChatHud {
 		p.scale(1f / 3f);
 		try {
 			Draw.noTraces = true;
-			strip(b[0], b[2], b[1], b[3], CY, MG, 0, 6, 204);
+			strip(b[0], b[2], b[1], b[3], CY, MG, 0, 6, Draw.GLASS_A);
 		} finally {
 			Draw.noTraces = false;
 			p.popMatrix();
@@ -191,7 +191,7 @@ public final class ChatHud {
 		QuadBatch.fill(gg, X0, Y0 - 1, X1, Y0, argb(CY, 45));
 		QuadBatch.fill(gg, X0, Y1, X1, Y1 + 1, argb(CY, 45));
 		p.popMatrix();
-		gg.text(mc().font, ">", x0 + 3, y0 + 3, argb(CY, 255), true);
+		gg.text(mc().font, Draw.plex(">"), x0 + 3, y0 + 3, argb(CY, 255), true);
 		QuadBatch.flush();
 	}
 
@@ -304,13 +304,13 @@ public final class ChatHud {
 		p.scale((float) s);
 		for (int i = 0; i < rows.length; i++) {
 			int y = -(rows.length - i) * lineH() + 1;
-			gg.text(font, rows[i][0], 4, y, argb(STAMP, 255), true);
+			gg.text(font, Draw.plex(rows[i][0]), 4, y, argb(STAMP, 255), true);
 			int tx = 4 + TS_W;
-			gg.text(font, rows[i][1], tx, y, argb(cols[i], 255), true);
-			tx += font.width(rows[i][1]);
-			gg.text(font, rows[i][2], tx, y, argb(SEP, 255), true);
-			tx += font.width(rows[i][2]);
-			gg.text(font, rows[i][3], tx, y, argb(0xFFFFFF, 255), true);
+			gg.text(font, Draw.plex(rows[i][1]), tx, y, argb(cols[i], 255), true);
+			tx += Draw.pw(rows[i][1]);
+			gg.text(font, Draw.plex(rows[i][2]), tx, y, argb(SEP, 255), true);
+			tx += Draw.pw(rows[i][2]);
+			gg.text(font, Draw.plex(rows[i][3]), tx, y, argb(0xFFFFFF, 255), true);
 		}
 		p.popMatrix();
 		inputBar(gg);

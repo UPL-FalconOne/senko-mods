@@ -22,7 +22,7 @@ import net.minecraft.world.scores.Scoreboard;
 public final class Sidebar {
     private Sidebar() {}
 
-    private static final int GLASS = 0xE6060812, SCAN = 0x0FFFFFFF, MAX_ROWS = 10, ROW_H = 9, PAD = 4, CUT = 3;
+    private static final int MAX_ROWS = 10, ROW_H = 9, PAD = 4, CUT = 3;
     // 3/4 size (Talon, Dec 11): its own Plex font at 5.25 (drawn natively, no scaling blur)
     // the "BANK OF SENKŌ BAY" stamp: pink, 3/4 of the row text (Talon, Dec 11)
     private static final net.minecraft.network.chat.FontDescription TINY =
@@ -87,11 +87,7 @@ public final class Sidebar {
         int y1 = y0 + h;
 
         // glass with cut top-right and bottom-left corners
-        g.fill(x0, y0 + CUT, x1, y1 - CUT, GLASS);
-        for (int i = 0; i < CUT; i++) {
-            g.fill(x0 + (CUT - i), y0 + i, x1, y0 + i + 1, GLASS);
-            g.fill(x0 + (CUT - i), y1 - 1 - i, x1, y1 - i, GLASS);
-        }
+        Glass.draw(g, x0, y0, x1, y1, CUT, true);
         // no scanlines on the sidebar: it sits over the bright world all the time (Talon picked F)
         g.pose().pushMatrix();
         g.pose().scale(0.5f, 0.5f);

@@ -8,5 +8,5 @@ without written permission from the author.
 Downloading and using the mod for personal play is allowed.
 
 Bundled third-party fonts keep their own license:
-Zen Dots and Audiowide are licensed under the SIL Open Font License 1.1.
+IBM Plex Mono is licensed under the SIL Open Font License 1.1.
 See the licenses folder inside the jar.

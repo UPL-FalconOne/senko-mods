@@ -134,7 +134,7 @@ public final class MinimapFrame {
 		p.scale(1f / G);
 		try {
 			// glass row by row; solid over Xaero's own frame (the band right around the map); the map stays uncovered
-			int glass = argb(DARK, 204), solid = argb(DARK, 255);
+			int glass = argb(0x070913, Draw.GLASS_A), solid = argb(DARK, 255);
 			int bx0 = mx - M, bx1 = mx + mw + M, by0 = my - M, by1 = my + mw + M;
 			float cx = mx + mw / 2f, cy = my + mw / 2f, r = mw / 2f;
 			for (int y = Y0; y < Y1; y++) {
@@ -159,9 +159,8 @@ public final class MinimapFrame {
 				}
 			}
 			if (!circle) { QuadBatch.fill(gg, mx - 1, my - 1, mx + mw + 1, my, argb(CY, 90)); QuadBatch.fill(gg, mx - 1, my + mw, mx + mw + 1, my + mw + 1, argb(CY, 90)); }
-			// label strip: separator, scanlines, frame lines
+			// label strip + frame lines (no scanlines since the glass rollout)
 			int stripTop = my + mw + stripTop(G), stripBot = my + mw + stripBottom(G);
-			for (int y = stripTop + G; y < Y1 - lw; y += 2 * G) QuadBatch.fill(gg, sh.left(y), y, sh.right(y), y + 1, argb(0xFFFFFF, 15));
 			Draw.edge(sh, true, lw, CY);
 			Draw.edge(sh, false, lw, MG);
 			if (Draw.hideContent) return;
@@ -180,7 +179,7 @@ public final class MinimapFrame {
 				double sx = Math.sin(th), sy = -Math.cos(th);
 				double t = Math.min(Math.abs(sx) < 1e-4 ? 1e9 : hx / Math.abs(sx), Math.abs(sy) < 1e-4 ? 1e9 : hy / Math.abs(sy));
 				int px = (int) Math.round(cx + sx * t), py = (int) Math.round(cy + sy * t);
-				int tw = font.width(L[i]) * lk;
+				int tw = Draw.pw(L[i]) * lk;
 				int bw = tw / 2 + G;
 				QuadBatch.fill(gg, px - bw, py - ch, px - bw + 2 * bw, py - ch + 2 * ch, argb(DARK, 235));
 				InfoPanel.text(L[i], px - tw / 2, py - ch + G, lk, i == 0 ? CY : STEEL);
@@ -192,11 +191,11 @@ public final class MinimapFrame {
 
 	/** One label line, centred, crisp (InfoPanel's pixel text), trimmed with "..." only if it still doesn't fit. */
 	private static void label(Font font, String s, int cx, int top, int k, int maxW, int rgb) {
-		if (font.width(s) * k > maxW) {
-			int avail = maxW / k - font.width("...");
-			s = font.plainSubstrByWidth(s, Math.max(0, avail)).stripTrailing() + "...";
+		if (Draw.pw(s) * k > maxW) {
+			int avail = maxW / k - Draw.pw("...");
+			s = Draw.fit(s, Math.max(0, avail)).stripTrailing() + "...";
 		}
-		int w = font.width(s) * k;
+		int w = Draw.pw(s) * k;
 		InfoPanel.text(s, cx - w / 2, top, k, rgb);
 	}
 

@@ -98,7 +98,8 @@ public final class SenkoSkillsScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }
 
     @Override public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        g.fill(0, 0, width, height, 0x90020308);
+        if (minecraft != null && minecraft.level != null) extractBlurredBackground(g);   // frosted glass needs the blur (as Dispatch)
+        g.fill(0, 0, width, height, 0x50020308);
     }
 
     // ------------------------------------------------------------------ render

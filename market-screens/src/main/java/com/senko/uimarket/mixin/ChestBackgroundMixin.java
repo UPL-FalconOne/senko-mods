@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Skip the chest texture and the background blur (the blur is the most expensive part of a GUI frame).
+ * Skip the chest texture; keep vanilla's background blur behind the frosted glass panel.
  * In 26.3 the chest texture is drawn by ContainerScreen.extractBackground, so the hook lives here.
  */
 @Mixin(ContainerScreen.class)
@@ -18,7 +18,9 @@ public abstract class ChestBackgroundMixin {
     private void senko$background(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         ContainerScreen self = (ContainerScreen) (Object) this;
         if (SkinManager.active(self) == null) return;
-        g.fill(0, 0, self.width, self.height, 0x50000000);
+        // frosted glass needs the blurred world behind it, like Senko UI: Dispatch (Talon, Dec 14)
+        if (net.minecraft.client.Minecraft.getInstance().level != null) ((ScreenBlurInvoker) self).senko$blur(g);
+        g.fill(0, 0, self.width, self.height, 0x50020308);
         ci.cancel();
     }
 }

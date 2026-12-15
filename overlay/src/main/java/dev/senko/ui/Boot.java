@@ -306,7 +306,7 @@ public final class Boot {
 		if (fade <= 0) return;
 		int k = Math.max(1, G);
 		int lh = 11 * k;
-		int blockW = font.width(BIOS) * k;
+		int blockW = Draw.pw(BIOS) * k;
 		int physW = Math.round(W / 3f * G), physH = Math.round(H / 3f * G);
 		int lines = 2 + order.size();
 		int x0 = (physW - blockW) / 2;
@@ -360,7 +360,7 @@ public final class Boot {
 			if (on) {
 				int k2 = 2 * k;
 				String s = "ALL SYSTEMS ONLINE";
-				int w = font.width(s) * k2;
+				int w = Draw.pw(s) * k2;
 				int ty = by + bh + 8 * k;
 				int tx = (physW - w) / 2;
 				for (int[] o : new int[][]{{-1, 0}, {1, 0}, {0, -1}, {0, 1}}) physText(s, tx + o[0] * k, ty + o[1] * k, k2, GREEN, alpha * 50 / 255, false);
@@ -375,14 +375,14 @@ public final class Boot {
 	}
 
 	private static void ok(int right, int y, int k, int alpha, net.minecraft.client.gui.Font font) {
-		physText("OK", right - font.width("OK") * k, y, k, GREEN, alpha, true);
+		physText("OK", right - Draw.pw("OK") * k, y, k, GREEN, alpha, true);
 	}
 
 	private static int logText(String s, int x, int y, int k, int col, int alpha) {
 		var font = Minecraft.getInstance().font;
 		for (int[] o : new int[][]{{-1, 0}, {1, 0}, {0, -1}, {0, 1}}) physText(s, x + o[0], y + o[1], k, col, alpha * 40 / 255, false);
 		physText(s, x, y, k, col, alpha, true);
-		return x + font.width(s) * k;
+		return x + Draw.pw(s) * k;
 	}
 
 	private static void gfill(int x0, int y0, int x1, int y1, int col, int alpha) { QuadBatch.fill(g, x0, y0, x1, y1, argb(col, alpha)); }
@@ -397,7 +397,7 @@ public final class Boot {
 			p.scale(G);
 			p.translate((x + (pass == 0 ? 1 : 0)) / (float) G, (y + (pass == 0 ? 1 : 0)) / (float) G);
 			p.scale(k / (float) G);
-			g.text(font, s, 0, 0, pass == 0 ? argb(0x000000, a * 153 / 255) : argb(rgb, a), false);
+			g.text(font, Draw.plex(s), 0, 0, pass == 0 ? argb(0x000000, a * 153 / 255) : argb(rgb, a), false);
 			p.popMatrix();
 		}
 	}

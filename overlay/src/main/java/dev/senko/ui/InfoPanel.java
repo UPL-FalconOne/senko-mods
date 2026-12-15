@@ -29,7 +29,7 @@ public final class InfoPanel {
 	 * 4 = separator. fw is the text's font width, measured once when the segment is made.
 	 */
 	record Seg(int kind, String s, int rgb, int gap, int fw) {
-		static Seg t(String s, int rgb) { return new Seg(0, s, rgb, 0, Minecraft.getInstance().font.width(s)); }
+		static Seg t(String s, int rgb) { return new Seg(0, s, rgb, 0, Draw.pw(s)); }
 		static Seg gap(int g) { return new Seg(1, null, 0, g, 0); }
 		static Seg icon(int kind, int rgb) { return new Seg(kind, null, rgb, 0, 0); }
 		static Seg sep() { return new Seg(4, null, SEP, 0, 0); }
@@ -244,7 +244,7 @@ public final class InfoPanel {
 			p.scale(G);                                    // back to GUI units
 			p.translate((x + (pass == 0 ? 1 : 0)) / (float) G, (top + (pass == 0 ? 1 : 0)) / (float) G);
 			p.scale(k / (float) G);
-			g.text(font, s, 0, 0, pass == 0 ? argb(0x000000, 153) : argb(rgb, 255), false);
+			g.text(font, Draw.plex(s), 0, 0, pass == 0 ? argb(0x000000, 153) : argb(rgb, 255), false);
 			p.popMatrix();
 		}
 	}

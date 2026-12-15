@@ -81,8 +81,8 @@ public final class DayCounter {
 		int[] z = sizes(physPer);
 		var font = Minecraft.getInstance().font;
 		float icon = (9 * z[2] + 2) / physPer;
-		float day = font.width(dayText) * z[0] / physPer;
-		float clock = font.width("00:00") * z[1] / physPer;
+		float day = Draw.pw(dayText) * z[0] / physPer;
+		float clock = Draw.pw("00:00") * z[1] / physPer;
 		widthPhysPer = physPer;
 		widthDayText = dayText;
 		widthTick = SenkoUi.ticks;
@@ -144,21 +144,21 @@ public final class DayCounter {
 		s = Draw.dec(s);
 		var font = Minecraft.getInstance().font;
 		int G = G();
-		if (right) x -= font.width(s) * k;
+		if (right) x -= Draw.pw(s) * k;
 		Matrix3x2fStack p = pose();
 		if (shadow) {
 			p.pushMatrix();
 			p.identity();
 			p.translate((x + 1) / (float) G, (y + 1) / (float) G);
 			p.scale(k / (float) G);
-			g.text(font, s, 0, 0, argb(0x000000, 153), false);
+			g.text(font, Draw.plex(s), 0, 0, argb(0x000000, 153), false);
 			p.popMatrix();
 		}
 		p.pushMatrix();
 		p.identity();
 		p.translate(x / (float) G, y / (float) G);
 		p.scale(k / (float) G);
-		g.text(font, s, 0, 0, argb(rgb, 255), false);
+		g.text(font, Draw.plex(s), 0, 0, argb(rgb, 255), false);
 		p.popMatrix();
 	}
 
