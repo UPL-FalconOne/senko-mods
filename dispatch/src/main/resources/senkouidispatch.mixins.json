@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.senko.uidispatch.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["OpenQuestScreenMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
