@@ -24,9 +24,10 @@ final class Gfx {
             DARKNUM = 0xFF2C3D42, VIOLET = 0xFFB04DFF;
 
     static FontDescription font(String name) { return new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouiskills", name)); }
-    /** IBM Plex Mono Medium (Market Extensions' font), three sizes, rasterised at their final on-screen size. */
-    static final FontDescription BODY = font("body"), HEAD = font("head"), BIG = font("big");
-    private static final float S_BODY = 7f, S_HEAD = 9f, S_BIG = 16.5f;
+    /** Tektur (bar, head, big; rasterised at final on-screen size) + Kode Mono pixel font (body), as in all Senkō UI mods. */
+    static final FontDescription BODY = font("body"), HEAD = font("head"), BIG = font("big"), BAR = font("bar");
+    // Tektur sizes (Dec 16: Tektur for headers, Kode Mono pixel font for small text)
+    private static final float S_HEAD = 9f, S_BIG = 16.5f, S_BAR = 8f;
     /** The canvas is drawn at this scale; font sizes above are the final sizes. */
     static final float SIZE = 0.75f;
 
@@ -109,40 +110,130 @@ final class Gfx {
         fillPx(g, (int) a.x, (int) a.y, (int) a.x + lw(), (int) b.y, color);   // stops at the card's top edge
     }
 
-    /** Senkō glass: navy at 86%, cut top-right and bottom-left corners, scanline on every other pixel row. */
+    /**
+     * Frosted glass (same as Senko UI: Dispatch; Dec 14 rollout: no scanlines, darker, "a true glass pane"): navy at 90% over the blurred world,
+     * cut top-right and bottom-left corners, a soft sheen fading down from the top and a faint inner top highlight.
+     */
+    /** Vertical gradient in screen pixels (already snapped). */
+    private static void gradPx(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int top, int bot) {
+        if (x1 <= x0 || y1 <= y0) return;
+        int G = G();
+        g.pose().pushMatrix();
+        g.pose().identity();
+        g.pose().scale(1f / G, 1f / G);
+        g.fillGradient(x0, y0, x1, y1, top, bot);
+        g.pose().popMatrix();
+    }
+
+    private static final int SHEEN = 0x96DCEB, BAND = 0xAAE6F0;
+
+    /** Mockup sheen: 160deg gradient, alpha .10 -> .03 at 22% -> 0 at 42%. */
+    private static float sheenA(float t) {
+        if (t <= 0f) return 25.5f;
+        if (t < .22f) return 25.5f + (7.6f - 25.5f) * (t / .22f);
+        if (t < .42f) return 7.6f * (1f - (t - .22f) / .20f);
+        return 0f;
+    }
+
+    /** Mockup reflection: 115deg band, 0 at 58%, .035 at 62%, 0 at 70%. */
+    private static float bandA(float t) {
+        if (t <= .58f || t >= .70f) return 0f;
+        return t < .62f ? 9f * (t - .58f) / .04f : 9f * (1f - (t - .62f) / .08f);
+    }
+
+    private static int argb(float a, int rgb) { return (Math.max(0, Math.min(255, Math.round(a))) << 24) | rgb; }
+
+    /**
+     * Frosted glass panel, a port of the mockup's CSS: 90% dark fill over the blurred world, a soft diagonal sheen
+     * from the top-left, a faint diagonal reflection band, a 1px top highlight and an inner shadow at the edges.
+     * Top-right and bottom-left corners are cut. Gradients are drawn as thin vertical strips so there is no visible seam.
+     */
     static void glass(GuiGraphicsExtractor g, float x, float y, float w, float h) {
         Vector2f a = px(g, x, y), b = px(g, x + w, y + h);
         int X0 = (int) a.x, Y0 = (int) a.y, X1 = (int) b.x, Y1 = (int) b.y;
-        int c = 0xDB060812, cut = Math.round(8 * (b.x - a.x) / w);
-        for (int yy = Y0; yy < Y1; yy++) {
-            int l = X0 + Math.max(0, cut - (Y1 - 1 - yy)), r = X1 - Math.max(0, cut - (yy - Y0));
-            fillPx(g, l, yy, r, yy + 1, c);
-            if ((yy - Y0) % 2 == 1 && yy > Y0 + 2 && yy < Y1 - 2) fillPx(g, l + 2, yy, r - 2, yy + 1, 0x09FFFFFF);
+        int W = X1 - X0, H = Y1 - Y0;
+        if (W <= 0 || H <= 0) return;
+        float scale = (b.x - a.x) / w;
+        int cut = Math.min(Math.round(8 * scale), Math.min(W, H) / 2);
+        int c = 0xE6070913;
+
+        // base: rows only where a corner is cut, one rectangle for the middle
+        for (int k = 0; k < cut; k++) fillPx(g, X0, Y0 + k, X1 - (cut - k), Y0 + k + 1, c);
+        fillPx(g, X0, Y0 + cut, X1, Y1 - cut, c);
+        for (int k = 0; k < cut; k++) fillPx(g, X0 + (cut - k), Y1 - cut + k, X1, Y1 - cut + k + 1, c);
+
+        // sheen + reflection band, 3px vertical strips
+        float L1 = 0.342f * W + 0.940f * H, L2 = 0.906f * W + 0.423f * H;
+        int step = 3;
+        for (int sx = 0; sx < W; sx += step) {
+            int ex = Math.min(W, sx + step);
+            float cx = (sx + ex) * 0.5f;
+            int top = Math.max(0, cut - (W - ex));          // below the top-right cut
+            int bot = Math.min(H, H - cut + sx);            // above the bottom-left cut
+            if (bot <= top) continue;
+            // sheen breakpoints along this column
+            float[] ts = {0f, .22f, .42f};
+            float prevY = top;
+            for (int i = 1; i < ts.length && prevY < bot; i++) {
+                float yb = (ts[i] * L1 - 0.342f * cx) / 0.940f;
+                if (yb <= prevY) continue;
+                float y1 = Math.min(yb, bot);
+                float t0 = (0.342f * cx + 0.940f * prevY) / L1, t1 = (0.342f * cx + 0.940f * y1) / L1;
+                gradPx(g, X0 + sx, Y0 + Math.round(prevY), X0 + ex, Y0 + Math.round(y1), argb(sheenA(t0), SHEEN), argb(sheenA(t1), SHEEN));
+                prevY = y1;
+            }
+            // reflection band
+            float[] tb = {.58f, .62f, .70f};
+            for (int i = 0; i < 2; i++) {
+                float ya = (tb[i] * L2 - 0.906f * cx) / 0.423f, yb = (tb[i + 1] * L2 - 0.906f * cx) / 0.423f;
+                float y0 = Math.max(ya, top), y1 = Math.min(yb, bot);
+                if (y1 <= y0) continue;
+                float t0 = (0.906f * cx + 0.423f * y0) / L2, t1 = (0.906f * cx + 0.423f * y1) / L2;
+                gradPx(g, X0 + sx, Y0 + Math.round(y0), X0 + ex, Y0 + Math.round(y1), argb(bandA(t0), BAND), argb(bandA(t1), BAND));
+            }
         }
+
+        // inner shadow, fading in from every straight edge
+        int S = Math.max(2, Math.min(Math.round(18 * scale), Math.min(W, H) / 4));
+        for (int d = 0; d < S; d++) {
+            float f = 1f - d / (float) S;
+            int col = argb(80f * f * f, 0x000000);
+            int yt = Y0 + d, yb = Y1 - 1 - d;
+            fillPx(g, X0, yt, X1 - Math.max(0, cut - d), yt + 1, col);                    // top
+            fillPx(g, X0 + Math.max(0, cut - d), yb, X1, yb + 1, col);                    // bottom
+            fillPx(g, X0 + d, Y0, X0 + d + 1, Y1 - Math.max(0, cut - d), col);            // left
+            fillPx(g, X1 - 1 - d, Y0 + Math.max(0, cut - d), X1 - d, Y1, col);            // right
+        }
+
+        // 1px top highlight just inside the edge
+        fillPx(g, X0 + 1, Y0 + 1, X1 - cut, Y0 + 2, 0x1CFFFFFF);
     }
+
 
     // ------------------------------------------------------------------ text
 
-    private static float size(FontDescription f) { return f == BIG ? S_BIG : f == HEAD ? S_HEAD : S_BODY; }
+    private static float size(FontDescription f) { return f == BIG ? S_BIG : f == HEAD ? S_HEAD : S_BAR; }
 
     /**
-     * Where the capitals start below the text origin, in final GUI units (TTF baseline sits 7 units down; Plex capitals
-     * are 0.7 em tall).
+     * Where the capitals start below the text origin, in final GUI units. Tektur: TTF baseline sits 7 units down and
+     * capitals are 0.7 em tall. Kode Mono (bitmap, 9 units tall): capitals start 2.5 units down and are 4.5 tall.
      */
-    private static float capFromOrigin(float size) { return 7f - 0.7f * size; }
+    private static float capFromOrigin(FontDescription f) { return f == BODY ? 2.5f : 7f - 0.7f * size(f); }
+
+    private static float capHeight(FontDescription f) { return f == BODY ? 4.5f : 0.7f * size(f); }
 
     /** Cap tops land this far below the y passed to text(), in canvas units (keeps the layout's spacing). */
-    private static float capOffset(FontDescription f) { return f == BIG ? -6f : f == HEAD ? 1f : 3.5f; }
+    private static float capOffset(FontDescription f) { return f == BIG ? -6f : f == HEAD ? 1f : f == BAR ? 2.8f : 3.5f; }
 
     /** Draws at native size with the origin snapped to a whole pixel. y is the layout line; returns canvas width. */
     static int text(GuiGraphicsExtractor g, Font font, Component c, FontDescription f, float x, float y, int color) {
-        float oy = y + capOffset(f) - capFromOrigin(size(f)) / SIZE;
+        float oy = y + capOffset(f) - capFromOrigin(f) / SIZE;
         drawNative(g, font, x, oy, sink -> sink.text(font, c, 0, 0, color, false));
         return Math.round(font.width(c) / SIZE);
     }
 
     static void seq(GuiGraphicsExtractor g, Font font, FormattedCharSequence c, FontDescription f, float x, float y, int color) {
-        float oy = y + capOffset(f) - capFromOrigin(size(f)) / SIZE;
+        float oy = y + capOffset(f) - capFromOrigin(f) / SIZE;
         drawNative(g, font, x, oy, sink -> sink.text(font, c, 0, 0, color, false));
     }
 
@@ -175,7 +266,7 @@ final class Gfx {
 
     /** y for text() that centres capitals vertically in a box of height h starting at top. */
     static float midY(FontDescription f, float top, float h) {
-        float capH = 0.7f * size(f) / SIZE;
+        float capH = capHeight(f) / SIZE;
         return top + (h - capH) / 2f - capOffset(f);
     }
 

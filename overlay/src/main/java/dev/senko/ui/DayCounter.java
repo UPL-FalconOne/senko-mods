@@ -81,8 +81,8 @@ public final class DayCounter {
 		int[] z = sizes(physPer);
 		var font = Minecraft.getInstance().font;
 		float icon = (9 * z[2] + 2) / physPer;
-		float day = font.width(dayText) * z[0] / physPer;
-		float clock = font.width("00:00") * z[1] / physPer;
+		float day = Draw.bw(dayText) * z[0] / physPer;                 // Tektur (big)
+		float clock = Draw.kw("00:00", z[1]) / physPer;               // Kode Mono (small)
 		widthPhysPer = physPer;
 		widthDayText = dayText;
 		widthTick = SenkoUi.ticks;
@@ -128,8 +128,8 @@ public final class DayCounter {
 		else if (Draw.iconPhase == 2) icon(t.night() ? MOON_MASK : SUN_MASK, iconX, iconTop, m, col);
 		p.popMatrix();
 
-		physText(t.dayText(), kB, dayX, topB, 0xFFFFFF, false, true);
-		physText(t.clock(), kS, clockRight, clockTop, col, true, clockShadow);
+		physText(t.dayText(), kB, dayX, topB, 0xFFFFFF, false, true, true);
+		physText(t.clock(), kS, clockRight, clockTop, col, true, clockShadow, false);
 
 		// full-width day bar with a visible track, so it reads across the whole strip (under the clock too)
 		sbar(PAD, w - PAD, BAR_Y, (int) BAR_H, t.frac(), col, false, 3, 0xE6283048);
@@ -139,26 +139,29 @@ public final class DayCounter {
 	 * Text with the top of its capitals at physical row y; right-aligned at x when right is set. The shadow is a
 	 * crisp 1-screen-pixel dark copy (not vanilla's shadow, which scales with the text and makes big text look bold).
 	 */
-	private static void physText(String s, int k, int x, int y, int rgb, boolean right, boolean shadow) {
+	private static void physText(String s, int k, int x, int y, int rgb, boolean right, boolean shadow, boolean big) {
 		if (Draw.hideContent) return;
 		s = Draw.dec(s);
 		var font = Minecraft.getInstance().font;
 		int G = G();
-		if (right) x -= font.width(s) * k;
+		if (right) x -= big ? Draw.bw(s) * k : Draw.kw(s, k);
+		if (!big) y += Draw.kodeY(k);
+		float sc = big ? k / (float) G : Draw.kodeScale(k, G);
+		var comp = big ? Draw.big(s) : Draw.kode(s);
 		Matrix3x2fStack p = pose();
 		if (shadow) {
 			p.pushMatrix();
 			p.identity();
 			p.translate((x + 1) / (float) G, (y + 1) / (float) G);
-			p.scale(k / (float) G);
-			g.text(font, s, 0, 0, argb(0x000000, 153), false);
+			p.scale(sc);
+			g.text(font, comp, 0, 0, argb(0x000000, 153), false);
 			p.popMatrix();
 		}
 		p.pushMatrix();
 		p.identity();
 		p.translate(x / (float) G, y / (float) G);
-		p.scale(k / (float) G);
-		g.text(font, s, 0, 0, argb(rgb, 255), false);
+		p.scale(sc);
+		g.text(font, comp, 0, 0, argb(rgb, 255), false);
 		p.popMatrix();
 	}
 

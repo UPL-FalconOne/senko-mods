@@ -22,8 +22,7 @@ def chamfer_mask():
 
 def background(rules):
     img = Image.new('RGBA', (W, H))
-    # Senko UI glass: navy (6,8,18) at alpha 204, flat, same as Senko UI's HUD strips
-    ImageDraw.Draw(img).rectangle([0, 0, W, H], fill=(6, 8, 18, 204))
+    # The glass itself is drawn live (Glass.java, the family frosted glass); the texture holds only the dashed rules.
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     for y in rules:                      # dashed 1 px rules, 4 px dash / 3 px gap (blended onto the glass)
@@ -37,8 +36,7 @@ def background(rules):
 def overlay():
     img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    for y in range(S + 2, H, 2 * S):      # Senko UI scanlines: 1 faint white px every other GUI unit
-        d.line([(0, y), (W, y)], fill=(255, 255, 255, 15))
+    # scanlines dropped with the glass rollout (Talon, Dec 14): the overlay is empty and no longer drawn
     img.putalpha(Image.composite(img.getchannel('A'), Image.new('L', (W, H), 0), chamfer_mask()))
     # frame lines + glow are drawn at run time (Edges.java, ported from Senko UI)
     return img
@@ -50,5 +48,4 @@ if __name__ == '__main__':
     background([18, 213]).save(os.path.join(OUT, 'plain_bg.png'), optimize=True)
     background([18]).save(os.path.join(OUT, 'blank_bg.png'), optimize=True)
     background([18, 213]).save(os.path.join(OUT, 'sell_bg.png'), optimize=True)
-    overlay().save(os.path.join(OUT, 'overlay.png'), optimize=True)
     print('wrote', OUT)

@@ -1,12 +1,16 @@
 Senkō UI: Overlay
-Copyright (c) 2026 Talon. All Rights Reserved.
+Copyright (c) 2026 [UPL] Falcon One. All Rights Reserved.
 
 This mod, including its code, textures, icons and logo, may not be copied,
 modified, redistributed, re-uploaded or included in other distributions
 without written permission from the author.
+Builds shared through Patreon are for members only and may not be re-uploaded or shared.
 
 Downloading and using the mod for personal play is allowed.
 
 Bundled third-party fonts keep their own license:
-Zen Dots and Audiowide are licensed under the SIL Open Font License 1.1.
+Tektur (Copyright 2023 The Tektur Project Authors, https://www.github.com/hyvyys/Tektur) and
+Kode Mono (Copyright 2023 The Kode Mono Project Authors, https://github.com/isaozler/kode-mono)
+are licensed under the SIL Open Font License 1.1. The SemiBold Tektur and the pixel Kode Mono
+are modified versions under the same license.
 See the licenses folder inside the jar.

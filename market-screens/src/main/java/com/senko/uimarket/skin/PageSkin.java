@@ -234,7 +234,7 @@ final class PageSkin extends Skin {
         numSlot = -1;
         String self = mc.player == null ? "" : mc.player.getName().getString();
 
-        sys = label(f, SYS);
+        sys = head(f, SYS);
         yen = label(f, Ec.symPrefix());
         balWord = label(f, "BAL");
         hasBal = false;
@@ -317,7 +317,7 @@ final class PageSkin extends Skin {
         if (spec.layout() == Layout.GRID) { rightNav.addAll(actions); actions.clear(); }
 
         // Action buttons, right-aligned above the nav bar (Sell an item, Deliveries, New request, Drop all...)
-        // Talon (Dec 11): hint text and action buttons centred, in a compact band just above the bottom rule
+        // hint text and action buttons centred, in a compact band just above the bottom rule
         twoRows = false;
         // band above the nav rule: [rule] G hint(7) G [buttons(14) G] [nav rule]
         hintRule = spec.hint() == null ? -1 : actions.isEmpty() ? NAV_RULE - G - 7 - G : NAV_RULE - G - 14 - G - 7 - G;
@@ -335,7 +335,7 @@ final class PageSkin extends Skin {
             if (twoRows) {
                 if (spec.layout() == Layout.TABLE) listBottom = actY - 14 - G - G;
                 // Too many for one row (Autosell's 5 "Add item" slots): "How this works" right-aligned on the top row,
-                // the rest left-aligned and wrapping onto a second row (Talon, Dec 11)
+                // the rest left-aligned and wrapping onto a second row (Dec 11)
                 int help = -1;
                 for (int n = 0; n < actions.size(); n++) if (stack(actions.get(n)).is(Items.BOOK) || upper(stack(actions.get(n)).getHoverName()).startsWith("HOW ")) help = n;
                 int top = actY - 14 - G, rowRight = W - PAD;

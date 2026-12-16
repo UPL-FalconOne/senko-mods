@@ -41,7 +41,7 @@ final class SellSkin extends Skin {
         Font f = mc.font;
         list.clear();
         buttons.clear();
-        sys = label(f, SYS);
+        sys = head(f, SYS);
         path = label(f, "> SELL ITEMS // DROP ITEMS IN");
         yen = label(f, Ec.symPrefix());
         balWord = label(f, "BAL");
@@ -84,8 +84,8 @@ final class SellSkin extends Skin {
             if (t.startsWith("Total")) total = Ec.money(t);
         }
         totals = label(f, "ITEMS " + items + " // TOTAL " + Ec.cur(total));
-        // Talon (Dec 11): the two action rows centred, CONFIRM bottom right across from MAIN MENU
-        // Talon (Dec 11): row 1 = Shulker boxes, Add everything, Autosell; row 2 = Sell on close, How this works
+        // the two action rows centred, CONFIRM bottom right across from MAIN MENU
+        // row 1 = Shulker boxes, Add everything, Autosell; row 2 = Sell on close, How this works
         List<int[]> row1 = new ArrayList<>(); List<String> t1 = new ArrayList<>();
         List<int[]> row2 = new ArrayList<>(); List<String> t2 = new ArrayList<>();
         for (int n : new int[] {SHULKER, FILL}) { row1.add(new int[] {NAV + n}); t1.add("[ " + upper(stack(NAV + n).getHoverName()) + " ]"); }

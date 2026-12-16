@@ -1,7 +1,0 @@
-{
-    "providers": [
-        { "type": "ttf", "file": "senkouimarket:plexmono_sb.ttf", "size": 4.5, "oversample": 2.0, "shift": [0.0, -1.5] },
-        { "type": "ttf", "file": "senkouimarket:plexjp_ryo_b.ttf", "size": 4.5, "oversample": 2.0, "shift": [0.0, -1.5] },
-        { "type": "reference", "id": "minecraft:default" }
-    ]
-}

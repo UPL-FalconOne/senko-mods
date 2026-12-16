@@ -223,7 +223,7 @@ public final class Durability {
 		float w = width(), h = height();
 		// circuit traces stop short of the value column so the numbers stay readable
 		Draw.traceMaxX = w - X - 44 - (exact() ? EXACT_EXTRA : 0) - 8;
-		try { strip(0, w, 0, h, CY, MG, 0, 2, 204); } finally { Draw.traceMaxX = Float.NaN; }
+		try { strip(0, w, 0, h, CY, MG, 0, 2, GLASS_A); } finally { Draw.traceMaxX = Float.NaN; }
 		if (Draw.hideContent) return;
 		int n = rows.size();
 		int first = 6 - n;                       // shrunken panels keep the bottom rows' spacing, bottom-aligned

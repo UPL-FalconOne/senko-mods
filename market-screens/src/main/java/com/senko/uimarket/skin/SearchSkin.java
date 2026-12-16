@@ -28,7 +28,7 @@ final class SearchSkin extends Skin {
     @Override
     protected void rebuild(Minecraft mc, Component title) {
         Font f = mc.font;
-        sys = label(f, SYS);
+        sys = head(f, SYS);
         path = label(f, "> " + upper(title));
         String placeholder = upper(stack(RESULT).getHoverName());
         String hint = "";
