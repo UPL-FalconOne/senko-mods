@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:wheat"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Greenline Badge",
+    "description": [
+      "You signed on with Greenline. The guild ranks you by your path level.",
+      "Ticks off on its own if Greenline is your path."
+    ],
+    "groups": {
+      "Greenline Guild": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a1_registrar"
+  ],
+  "tasks": {
+    "adv_signed_greenline": {
+      "type": "theseus:advancement",
+      "title": "Be on the Greenline path",
+      "advancement": "senko_quests:signed/greenline"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "Reward",
+      "command": "function senko_quests:reward/gl_signed"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": true
+  },
+  "senko": {
+    "difficulty": "trivial"
+  }
+}

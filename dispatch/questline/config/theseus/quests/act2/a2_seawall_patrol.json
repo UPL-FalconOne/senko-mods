@@ -1,0 +1,69 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:bow"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Seawall Patrol",
+    "description": [
+      "The Captain needs the seawall cleared. Thin out what crawls up from the dark.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          350,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_last_watch_kit"
+  ],
+  "tasks": {
+    "talk_captain": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Last Watch Captain",
+      "advancement": "senko_quests:talk/a2_seawall_patrol"
+    },
+    "kill_zombie": {
+      "type": "theseus:kill_entity",
+      "title": "Kill 15 zombies",
+      "entity": "minecraft:zombie",
+      "amount": 15
+    },
+    "kill_skeleton": {
+      "type": "theseus:kill_entity",
+      "title": "Kill 15 skeletons",
+      "entity": "minecraft:skeleton",
+      "amount": 15
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "400 Ryō",
+      "command": "function senko_quests:reward/a2_seawall_patrol"
+    },
+    "item0": {
+      "type": "theseus:item",
+      "title": "16 arrows",
+      "item": {
+        "id": "minecraft:arrow",
+        "count": 16
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair",
+    "giver": "Captain Kuroda · The Last Watch"
+  }
+}

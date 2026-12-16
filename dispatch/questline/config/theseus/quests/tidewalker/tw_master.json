@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Tidewalker Master",
+    "description": [
+      "Reach Tidewalker level 65, then hand the guild 1 heart of the sea.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Tidewalker Guild": {
+        "position": [
+          280,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "tw_expert"
+  ],
+  "tasks": {
+    "adv_tidewalker_master": {
+      "type": "theseus:advancement",
+      "title": "Reach Tidewalker level 65",
+      "advancement": "senko_quests:tidewalker/master"
+    },
+    "turnin_heart_of_the_sea": {
+      "type": "theseus:item",
+      "title": "Hand in 1 heart of the sea",
+      "item": "minecraft:heart_of_the_sea",
+      "amount": 1,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:heart_of_the_sea"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "10,000 Ryō",
+      "command": "function senko_quests:reward/tw_master"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

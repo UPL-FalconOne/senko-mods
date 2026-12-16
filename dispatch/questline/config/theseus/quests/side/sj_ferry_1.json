@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:oak_boat"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Harbor Run",
+    "description": [
+      "Ferry Lines, part 1 of 3.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          0,
+          180
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_outer_wards"
+  ],
+  "tasks": {
+    "talk_dockmaster": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Dockmaster",
+      "advancement": "senko_quests:talk/sj_ferry_1"
+    },
+    "stat_boat_one_cm": {
+      "type": "theseus:stat",
+      "title": "Travel 5 km by boat",
+      "stat": "minecraft:boat_one_cm",
+      "target": 500000
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/sj_ferry_1"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Dockmaster Hamada · Pier Nine",
+    "difficulty": "easy"
+  }
+}

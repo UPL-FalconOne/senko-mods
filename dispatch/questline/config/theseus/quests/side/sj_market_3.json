@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:bell"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Market Fixture",
+    "description": [
+      "Salt Market Regular, part 3 of 3."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          140,
+          60
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_market_2"
+  ],
+  "tasks": {
+    "stat_traded_with_villager": {
+      "type": "theseus:stat",
+      "title": "Trade 150 times",
+      "stat": "minecraft:traded_with_villager",
+      "target": 150
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,000 Ryō",
+      "command": "function senko_quests:reward/sj_market_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Broker Shiomi · Salt Market",
+    "difficulty": "fair"
+  }
+}

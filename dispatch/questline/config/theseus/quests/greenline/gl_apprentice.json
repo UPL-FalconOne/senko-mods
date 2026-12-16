@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:wheat"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Greenline Apprentice",
+    "description": [
+      "Reach Greenline level 10, then hand the guild 64 wheat.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Greenline Guild": {
+        "position": [
+          70,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "gl_signed"
+  ],
+  "tasks": {
+    "adv_greenline_apprentice": {
+      "type": "theseus:advancement",
+      "title": "Reach Greenline level 10",
+      "advancement": "senko_quests:greenline/apprentice"
+    },
+    "turnin_wheat": {
+      "type": "theseus:item",
+      "title": "Hand in 64 wheat",
+      "item": "minecraft:wheat",
+      "amount": 64,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:wheat"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/gl_apprentice"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "easy"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:prismarine"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Sunken Monument",
+    "description": [
+      "The Drowned Line, part 1 of 4.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          0,
+          120
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_outer_wards"
+  ],
+  "tasks": {
+    "talk_dockmaster": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Dockmaster",
+      "advancement": "senko_quests:talk/hc_drowned_1"
+    },
+    "find_monument": {
+      "type": "theseus:structure",
+      "title": "Find a monument",
+      "structures": "minecraft:monument"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,000 Ryō",
+      "command": "function senko_quests:reward/hc_drowned_1"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Dockmaster Hamada · Pier Nine",
+    "difficulty": "hard"
+  }
+}

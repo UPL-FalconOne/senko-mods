@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:blaze_powder"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Burnout",
+    "description": [
+      "Ghosts of the Old Net, part 3 of 4."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          140,
+          180
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_ghosts_2"
+  ],
+  "tasks": {
+    "kill_blaze": {
+      "type": "theseus:kill_entity",
+      "title": "Kill 25 blazes",
+      "entity": "minecraft:blaze",
+      "amount": 25
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "3,000 Ryō",
+      "command": "function senko_quests:reward/hc_ghosts_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Archivist Fumi · Sealed Archive",
+    "difficulty": "deadly"
+  }
+}

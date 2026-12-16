@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:ender_pearl"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/octagons.png",
+    "title": "Beyond the Gate",
+    "description": [
+      "Take a gateway to the outer islands."
+    ],
+    "groups": {
+      "Act 4: Lights Out": {
+        "position": [
+          140,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a4_kill_the_signal"
+  ],
+  "tasks": {
+    "adv_end_enter_end_gateway": {
+      "type": "theseus:advancement",
+      "title": "Advancement: end/enter end gateway",
+      "advancement": "minecraft:end/enter_end_gateway"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,500 Ryō",
+      "command": "function senko_quests:reward/a4_beyond_the_gate"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

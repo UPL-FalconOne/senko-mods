@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:dragon_head"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/octagons.png",
+    "title": "Kill the Signal",
+    "description": [
+      "The dragon is the source. Bring it down."
+    ],
+    "groups": {
+      "Act 4: Lights Out": {
+        "position": [
+          70,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a4_portal_room"
+  ],
+  "tasks": {
+    "adv_end_kill_dragon": {
+      "type": "theseus:advancement",
+      "title": "Advancement: end/kill dragon",
+      "advancement": "minecraft:end/kill_dragon"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "5,000 Ryō",
+      "command": "function senko_quests:reward/a4_kill_the_signal"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

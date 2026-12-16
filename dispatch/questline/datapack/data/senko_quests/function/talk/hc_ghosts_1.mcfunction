@@ -1,0 +1,3 @@
+advancement revoke @s only senko_quests:talk/hc_ghosts_1
+advancement grant @s only senko_quests:talk/hc_ghosts_1
+scoreboard players reset @s senko.talk

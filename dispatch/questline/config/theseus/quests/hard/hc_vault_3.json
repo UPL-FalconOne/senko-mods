@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:heavy_core"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Heavy Core",
+    "description": [
+      "The Sealed Vault, part 3 of 4."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          140,
+          240
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_vault_2"
+  ],
+  "tasks": {
+    "hold_heavy_core": {
+      "type": "theseus:item",
+      "title": "Have 1 heavy core",
+      "item": "minecraft:heavy_core",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:heavy_core"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "4,000 Ryō",
+      "command": "function senko_quests:reward/hc_vault_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Archivist Fumi · Sealed Archive",
+    "difficulty": "deadly"
+  }
+}

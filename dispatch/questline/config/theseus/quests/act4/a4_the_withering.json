@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:nether_star"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/octagons.png",
+    "title": "The Withering",
+    "description": [
+      "Summon the Wither and kill it."
+    ],
+    "groups": {
+      "Act 4: Lights Out": {
+        "position": [
+          70,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a4_three_skulls"
+  ],
+  "tasks": {
+    "kill_wither": {
+      "type": "theseus:kill_entity",
+      "title": "Kill the Wither",
+      "entity": "minecraft:wither",
+      "amount": 1
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "5,000 Ryō",
+      "command": "function senko_quests:reward/a4_the_withering"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

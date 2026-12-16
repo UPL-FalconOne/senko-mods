@@ -1,0 +1,12 @@
+Senkō Paths
+Copyright (c) 2026 [UPL] Falcon One. All Rights Reserved.
+
+This datapack, including its functions, talent trees, text and logo, may not be
+copied, modified, redistributed, re-uploaded or included in other distributions
+without written permission from the author.
+
+You may use it on your own world or server, and include it in a modpack only
+through its official download page.
+
+Builds shared through Patreon are for members only and may not be re-uploaded
+or shared.

@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:ender_eye"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Eyes of the Old Net",
+    "description": [
+      "The ghosts look back. Craft twelve eyes of ender."
+    ],
+    "groups": {
+      "Act 3: Ghosts of the Old Net": {
+        "position": [
+          70,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a3_netherite_contract"
+  ],
+  "tasks": {
+    "hold_ender_eye": {
+      "type": "theseus:item",
+      "title": "Have 12 eyes of ender",
+      "item": "minecraft:ender_eye",
+      "amount": 12,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:ender_eye"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,000 Ryō",
+      "command": "function senko_quests:reward/a3_eyes"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

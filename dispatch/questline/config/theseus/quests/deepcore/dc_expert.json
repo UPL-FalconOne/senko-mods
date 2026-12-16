@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:diamond"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Deepcore Expert",
+    "subtitle": "Level 51",
+    "description": [
+      "Reach Deepcore level 51, where your Black Protocol opens, then hand in diamonds for the drill heads.",
+      "The items are taken when you submit them. Pays 2,500 Ryō."
+    ],
+    "groups": {
+      "Deepcore Guild": {
+        "position": [
+          210,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "dc_journeyman"
+  ],
+  "tasks": {
+    "level": {
+      "type": "theseus:advancement",
+      "title": "Reach Deepcore level 51",
+      "advancement": "senko_quests:deepcore/expert"
+    },
+    "turn_in": {
+      "type": "theseus:item",
+      "title": "Hand in 8 diamonds",
+      "item": "minecraft:diamond",
+      "amount": 8,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:diamond"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "Rank pay: 2,500 Ryō",
+      "command": "function senko_quests:reward/dc_expert"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

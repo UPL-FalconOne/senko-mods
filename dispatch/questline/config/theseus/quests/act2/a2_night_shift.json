@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:iron_ingot"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Night Shift",
+    "description": [
+      "The lifts need steel. Hand the Zaibatsu thirty-two iron ingots."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          210,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_pier_nine"
+  ],
+  "tasks": {
+    "turnin_iron_ingot": {
+      "type": "theseus:item",
+      "title": "Hand in 32 iron ingots",
+      "item": "minecraft:iron_ingot",
+      "amount": 32,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:iron_ingot"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "400 Ryō",
+      "command": "function senko_quests:reward/a2_night_shift"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair"
+  }
+}

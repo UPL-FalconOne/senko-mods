@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:iron_sword"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Ronin Badge",
+    "description": [
+      "You signed on with Ronin. The guild ranks you by your path level.",
+      "Ticks off on its own if Ronin is your path."
+    ],
+    "groups": {
+      "Ronin Guild": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a1_registrar"
+  ],
+  "tasks": {
+    "adv_signed_ronin": {
+      "type": "theseus:advancement",
+      "title": "Be on the Ronin path",
+      "advancement": "senko_quests:signed/ronin"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "Reward",
+      "command": "function senko_quests:reward/ro_signed"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": true
+  },
+  "senko": {
+    "difficulty": "trivial"
+  }
+}

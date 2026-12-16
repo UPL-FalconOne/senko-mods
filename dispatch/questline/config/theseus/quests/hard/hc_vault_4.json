@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:mace"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Vault Breaker",
+    "description": [
+      "The Sealed Vault, part 4 of 4.",
+      "Final reward: Blackout District Hatchet (Epic)."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          210,
+          240
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_vault_3"
+  ],
+  "tasks": {
+    "hold_mace": {
+      "type": "theseus:item",
+      "title": "Have 1 mace",
+      "item": "minecraft:mace",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:mace"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "5,000 Ryō",
+      "command": "function senko_quests:reward/hc_vault_4"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Archivist Fumi · Sealed Archive",
+    "difficulty": "deadly"
+  }
+}

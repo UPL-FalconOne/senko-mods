@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:wheat"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Litters",
+    "description": [
+      "Harbor Strays, part 2 of 4."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          70,
+          300
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_strays_1"
+  ],
+  "tasks": {
+    "stat_animals_bred": {
+      "type": "theseus:stat",
+      "title": "Breed 10 animals",
+      "stat": "minecraft:animals_bred",
+      "target": 10
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/sj_strays_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Midori of the Rooftops · Rooftop Gardens",
+    "difficulty": "easy"
+  }
+}

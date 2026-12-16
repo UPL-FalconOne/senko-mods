@@ -1,0 +1,73 @@
+{
+  "player": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "hotbar": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "target": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "durability": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "locator": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "itemName": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "day": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "info": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "lookAt": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "chat": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "minimap": {
+    "dx": 0.0,
+    "dy": 0.0,
+    "scale": 1.0
+  },
+  "minimapInset": -27.0,
+  "chatW": 0,
+  "chatH": 90,
+  "lookAtFree": false,
+  "durabilityAutoHide": "ALWAYS",
+  "durabilityValue": "EXACT",
+  "hotbarAnimation": "BOUNCY",
+  "swapRow": 3,
+  "setBLive": true,
+  "editGrid": false,
+  "editSnap": true,
+  "gridSize": 20,
+  "bootAnimation": "FULL",
+  "bootReplay": false,
+  "bootSkipAnyKey": false,
+  "bootBeeps": true
+}

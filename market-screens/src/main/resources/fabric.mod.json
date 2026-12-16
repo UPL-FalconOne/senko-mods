@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "senkouimarket",
   "version": "${version}",
-  "name": "Senkō UI: Market Screens (EN)",
+  "name": "Senkō UI: Market",
   "description": "Senkō UI's neon terminal look for EconomyCraft's /eco menus. Changes how the menus look, never what they do. Client only. English only for now.",
   "authors": [
-    "UPL_FalconOne"
+    "[UPL] Falcon One"
   ],
   "license": "All-Rights-Reserved",
   "icon": "assets/senkouimarket/icon.png",

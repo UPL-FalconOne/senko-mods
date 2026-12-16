@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:carrot"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Canteen Supply",
+    "description": [
+      "Rooftop Gardens, part 4 of 4."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          210,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_garden_3"
+  ],
+  "tasks": {
+    "turnin_carrot": {
+      "type": "theseus:item",
+      "title": "Hand in 64 carrots",
+      "item": "minecraft:carrot",
+      "amount": 64,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:carrot"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/sj_garden_4"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Midori of the Rooftops · Rooftop Gardens",
+    "difficulty": "easy"
+  }
+}

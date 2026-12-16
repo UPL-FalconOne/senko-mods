@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:ancient_debris"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Debris Assay",
+    "description": [
+      "The Foreman wants the real stuff. Bring four ancient debris.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Act 3: Ghosts of the Old Net": {
+        "position": [
+          350,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a3_bastion_breach"
+  ],
+  "tasks": {
+    "talk_foreman": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Survey Foreman",
+      "advancement": "senko_quests:talk/a3_debris_assay"
+    },
+    "turnin_ancient_debris": {
+      "type": "theseus:item",
+      "title": "Hand in 4 ancient debris",
+      "item": "minecraft:ancient_debris",
+      "amount": 4,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:ancient_debris"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,500 Ryō",
+      "command": "function senko_quests:reward/a3_debris_assay"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard",
+    "giver": "Foreman Ishizaki · Deep Survey"
+  }
+}

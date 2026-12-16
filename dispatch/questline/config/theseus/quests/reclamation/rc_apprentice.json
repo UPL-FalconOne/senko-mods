@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:oak_log"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Reclamation Apprentice",
+    "description": [
+      "Reach Reclamation level 10, then hand the guild 64 logs.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Reclamation Guild": {
+        "position": [
+          70,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "rc_signed"
+  ],
+  "tasks": {
+    "adv_reclamation_apprentice": {
+      "type": "theseus:advancement",
+      "title": "Reach Reclamation level 10",
+      "advancement": "senko_quests:reclamation/apprentice"
+    },
+    "turnin_logs": {
+      "type": "theseus:item",
+      "title": "Hand in 64 logs",
+      "item": "#minecraft:logs",
+      "amount": 64,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:oak_log"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/rc_apprentice"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "easy"
+  }
+}

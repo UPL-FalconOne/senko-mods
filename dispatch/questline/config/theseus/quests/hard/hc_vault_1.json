@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:trial_key"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Trial Doors",
+    "description": [
+      "The Sealed Vault, part 1 of 4.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          0,
+          240
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_outer_wards"
+  ],
+  "tasks": {
+    "talk_archivist": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Archivist",
+      "advancement": "senko_quests:talk/hc_vault_1"
+    },
+    "find_trial_chambers": {
+      "type": "theseus:structure",
+      "title": "Find a trial chambers",
+      "structures": "minecraft:trial_chambers"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,000 Ryō",
+      "command": "function senko_quests:reward/hc_vault_1"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Archivist Fumi · Sealed Archive",
+    "difficulty": "hard"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:sculk_catalyst"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Catalyst",
+    "description": [
+      "Deep Survey Crew, part 3 of 4."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          140,
+          60
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_survey_2"
+  ],
+  "tasks": {
+    "hold_sculk_catalyst": {
+      "type": "theseus:item",
+      "title": "Have 1 sculk catalyst",
+      "item": "minecraft:sculk_catalyst",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:sculk_catalyst"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "3,000 Ryō",
+      "command": "function senko_quests:reward/hc_survey_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Foreman Ishizaki · Deep Survey",
+    "difficulty": "deadly"
+  }
+}

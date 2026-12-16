@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:beacon"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/octagons.png",
+    "title": "Seawall Beacon",
+    "description": [
+      "Build a full beacon pyramid so the bay can see it from the sea."
+    ],
+    "groups": {
+      "Act 4: Lights Out": {
+        "position": [
+          140,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a4_the_withering"
+  ],
+  "tasks": {
+    "adv_nether_create_full_beacon": {
+      "type": "theseus:advancement",
+      "title": "Advancement: nether/create full beacon",
+      "advancement": "minecraft:nether/create_full_beacon"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "5,000 Ryō",
+      "command": "function senko_quests:reward/a4_seawall_beacon"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

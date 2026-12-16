@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:fishing_rod"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Regular Catch",
+    "description": [
+      "Pier Nine Anglers, part 1 of 3.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          0,
+          120
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_pier_nine"
+  ],
+  "tasks": {
+    "talk_dockmaster": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Dockmaster",
+      "advancement": "senko_quests:talk/sj_anglers_1"
+    },
+    "stat_fish_caught": {
+      "type": "theseus:stat",
+      "title": "Catch 50 fish",
+      "stat": "minecraft:fish_caught",
+      "target": 50
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/sj_anglers_1"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Dockmaster Hamada · Pier Nine",
+    "difficulty": "easy"
+  }
+}

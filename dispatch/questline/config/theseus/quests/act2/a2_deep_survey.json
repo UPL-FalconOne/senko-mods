@@ -1,0 +1,72 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:diamond"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Deep Survey",
+    "description": [
+      "The Foreman wants a sample from below the old survey line. Go deeper than Y -40 and bring up diamonds.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          70,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_drowned_tram"
+  ],
+  "tasks": {
+    "talk_foreman": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Survey Foreman",
+      "advancement": "senko_quests:talk/a2_deep_survey"
+    },
+    "below__40": {
+      "type": "theseus:location",
+      "title": "Reach Y -40 or lower",
+      "predicate": {
+        "dimension": "minecraft:overworld",
+        "position": {
+          "y": {
+            "max": -40
+          }
+        }
+      }
+    },
+    "hold_diamond": {
+      "type": "theseus:item",
+      "title": "Have 5 diamonds",
+      "item": "minecraft:diamond",
+      "amount": 5,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:diamond"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/a2_deep_survey"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair",
+    "giver": "Foreman Ishizaki · Deep Survey"
+  }
+}

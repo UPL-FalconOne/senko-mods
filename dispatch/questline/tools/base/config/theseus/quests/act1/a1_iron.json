@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:iron_pickaxe"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Company Steel",
+    "subtitle": "Iron tools",
+    "description": [
+      "Stone won't get you far underground. Smelt some iron and make yourself a real pick."
+    ],
+    "groups": {
+      "Arrival in Senkō Bay": {
+        "position": [
+          140,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a1_shelter"
+  ],
+  "tasks": {
+    "pick": {
+      "type": "theseus:item",
+      "title": "Iron pickaxe",
+      "item": "minecraft:iron_pickaxe",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:iron_pickaxe"
+      }
+    }
+  },
+  "rewards": {
+    "food": {
+      "type": "theseus:item",
+      "title": "Canteen meal",
+      "item": {
+        "id": "minecraft:cooked_beef",
+        "count": 4
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true
+  }
+}

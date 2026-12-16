@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:bell"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Outer Wards",
+    "description": [
+      "The Dockmaster wants to know how far the old districts reach. Walk the outer wards and find where people still live.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a1_registrar"
+  ],
+  "tasks": {
+    "talk_dockmaster": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Dockmaster",
+      "advancement": "senko_quests:talk/a2_outer_wards"
+    },
+    "find_village": {
+      "type": "theseus:structure",
+      "title": "Find a village",
+      "structures": "#minecraft:village"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "250 Ryō",
+      "command": "function senko_quests:reward/a2_outer_wards"
+    },
+    "item0": {
+      "type": "theseus:item",
+      "title": "8 breads",
+      "item": {
+        "id": "minecraft:bread",
+        "count": 8
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair",
+    "giver": "Dockmaster Hamada · Pier Nine"
+  }
+}

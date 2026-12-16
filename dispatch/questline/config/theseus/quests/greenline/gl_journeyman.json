@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:baked_potato"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Greenline Journeyman",
+    "description": [
+      "Reach Greenline level 30, then hand the guild 32 baked potatoes.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Greenline Guild": {
+        "position": [
+          140,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "gl_apprentice"
+  ],
+  "tasks": {
+    "adv_greenline_journeyman": {
+      "type": "theseus:advancement",
+      "title": "Reach Greenline level 30",
+      "advancement": "senko_quests:greenline/journeyman"
+    },
+    "turnin_baked_potato": {
+      "type": "theseus:item",
+      "title": "Hand in 32 baked potatoes",
+      "item": "minecraft:baked_potato",
+      "amount": 32,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:baked_potato"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,500 Ryō",
+      "command": "function senko_quests:reward/gl_journeyman"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair"
+  }
+}

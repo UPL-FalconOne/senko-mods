@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:golden_carrot"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Greenline Expert",
+    "description": [
+      "Reach Greenline level 51, then hand the guild 16 golden carrots.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Greenline Guild": {
+        "position": [
+          210,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "gl_journeyman"
+  ],
+  "tasks": {
+    "adv_greenline_expert": {
+      "type": "theseus:advancement",
+      "title": "Reach Greenline level 51",
+      "advancement": "senko_quests:greenline/expert"
+    },
+    "turnin_golden_carrot": {
+      "type": "theseus:item",
+      "title": "Hand in 16 golden carrots",
+      "item": "minecraft:golden_carrot",
+      "amount": 16,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:golden_carrot"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,500 Ryō",
+      "command": "function senko_quests:reward/gl_expert"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

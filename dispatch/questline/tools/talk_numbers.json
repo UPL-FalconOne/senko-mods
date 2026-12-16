@@ -1,0 +1,22 @@
+{
+ "a2_outer_wards": 11,
+ "a2_trade_papers": 21,
+ "a2_seawall_patrol": 31,
+ "a2_deep_survey": 41,
+ "a3_through_the_grid": 51,
+ "a3_debris_assay": 42,
+ "a4_portal_room": 71,
+ "a4_restore_the_grid": 72,
+ "sj_garden_1": 61,
+ "sj_market_1": 22,
+ "sj_anglers_1": 12,
+ "sj_ferry_1": 13,
+ "sj_lanterns_1": 73,
+ "sj_strays_1": 62,
+ "hc_watch_1": 32,
+ "hc_survey_1": 43,
+ "hc_drowned_1": 14,
+ "hc_ghosts_1": 52,
+ "hc_vault_1": 53,
+ "hc_ironclad_1": 33
+}
