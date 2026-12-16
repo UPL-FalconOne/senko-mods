@@ -39,7 +39,7 @@ import static dev.senko.ui.Draw.*;
  */
 public final class LookAt {
 	static final float H = 28, PAD = 10, ROW_CY = 14;
-	static final int GREEN = rgb(120, 230, 150), RED = rgb(255, 50, 60), BG_A = 128;   // 50% (Talon, Dec 14)
+	static final int GREEN = rgb(120, 230, 150), RED = rgb(255, 50, 60), BG_A = 128;   // 50% (Dec 14)
 	static final long FADE_MS = 150;
 
 	static final String[] CHECK = {"......X", ".....X.", "X...X..", ".X.X...", "..X...."};

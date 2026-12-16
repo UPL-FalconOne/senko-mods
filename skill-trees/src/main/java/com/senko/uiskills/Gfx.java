@@ -26,7 +26,7 @@ final class Gfx {
     static FontDescription font(String name) { return new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouiskills", name)); }
     /** Tektur (bar, head, big; rasterised at final on-screen size) + Kode Mono pixel font (body), as in all Senkō UI mods. */
     static final FontDescription BODY = font("body"), HEAD = font("head"), BIG = font("big"), BAR = font("bar");
-    // Tektur sizes (Talon, Dec 16: Tektur for headers, Kode Mono pixel font for small text)
+    // Tektur sizes (Dec 16: Tektur for headers, Kode Mono pixel font for small text)
     private static final float S_HEAD = 9f, S_BIG = 16.5f, S_BAR = 8f;
     /** The canvas is drawn at this scale; font sizes above are the final sizes. */
     static final float SIZE = 0.75f;
@@ -111,7 +111,7 @@ final class Gfx {
     }
 
     /**
-     * Frosted glass (same as Senko UI: Dispatch; Talon, Dec 14 rollout: no scanlines, darker, "a true glass pane"): navy at 90% over the blurred world,
+     * Frosted glass (same as Senko UI: Dispatch; Dec 14 rollout: no scanlines, darker, "a true glass pane"): navy at 90% over the blurred world,
      * cut top-right and bottom-left corners, a soft sheen fading down from the top and a faint inner top highlight.
      */
     /** Vertical gradient in screen pixels (already snapped). */

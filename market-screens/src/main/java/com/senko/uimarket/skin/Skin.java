@@ -38,8 +38,8 @@ public abstract class Skin {
     static final int HOVER = 0x242EE6E6, TRACK = 0x142EE6E6;
 
     /** Minecraft's built-in Unifont ("Force Unicode Font" font). No font file is shipped. */
-    static final FontDescription UNIFONT = new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouimarket", "body")); // Kode Mono pixel font + Plex JP 両 (Talon, Dec 16)
-    /** Headers (the ZAIBATSU-OS title bar): Tektur (Talon, Dec 16). */
+    static final FontDescription UNIFONT = new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouimarket", "body")); // Kode Mono pixel font + Plex JP 両 (Dec 16)
+    /** Headers (the ZAIBATSU-OS title bar): Tektur (Dec 16). */
     static final FontDescription HEAD = new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouimarket", "head"));
 
     public enum Input { PICKUP, QUICK_MOVE, THROW }
@@ -78,7 +78,7 @@ public abstract class Skin {
         rebuild(mc, title);
     }
 
-    /** Spacing rule (Talon, Dec 11): 6 units between every rule, text line, button row and the panel's bottom edge. */
+    /** Spacing rule (Dec 11): 6 units between every rule, text line, button row and the panel's bottom edge. */
     static final int G = 6, NAV_RULE = 213, NAV_Y = 219;
 
     /** Panel height; screens with little content (confirm, number, search boxes) shrink to fit. */
@@ -138,7 +138,7 @@ public abstract class Skin {
 
     protected final boolean present(int i) { return !Ec.isFiller(stack(i)); }
 
-    /** Text scale (Talon, Dec 11: smaller text at GUI scale 2). Widths in Labels are already scaled. */
+    /** Text scale (Dec 11: smaller text at GUI scale 2). Widths in Labels are already scaled. */
     static final float TS = 1.0f;
     static int tw(Font f, Component c) { return (int) Math.ceil(f.width(c) * TS); }
 

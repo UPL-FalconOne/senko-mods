@@ -14,7 +14,7 @@ public final class Draw {
 			AIR = 0x78C8FF, MNT = 0x78E696, PUR = 0xA335EE, ORG = 0xFF8000, DARK = 0x060812;
 
 	/**
-	 * Senkō UI fonts (Talon, Dec 15): Tektur SemiBold for big text (names, big numbers, headers), Kode Mono (a pixel font
+	 * Senkō UI fonts (Dec 15): Tektur SemiBold for big text (names, big numbers, headers), Kode Mono (a pixel font
 	 * baked at 12 px for GUI scale 2) for small text. Tektur is loaded at size 10 so its capitals are 7 units tall with
 	 * the baseline at 7, like vanilla. Kode Mono's sheet has 2 pixels per font unit, capitals 9 sheet px tall starting 5
 	 * sheet px below the glyph top; it is always drawn at a whole number of screen pixels per sheet pixel so it stays crisp.
@@ -262,7 +262,7 @@ public final class Draw {
 	/**
 	 * Senko glass strip, drawn on whole screen pixels: navy glass with the top-right and bottom-left corners cut at
 	 * 45 deg, a glowing top line in topCol (-1 = none) and a glowing bottom line in botCol. The fill is the frosted glass shared with
-	 * Dispatch (see {@link #glass}). seed is unused since circuit traces were dropped (Talon, Dec 14).
+	 * Dispatch (see {@link #glass}). seed is unused since circuit traces were dropped (Dec 14).
 	 */
 	public static void strip(float x0, float x1, float top, float bot, int topCol, int botCol, float pulse, int seed, int fillA) {
 		if (pulse > 0) {

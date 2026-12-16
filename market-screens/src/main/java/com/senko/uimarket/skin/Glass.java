@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.joml.Vector2f;
 
 /**
- * Frosted glass, the same recipe as Senko UI: Dispatch (Talon, Dec 14: one glass for the whole family): dark navy at 90%,
+ * Frosted glass, the same recipe as Senko UI: Dispatch (Dec 14: one glass for the whole family): dark navy at 90%,
  * a soft diagonal sheen from the top-left, a faint reflection band, an inner shadow fading in from every edge and a 1px
  * highlight under the top edge. No scanlines. Drawn on whole screen pixels in the current pose.
  * Screens blur the world behind them (see the background mixins); the HUD sidebar cannot.

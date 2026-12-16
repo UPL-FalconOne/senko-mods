@@ -18,7 +18,7 @@ public abstract class ChestBackgroundMixin {
     private void senko$background(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         ContainerScreen self = (ContainerScreen) (Object) this;
         if (SkinManager.active(self) == null) return;
-        // frosted glass needs the blurred world behind it, like Senko UI: Dispatch (Talon, Dec 14)
+        // frosted glass needs the blurred world behind it, like Senko UI: Dispatch (Dec 14)
         if (net.minecraft.client.Minecraft.getInstance().level != null) ((ScreenBlurInvoker) self).senko$blur(g);
         g.fill(0, 0, self.width, self.height, 0x50020308);
         ci.cancel();

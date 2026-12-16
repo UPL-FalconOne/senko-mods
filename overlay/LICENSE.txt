@@ -1,9 +1,10 @@
 Senkō UI: Overlay
-Copyright (c) 2026 Talon. All Rights Reserved.
+Copyright (c) 2026 [UPL] Falcon One. All Rights Reserved.
 
 This mod, including its code, textures, icons and logo, may not be copied,
 modified, redistributed, re-uploaded or included in other distributions
 without written permission from the author.
+Builds shared through Patreon are for members only and may not be re-uploaded or shared.
 
 Downloading and using the mod for personal play is allowed.
 

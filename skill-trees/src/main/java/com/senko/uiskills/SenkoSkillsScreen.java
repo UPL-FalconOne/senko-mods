@@ -30,7 +30,7 @@ import java.util.*;
 import static com.senko.uiskills.Gfx.*;
 
 /**
- * Design B "Dossier" (Talon, Dec 13): spec rail on the left, one spec's talents as cards in the middle,
+ * Design B "Dossier" (Dec 13): spec rail on the left, one spec's talents as cards in the middle,
  * details of the hovered talent on the right. Laid out on a 960x540 canvas (GUI scale 2 at 1080p) and scaled to fit.
  * Click a card to learn its next rank, the same click Pufferfish's own screen sends.
  */
@@ -38,7 +38,7 @@ public final class SenkoSkillsScreen extends Screen {
     private static final int CW = 960, CH = 540;
     private static final int PX = 24, PY = 12, PW = 912, PH = 516;
     private static final int CARD_W = 150, CARD_H = 28;
-    /** Talon, Dec 13: 75% of full-screen size. */
+    /** Dec 13: 75% of full-screen size. */
     private static final float SIZE = Gfx.SIZE;
     private static final int ROOT_X = 36, ROOT_Y = 120, ROOT_W = 170, SPEC_Y = 158;
     private static final String[] SPEC_KEY = {"L", "C", "R"};
@@ -51,9 +51,9 @@ public final class SenkoSkillsScreen extends Screen {
             "greenline", new String[]{"COOK", "GROWER", "RANCHER", "FOOD", "CROPS", "ANIMALS"},
             "reclamation", new String[]{"RIGGER", "TIMBER", "SALVAGER", "BUILDING AT HEIGHT", "LUMBER", "REPAIR / RECYCLE"});
 
-    /** The mod's real version, shown in the title (Talon, Dec 13: "PATHS.SYS-0.1.4"). */
+    /** The mod's real version, shown in the title (Dec 13: "PATHS.SYS-0.1.4"). */
     private static final String VERSION = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("senkouiskills")
-            .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
+            .map(c -> c.getMetadata().getVersion().getFriendlyString().replaceFirst("\\+.*$", "")).orElse("?");
     private static final String MC_VERSION = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("minecraft")
             .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
 
@@ -183,7 +183,7 @@ public final class SenkoSkillsScreen extends Screen {
     // ------------------------------------------------------------------ header / footer
 
     private void drawHeader(GuiGraphicsExtractor g, Font font, ClientCategoryData cat, Tree tree) {
-        // Unified Senkō UI title bar (Talon, Dec 13): ZAIBATSU-OS // PATHS.SYS-<mod version>+<MC version>
+        // Unified Senkō UI title bar (Dec 13): ZAIBATSU-OS // PATHS.SYS-<mod version>+<MC version>
         float tx = 40;
         tx += text(g, font, "ZAIBATSU-OS ", BAR, tx, 27, GRAY);
         tx += text(g, font, "// ", BAR, tx, 27, 0xFF3D5A60);
@@ -418,7 +418,7 @@ public final class SenkoSkillsScreen extends Screen {
         hits.add(new Hit(x, y, CARD_W, CARD_H, () -> learn(tree, cat, t), t));
     }
 
-    /** Pulsing cyan glow around a talent you can learn right now (Talon, Dec 13). */
+    /** Pulsing cyan glow around a talent you can learn right now (Dec 13). */
     private static void glow(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         double p = 0.6 + 0.4 * Math.sin(System.currentTimeMillis() / 320.0);
         glowBox(g, x, y, w, h, CYAN, p);

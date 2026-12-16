@@ -23,8 +23,8 @@ public final class Sidebar {
     private Sidebar() {}
 
     private static final int MAX_ROWS = 10, ROW_H = 9, PAD = 4, CUT = 3;
-    // 3/4 size (Talon, Dec 11): its own Plex font at 5.25 (drawn natively, no scaling blur)
-    // the "BANK OF SENKŌ BAY" stamp: pink, 3/4 of the row text (Talon, Dec 11)
+    // 3/4 size (Dec 11): its own Plex font at 5.25 (drawn natively, no scaling blur)
+    // the "BANK OF SENKŌ BAY" stamp: pink, 3/4 of the row text (Dec 11)
     private static final net.minecraft.network.chat.FontDescription TINY =
             new net.minecraft.network.chat.FontDescription.Resource(net.minecraft.resources.Identifier.fromNamespaceAndPath("senkouimarket", "tiny"));
     private static final int TITLE_H = 7;
@@ -54,7 +54,7 @@ public final class Sidebar {
         List<PlayerScoreEntry> entries = board.listPlayerScores(o).stream().filter(e -> !e.isHidden()).sorted(ORDER).limit(MAX_ROWS).toList();
         String self = mc.player == null ? "" : mc.player.getScoreboardName();
 
-        // Talon (Dec 11): fixed two-line header instead of the objective title
+        // fixed two-line header instead of the objective title
         Component title = Component.literal("BANK OF SENKŌ BAY").withStyle(st -> st.withFont(TINY)), sub = kode("CURRENT BALANCE");
         int n = entries.size();
         Component[] rank = new Component[n], name = new Component[n], value = new Component[n];
@@ -76,7 +76,7 @@ public final class Sidebar {
         int x1 = g.guiWidth() - 3, x0 = x1 - w;
         int y0 = g.guiHeight() / 2 - h / 2;
         // Docked under Senko UI's Xaero minimap frame when there is one: same left/right edges, 2 units below
-        float[] dock = null;   // Talon (Dec 11): docking under the minimap looked off; back on the right edge (MinimapDock kept for later)
+        float[] dock = null;   // docking under the minimap looked off; back on the right edge (MinimapDock kept for later)
         if (dock != null) {
             int fx0 = Math.round(dock[0]), fx1 = Math.round(dock[2]);
             x1 = fx1;
@@ -88,7 +88,7 @@ public final class Sidebar {
 
         // glass with cut top-right and bottom-left corners
         Glass.draw(g, x0, y0, x1, y1, CUT, true);
-        // no scanlines on the sidebar: it sits over the bright world all the time (Talon picked F)
+        // no scanlines on the sidebar: it sits over the bright world all the time (option F)
         g.pose().pushMatrix();
         g.pose().scale(0.5f, 0.5f);
         // dashed rule under the title
