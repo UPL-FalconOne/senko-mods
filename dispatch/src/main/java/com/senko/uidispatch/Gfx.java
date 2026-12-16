@@ -24,9 +24,10 @@ final class Gfx {
             DARKNUM = 0xFF2C3D42, VIOLET = 0xFFB04DFF, GOLD = 0xFFFFD100, EPIC = 0xFFA335EE, DIM = 0xFF33464C, LIGHT = 0xFFB9CDD2;
 
     static FontDescription font(String name) { return new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouidispatch", name)); }
-    /** IBM Plex Mono Medium (Market Extensions' font), three sizes, rasterised at their final on-screen size. */
-    static final FontDescription BODY = font("body"), HEAD = font("head"), BIG = font("big");
-    private static final float S_BODY = 7f, S_HEAD = 9f, S_BIG = 16.5f;
+    /** Tektur (bar, head, big; rasterised at final on-screen size) + Kode Mono pixel font (body), as in all Senkō UI mods. */
+    static final FontDescription BODY = font("body"), HEAD = font("head"), BIG = font("big"), BAR = font("bar");
+    // Tektur sizes (Talon, Dec 16: Tektur for headers, Kode Mono pixel font for small text)
+    private static final float S_HEAD = 9f, S_BIG = 16.5f, S_BAR = 8f;
     /** The canvas is drawn at this scale; font sizes above are the final sizes. */
     static final float SIZE = 0.75f;
 
@@ -213,7 +214,7 @@ final class Gfx {
 
     // ------------------------------------------------------------------ pixel icons
     // Drawn from small bitmaps on whole screen pixels, so every copy is the same size and sits on the text's centre
-    // line (Plex Mono has none of these glyphs; Minecraft's fallback font drew them chunky and uneven).
+    // line (the Senkō fonts have none of these glyphs; Minecraft's fallback font drew them chunky and uneven).
 
     static final String[] STAR = {
             "....#....",
@@ -251,7 +252,7 @@ final class Gfx {
     /** Draws a bitmap with its left edge at x and its middle on the BODY text line at y. Returns its width in canvas units. */
     static float mark(GuiGraphicsExtractor g, String[] mask, float x, float y, int color) {
         int c = cell(g);
-        float mid = y + capOffset(BODY) + 0.35f * S_BODY / SIZE;
+        float mid = y + capOffset(BODY) + capHeight(BODY) / 2f / SIZE;
         Vector2f p = px(g, x, mid);
         int h = mask.length * c, w = mask[0].length() * c;
         int X0 = (int) p.x, Y0 = (int) p.y - h / 2;
@@ -269,26 +270,28 @@ final class Gfx {
 
     // ------------------------------------------------------------------ text
 
-    private static float size(FontDescription f) { return f == BIG ? S_BIG : f == HEAD ? S_HEAD : S_BODY; }
+    private static float size(FontDescription f) { return f == BIG ? S_BIG : f == HEAD ? S_HEAD : S_BAR; }
 
     /**
-     * Where the capitals start below the text origin, in final GUI units (TTF baseline sits 7 units down; Plex capitals
-     * are 0.7 em tall).
+     * Where the capitals start below the text origin, in final GUI units. Tektur: TTF baseline sits 7 units down and
+     * capitals are 0.7 em tall. Kode Mono (bitmap, 9 units tall): capitals start 2.5 units down and are 4.5 tall.
      */
-    private static float capFromOrigin(float size) { return 7f - 0.7f * size; }
+    private static float capFromOrigin(FontDescription f) { return f == BODY ? 2.5f : 7f - 0.7f * size(f); }
+
+    private static float capHeight(FontDescription f) { return f == BODY ? 4.5f : 0.7f * size(f); }
 
     /** Cap tops land this far below the y passed to text(), in canvas units (keeps the layout's spacing). */
-    private static float capOffset(FontDescription f) { return f == BIG ? -6f : f == HEAD ? 1f : 3.5f; }
+    private static float capOffset(FontDescription f) { return f == BIG ? -6f : f == HEAD ? 1f : f == BAR ? 2.8f : 3.5f; }
 
     /** Draws at native size with the origin snapped to a whole pixel. y is the layout line; returns canvas width. */
     static int text(GuiGraphicsExtractor g, Font font, Component c, FontDescription f, float x, float y, int color) {
-        float oy = y + capOffset(f) - capFromOrigin(size(f)) / SIZE;
+        float oy = y + capOffset(f) - capFromOrigin(f) / SIZE;
         drawNative(g, font, x, oy, sink -> sink.text(font, c, 0, 0, color, false));
         return Math.round(font.width(c) / SIZE);
     }
 
     static void seq(GuiGraphicsExtractor g, Font font, FormattedCharSequence c, FontDescription f, float x, float y, int color) {
-        float oy = y + capOffset(f) - capFromOrigin(size(f)) / SIZE;
+        float oy = y + capOffset(f) - capFromOrigin(f) / SIZE;
         drawNative(g, font, x, oy, sink -> sink.text(font, c, 0, 0, color, false));
     }
 
@@ -321,7 +324,7 @@ final class Gfx {
 
     /** y for text() that centres capitals vertically in a box of height h starting at top. */
     static float midY(FontDescription f, float top, float h) {
-        float capH = 0.7f * size(f) / SIZE;
+        float capH = capHeight(f) / SIZE;
         return top + (h - capH) / 2f - capOffset(f);
     }
 

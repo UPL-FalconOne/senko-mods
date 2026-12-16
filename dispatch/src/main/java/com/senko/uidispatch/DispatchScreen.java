@@ -203,11 +203,11 @@ public final class DispatchScreen extends Screen {
 
     private void drawHeader(GuiGraphicsExtractor g, Font font) {
         float tx = 40;
-        tx += text(g, font, "ZAIBATSU-OS ", BODY, tx, 27, GRAY);
-        tx += text(g, font, "// ", BODY, tx, 27, 0xFF3D5A60);
-        tx += text(g, font, "DISPATCH.SYS", BODY, tx, 27, CYAN);
-        tx += text(g, font, "-" + VERSION, BODY, tx, 27, 0xFFB8D8DC);
-        text(g, font, "+" + MC_VERSION, BODY, tx, 27, 0xFF3D5A60);
+        tx += text(g, font, "ZAIBATSU-OS ", BAR, tx, 27, GRAY);
+        tx += text(g, font, "// ", BAR, tx, 27, 0xFF3D5A60);
+        tx += text(g, font, "DISPATCH.SYS", BAR, tx, 27, CYAN);
+        tx += text(g, font, "-" + VERSION, BAR, tx, 27, 0xFFB8D8DC);
+        text(g, font, "+" + MC_VERSION, BAR, tx, 27, 0xFF3D5A60);
         int done = 0, total = 0;
         for (Quest q : Journal.quests()) { total++; if (q.complete()) done++; }
         String name = Minecraft.getInstance().getUser().getName();
