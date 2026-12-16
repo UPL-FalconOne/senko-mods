@@ -40,7 +40,7 @@ public final class DispatchScreen extends Screen {
     private static final int X = 318, R2 = 638, RW = 600;
     private static final int ROW = 21, ROWGAP = 2, HEAD_H = 18;
 
-    private static final String VERSION = version("senkouidispatch"), MC_VERSION = version("minecraft");
+    private static final String VERSION = version("senkouidispatch").replaceFirst("\\+.*", ""), MC_VERSION = version("minecraft");
     private static String version(String id) {
         return FabricLoader.getInstance().getModContainer(id).map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
     }
