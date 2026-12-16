@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:rotten_flesh"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Ronin Apprentice",
+    "description": [
+      "Reach Ronin level 10, then hand the guild 64 rotten flesh.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Ronin Guild": {
+        "position": [
+          70,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "ro_signed"
+  ],
+  "tasks": {
+    "adv_ronin_apprentice": {
+      "type": "theseus:advancement",
+      "title": "Reach Ronin level 10",
+      "advancement": "senko_quests:ronin/apprentice"
+    },
+    "turnin_rotten_flesh": {
+      "type": "theseus:item",
+      "title": "Hand in 64 rotten flesh",
+      "item": "minecraft:rotten_flesh",
+      "amount": 64,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:rotten_flesh"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/ro_apprentice"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "easy"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:diamond_block"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Survey Quota",
+    "description": [
+      "Deep Survey Crew, part 2 of 4."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          70,
+          60
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_survey_1"
+  ],
+  "tasks": {
+    "turnin_diamond": {
+      "type": "theseus:item",
+      "title": "Hand in 32 diamonds",
+      "item": "minecraft:diamond",
+      "amount": 32,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:diamond"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "4,000 Ryō",
+      "command": "function senko_quests:reward/hc_survey_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Foreman Ishizaki · Deep Survey",
+    "difficulty": "deadly"
+  }
+}

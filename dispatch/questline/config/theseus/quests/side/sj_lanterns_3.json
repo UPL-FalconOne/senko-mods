@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:glowstone"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Neon Supply",
+    "description": [
+      "Lantern Makers, part 3 of 3."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          140,
+          240
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_lanterns_2"
+  ],
+  "tasks": {
+    "turnin_glowstone": {
+      "type": "theseus:item",
+      "title": "Hand in 64 glowstone",
+      "item": "minecraft:glowstone",
+      "amount": 64,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:glowstone"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,000 Ryō",
+      "command": "function senko_quests:reward/sj_lanterns_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Engineer Hikaru · Grid Works",
+    "difficulty": "fair"
+  }
+}

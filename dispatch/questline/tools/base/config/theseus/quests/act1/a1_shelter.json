@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:red_bed"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/circles.png",
+    "title": "Roof Over Your Head",
+    "subtitle": "Make it through the first night",
+    "description": [
+      "Nights in Senkō Bay are loud. Build somewhere to sleep and something to cook on.",
+      "Have a bed and a furnace in your inventory at the same time to finish."
+    ],
+    "groups": {
+      "Arrival in Senkō Bay": {
+        "position": [
+          70,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a1_landfall"
+  ],
+  "tasks": {
+    "bed": {
+      "type": "theseus:item",
+      "title": "Any bed",
+      "item": "#minecraft:beds",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:red_bed"
+      }
+    },
+    "furnace": {
+      "type": "theseus:item",
+      "title": "Furnace",
+      "item": "minecraft:furnace",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:furnace"
+      }
+    }
+  },
+  "rewards": {
+    "torches": {
+      "type": "theseus:item",
+      "title": "Work lights",
+      "item": {
+        "id": "minecraft:torch",
+        "count": 16
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:bone"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Found a Friend",
+    "description": [
+      "Harbor Strays, part 1 of 4.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          0,
+          300
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a1_registrar"
+  ],
+  "tasks": {
+    "talk_gardener": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Rooftop Gardener",
+      "advancement": "senko_quests:talk/sj_strays_1"
+    },
+    "adv_husbandry_tame_an_animal": {
+      "type": "theseus:advancement",
+      "title": "Advancement: husbandry/tame an animal",
+      "advancement": "minecraft:husbandry/tame_an_animal"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "250 Ryō",
+      "command": "function senko_quests:reward/sj_strays_1"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Midori of the Rooftops · Rooftop Gardens",
+    "difficulty": "easy"
+  }
+}

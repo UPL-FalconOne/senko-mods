@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:trident"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "The Drowned Tram Line",
+    "description": [
+      "Something still rides the flooded tram line. Put ten of the drowned back to rest."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          0,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_seawall_patrol"
+  ],
+  "tasks": {
+    "kill_drowned": {
+      "type": "theseus:kill_entity",
+      "title": "Kill 10 drowned",
+      "entity": "minecraft:drowned",
+      "amount": 10
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "400 Ryō",
+      "command": "function senko_quests:reward/a2_drowned_tram"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair"
+  }
+}

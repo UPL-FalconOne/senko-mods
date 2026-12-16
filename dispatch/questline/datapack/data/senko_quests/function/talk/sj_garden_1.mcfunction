@@ -1,0 +1,3 @@
+advancement revoke @s only senko_quests:talk/sj_garden_1
+advancement grant @s only senko_quests:talk/sj_garden_1
+scoreboard players reset @s senko.talk

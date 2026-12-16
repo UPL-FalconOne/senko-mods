@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:blaze_rod"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Blaze Coils",
+    "description": [
+      "Blaze rods hold a charge like nothing else. Bring the guild eight."
+    ],
+    "groups": {
+      "Act 3: Ghosts of the Old Net": {
+        "position": [
+          140,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a3_fortress_records"
+  ],
+  "tasks": {
+    "turnin_blaze_rod": {
+      "type": "theseus:item",
+      "title": "Hand in 8 blaze rods",
+      "item": "minecraft:blaze_rod",
+      "amount": 8,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:blaze_rod"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,000 Ryō",
+      "command": "function senko_quests:reward/a3_blaze_coils"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

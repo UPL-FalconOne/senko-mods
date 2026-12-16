@@ -1,0 +1,68 @@
+{
+  "Arrival in Senkō Bay": {
+    "icon": "minecraft:oak_boat",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Act 2: Salt and Steel": {
+    "icon": "minecraft:iron_ingot",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Act 3: Ghosts of the Old Net": {
+    "icon": "minecraft:ender_eye",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Act 4: Lights Out": {
+    "icon": "minecraft:beacon",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Deepcore Guild": {
+    "icon": "minecraft:iron_pickaxe",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Ronin Guild": {
+    "icon": "minecraft:iron_sword",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Tidewalker Guild": {
+    "icon": "minecraft:fishing_rod",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Greenline Guild": {
+    "icon": "minecraft:wheat",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Reclamation Guild": {
+    "icon": "minecraft:iron_axe",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Side Jobs": {
+    "icon": "minecraft:map",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Hard Contracts": {
+    "icon": "minecraft:netherite_sword",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  }
+}

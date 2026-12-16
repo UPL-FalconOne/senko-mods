@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:oak_log"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/circles.png",
+    "title": "Landfall",
+    "subtitle": "Scrap timber",
+    "description": [
+      "The ferry left you on the reclaimed shore with nothing but the clothes on your back.",
+      "Cut some timber. Anything with bark on it will do."
+    ],
+    "groups": {
+      "Arrival in Senkō Bay": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [],
+  "tasks": {
+    "logs": {
+      "type": "theseus:item",
+      "title": "Logs (any kind)",
+      "item": "#minecraft:logs",
+      "amount": 16,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:oak_log"
+      }
+    }
+  },
+  "rewards": {
+    "bread": {
+      "type": "theseus:item",
+      "title": "Ferry rations",
+      "item": {
+        "id": "minecraft:bread",
+        "count": 4
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "hidden": "never"
+  }
+}

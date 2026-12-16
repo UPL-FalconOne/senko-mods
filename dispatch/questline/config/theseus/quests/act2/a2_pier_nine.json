@@ -1,0 +1,56 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:cod"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Pier Nine",
+    "description": [
+      "Pier Nine still feeds half the bay. Pull fifteen fish out of the water."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          140,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_trade_papers"
+  ],
+  "tasks": {
+    "stat_fish_caught": {
+      "type": "theseus:stat",
+      "title": "Catch 15 fish",
+      "stat": "minecraft:fish_caught",
+      "target": 15
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "250 Ryō",
+      "command": "function senko_quests:reward/a2_pier_nine"
+    },
+    "item0": {
+      "type": "theseus:item",
+      "title": "8 cooked cods",
+      "item": {
+        "id": "minecraft:cooked_cod",
+        "count": 8
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair"
+  }
+}

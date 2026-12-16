@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:emerald"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Familiar Face",
+    "description": [
+      "Salt Market Regular, part 1 of 3.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          0,
+          60
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_trade_papers"
+  ],
+  "tasks": {
+    "talk_broker": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Salt Market Broker",
+      "advancement": "senko_quests:talk/sj_market_1"
+    },
+    "stat_traded_with_villager": {
+      "type": "theseus:stat",
+      "title": "Trade 50 times",
+      "stat": "minecraft:traded_with_villager",
+      "target": 50
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/sj_market_1"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Broker Shiomi · Salt Market",
+    "difficulty": "easy"
+  }
+}

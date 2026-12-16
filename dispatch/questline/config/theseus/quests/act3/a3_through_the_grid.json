@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:netherrack"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Through the Grid",
+    "description": [
+      "The Archivist traced the old net's signal past the edge of the world. Follow it into the Nether.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Act 3: Ghosts of the Old Net": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_black_glass"
+  ],
+  "tasks": {
+    "talk_archivist": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Archivist",
+      "advancement": "senko_quests:talk/a3_through_the_grid"
+    },
+    "dim_the_nether": {
+      "type": "theseus:changed_dimension",
+      "title": "Enter the nether",
+      "to": "minecraft:the_nether"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,000 Ryō",
+      "command": "function senko_quests:reward/a3_through_the_grid"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard",
+    "giver": "Archivist Fumi · Sealed Archive"
+  }
+}

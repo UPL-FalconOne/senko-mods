@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:lead"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Stable Hand",
+    "description": [
+      "Ferry Lines, part 3 of 3."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          140,
+          180
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_ferry_2"
+  ],
+  "tasks": {
+    "hold_saddle": {
+      "type": "theseus:item",
+      "title": "Have 1 saddle",
+      "item": "minecraft:saddle",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:saddle"
+      }
+    },
+    "hold_lead": {
+      "type": "theseus:item",
+      "title": "Have 1 lead",
+      "item": "minecraft:lead",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:lead"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "750 Ryō",
+      "command": "function senko_quests:reward/sj_ferry_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Dockmaster Hamada · Pier Nine",
+    "difficulty": "fair"
+  }
+}

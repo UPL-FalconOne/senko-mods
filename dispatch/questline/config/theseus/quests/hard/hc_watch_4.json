@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:totem_of_undying"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Second Chances",
+    "description": [
+      "The Last Watch, part 4 of 4.",
+      "Final reward: Totsugeki, Comet Over the Bay (Epic)."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          210,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_watch_3"
+  ],
+  "tasks": {
+    "hold_totem_of_undying": {
+      "type": "theseus:item",
+      "title": "Have 3 totems of undying",
+      "item": "minecraft:totem_of_undying",
+      "amount": 3,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:totem_of_undying"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "5,000 Ryō",
+      "command": "function senko_quests:reward/hc_watch_4"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Captain Kuroda · The Last Watch",
+    "difficulty": "deadly"
+  }
+}

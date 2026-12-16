@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:trident"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Diver's Oath",
+    "description": [
+      "The Drowned Line, part 3 of 4."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          140,
+          120
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_drowned_2"
+  ],
+  "tasks": {
+    "hold_trident": {
+      "type": "theseus:item",
+      "title": "Have 1 trident",
+      "item": "minecraft:trident",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:trident"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "3,000 Ryō",
+      "command": "function senko_quests:reward/hc_drowned_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Dockmaster Hamada · Pier Nine",
+    "difficulty": "deadly"
+  }
+}

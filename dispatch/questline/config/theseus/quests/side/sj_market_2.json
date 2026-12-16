@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:emerald_block"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Emerald Tithe",
+    "description": [
+      "Salt Market Regular, part 2 of 3."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          70,
+          60
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_market_1"
+  ],
+  "tasks": {
+    "turnin_emerald": {
+      "type": "theseus:item",
+      "title": "Hand in 32 emeralds",
+      "item": "minecraft:emerald",
+      "amount": 32,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:emerald"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "750 Ryō",
+      "command": "function senko_quests:reward/sj_market_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Broker Shiomi · Salt Market",
+    "difficulty": "fair"
+  }
+}

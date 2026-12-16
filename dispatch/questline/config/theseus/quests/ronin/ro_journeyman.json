@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:gunpowder"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Ronin Journeyman",
+    "description": [
+      "Reach Ronin level 30, then hand the guild 32 gunpowder.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Ronin Guild": {
+        "position": [
+          140,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "ro_apprentice"
+  ],
+  "tasks": {
+    "adv_ronin_journeyman": {
+      "type": "theseus:advancement",
+      "title": "Reach Ronin level 30",
+      "advancement": "senko_quests:ronin/journeyman"
+    },
+    "turnin_gunpowder": {
+      "type": "theseus:item",
+      "title": "Hand in 32 gunpowder",
+      "item": "minecraft:gunpowder",
+      "amount": 32,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:gunpowder"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,500 Ryō",
+      "command": "function senko_quests:reward/ro_journeyman"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair"
+  }
+}

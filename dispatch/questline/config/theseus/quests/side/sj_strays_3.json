@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:name_tag"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Tags and Leads",
+    "description": [
+      "Harbor Strays, part 3 of 4."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          140,
+          300
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_strays_2"
+  ],
+  "tasks": {
+    "hold_lead": {
+      "type": "theseus:item",
+      "title": "Have 1 lead",
+      "item": "minecraft:lead",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:lead"
+      }
+    },
+    "hold_name_tag": {
+      "type": "theseus:item",
+      "title": "Have 1 name tag",
+      "item": "minecraft:name_tag",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:name_tag"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/sj_strays_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Midori of the Rooftops · Rooftop Gardens",
+    "difficulty": "easy"
+  }
+}

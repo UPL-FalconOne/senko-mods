@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:enchanted_golden_apple"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Golden Hour",
+    "description": [
+      "Watchhouse Ironclad, part 2 of 3."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          70,
+          300
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_ironclad_1"
+  ],
+  "tasks": {
+    "hold_enchanted_golden_apple": {
+      "type": "theseus:item",
+      "title": "Have 2 enchanted golden apples",
+      "item": "minecraft:enchanted_golden_apple",
+      "amount": 2,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:enchanted_golden_apple"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "4,000 Ryō",
+      "command": "function senko_quests:reward/hc_ironclad_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Captain Kuroda · The Last Watch",
+    "difficulty": "deadly"
+  }
+}

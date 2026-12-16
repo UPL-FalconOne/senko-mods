@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:hay_block"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Harbor Menagerie",
+    "description": [
+      "Harbor Strays, part 4 of 4."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          210,
+          300
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_strays_3"
+  ],
+  "tasks": {
+    "stat_animals_bred": {
+      "type": "theseus:stat",
+      "title": "Breed 50 animals",
+      "stat": "minecraft:animals_bred",
+      "target": 50
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,000 Ryō",
+      "command": "function senko_quests:reward/sj_strays_4"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Midori of the Rooftops · Rooftop Gardens",
+    "difficulty": "fair"
+  }
+}

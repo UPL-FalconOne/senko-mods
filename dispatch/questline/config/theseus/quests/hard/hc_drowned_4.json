@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:conduit"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Heart of the Bay",
+    "description": [
+      "The Drowned Line, part 4 of 4.",
+      "Final reward: Chūgi, Oath Sworn to the Tide (Epic)."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          210,
+          120
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_drowned_3"
+  ],
+  "tasks": {
+    "hold_conduit": {
+      "type": "theseus:item",
+      "title": "Have 1 conduit",
+      "item": "minecraft:conduit",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:conduit"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "5,000 Ryō",
+      "command": "function senko_quests:reward/hc_drowned_4"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Dockmaster Hamada · Pier Nine",
+    "difficulty": "deadly"
+  }
+}

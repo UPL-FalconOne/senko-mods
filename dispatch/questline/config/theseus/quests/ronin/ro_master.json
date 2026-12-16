@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:blaze_rod"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Ronin Master",
+    "description": [
+      "Reach Ronin level 65, then hand the guild 16 blaze rods.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Ronin Guild": {
+        "position": [
+          280,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "ro_expert"
+  ],
+  "tasks": {
+    "adv_ronin_master": {
+      "type": "theseus:advancement",
+      "title": "Reach Ronin level 65",
+      "advancement": "senko_quests:ronin/master"
+    },
+    "turnin_blaze_rod": {
+      "type": "theseus:item",
+      "title": "Hand in 16 blaze rods",
+      "item": "minecraft:blaze_rod",
+      "amount": 16,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:blaze_rod"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "10,000 Ryō",
+      "command": "function senko_quests:reward/ro_master"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:composter"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Compost Heap",
+    "description": [
+      "Rooftop Gardens, part 2 of 4."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          70,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_garden_1"
+  ],
+  "tasks": {
+    "hold_composter": {
+      "type": "theseus:item",
+      "title": "Have 1 composter",
+      "item": "minecraft:composter",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:composter"
+      }
+    },
+    "hold_bone_meal": {
+      "type": "theseus:item",
+      "title": "Have 16 bone meal",
+      "item": "minecraft:bone_meal",
+      "amount": 16,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:bone_meal"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "250 Ryō",
+      "command": "function senko_quests:reward/sj_garden_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Midori of the Rooftops · Rooftop Gardens",
+    "difficulty": "easy"
+  }
+}
