@@ -39,7 +39,7 @@ final class Tips {
         if (x + w > sw - 4) x = Math.max(4, mx - w - 12);
         if (y + h > sh - 4) y = Math.max(4, sh - h - 4);
         g.nextStratum();   // draw above the panel and its overlay
-        g.fill(x, y, x + w, y + h, 0xF2070C14);
+        Glass.draw(g, x, y, x + w, y + h, 0);
         Skin.hairBox(g, x, y, w, h, Skin.CYAN);
         for (int i = 0; i < t.lines().size(); i++) Skin.stext(g, f, t.lines().get(i), x + 6, y + 4 + i * lineH, Skin.CYAN);
     }

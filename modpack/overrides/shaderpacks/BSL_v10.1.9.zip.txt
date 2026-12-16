@@ -1,0 +1,7 @@
+#Thu Dec 10 10:26:52 PST 2026
+ADVANCED_MATERIALS=true
+LIGHT_SHAFT=false
+SHADOW_COLOR=false
+TAA=false
+shadowDistance=192.0
+shadowMapResolution=1536

@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:obsidian"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Black Glass",
+    "description": [
+      "The signal is coming from somewhere hot. Gather obsidian and something to light it."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          210,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_ink_and_lapis"
+  ],
+  "tasks": {
+    "hold_obsidian": {
+      "type": "theseus:item",
+      "title": "Have 10 obsidian",
+      "item": "minecraft:obsidian",
+      "amount": 10,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:obsidian"
+      }
+    },
+    "hold_flint_and_steel": {
+      "type": "theseus:item",
+      "title": "Have 1 flint and steel",
+      "item": "minecraft:flint_and_steel",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:flint_and_steel"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/a2_black_glass"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair"
+  }
+}

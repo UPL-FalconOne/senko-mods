@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:white_banner"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Hero of the Wards",
+    "description": [
+      "The Last Watch, part 3 of 4."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          140,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_watch_2"
+  ],
+  "tasks": {
+    "adv_adventure_hero_of_the_village": {
+      "type": "theseus:advancement",
+      "title": "Advancement: adventure/hero of the village",
+      "advancement": "minecraft:adventure/hero_of_the_village"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "4,000 Ryō",
+      "command": "function senko_quests:reward/hc_watch_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Captain Kuroda · The Last Watch",
+    "difficulty": "deadly"
+  }
+}

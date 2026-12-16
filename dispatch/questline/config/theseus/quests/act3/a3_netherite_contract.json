@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:netherite_ingot"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Netherite Contract",
+    "description": [
+      "Forge a netherite ingot. The Zaibatsu pays well for proof."
+    ],
+    "groups": {
+      "Act 3: Ghosts of the Old Net": {
+        "position": [
+          0,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a3_debris_assay"
+  ],
+  "tasks": {
+    "hold_netherite_ingot": {
+      "type": "theseus:item",
+      "title": "Have 1 netherite ingot",
+      "item": "minecraft:netherite_ingot",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:netherite_ingot"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,500 Ryō",
+      "command": "function senko_quests:reward/a3_netherite_contract"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:beacon"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/octagons.png",
+    "title": "Restore the Grid",
+    "description": [
+      "Bring a beacon to the Grid Engineer and turn the lights back on in Senko Bay.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Act 4: Lights Out": {
+        "position": [
+          210,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a4_seawall_beacon"
+  ],
+  "tasks": {
+    "talk_engineer": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Grid Engineer",
+      "advancement": "senko_quests:talk/a4_restore_the_grid"
+    },
+    "hold_beacon": {
+      "type": "theseus:item",
+      "title": "Have 1 beacon",
+      "item": "minecraft:beacon",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:beacon"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "25,000 Ryō",
+      "command": "function senko_quests:reward/a4_restore_the_grid"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly",
+    "giver": "Engineer Hikaru · Grid Works"
+  }
+}

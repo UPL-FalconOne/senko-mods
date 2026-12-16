@@ -1,0 +1,72 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:enchanting_table"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Ink and Lapis",
+    "description": [
+      "The grid ran on more than power. Build an enchanting table and the shelves to feed it."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          140,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_deep_survey"
+  ],
+  "tasks": {
+    "hold_enchanting_table": {
+      "type": "theseus:item",
+      "title": "Have 1 enchanting table",
+      "item": "minecraft:enchanting_table",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:enchanting_table"
+      }
+    },
+    "hold_bookshelf": {
+      "type": "theseus:item",
+      "title": "Have 16 bookshelves",
+      "item": "minecraft:bookshelf",
+      "amount": 16,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:bookshelf"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "500 Ryō",
+      "command": "function senko_quests:reward/a2_ink_and_lapis"
+    },
+    "item0": {
+      "type": "theseus:item",
+      "title": "16 lapis lazuli",
+      "item": {
+        "id": "minecraft:lapis_lazuli",
+        "count": 16
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair"
+  }
+}

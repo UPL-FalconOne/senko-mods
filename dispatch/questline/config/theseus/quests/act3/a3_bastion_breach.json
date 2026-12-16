@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:gilded_blackstone"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Bastion Breach",
+    "description": [
+      "The piglins guard old salvage. Find a bastion."
+    ],
+    "groups": {
+      "Act 3: Ghosts of the Old Net": {
+        "position": [
+          280,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a3_alchemists_bench"
+  ],
+  "tasks": {
+    "find_bastion_remnant": {
+      "type": "theseus:structure",
+      "title": "Find a bastion remnant",
+      "structures": "minecraft:bastion_remnant"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,000 Ryō",
+      "command": "function senko_quests:reward/a3_bastion_breach"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

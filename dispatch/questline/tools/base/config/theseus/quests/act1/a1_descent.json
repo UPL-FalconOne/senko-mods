@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:lantern"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Under the Bay",
+    "subtitle": "First trip below",
+    "description": [
+      "The old city's tunnels run deep under the harbor. Head down into a cave.",
+      "Reach Y 30 or lower in the Overworld."
+    ],
+    "groups": {
+      "Arrival in Senkō Bay": {
+        "position": [
+          210,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a1_iron"
+  ],
+  "tasks": {
+    "depth": {
+      "type": "theseus:location",
+      "title": "Reach Y 30 or lower",
+      "predicate": {
+        "dimension": "minecraft:overworld",
+        "position": {
+          "y": {
+            "max": 30
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "torches": {
+      "type": "theseus:item",
+      "title": "Spare lights",
+      "item": {
+        "id": "minecraft:torch",
+        "count": 16
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/octagons.png",
+    "title": "Three Skulls",
+    "description": [
+      "The grid needs a heart. Collect three wither skeleton skulls."
+    ],
+    "groups": {
+      "Act 4: Lights Out": {
+        "position": [
+          0,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a4_shulker_cargo"
+  ],
+  "tasks": {
+    "hold_wither_skeleton_skull": {
+      "type": "theseus:item",
+      "title": "Have 3 wither skeleton skulls",
+      "item": "minecraft:wither_skeleton_skull",
+      "amount": 3,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:wither_skeleton_skull"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,500 Ryō",
+      "command": "function senko_quests:reward/a4_three_skulls"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:brewing_stand"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Alchemist's Bench",
+    "description": [
+      "Fire resistance starts at the brewing stand. Build one and bring magma cream to brew with."
+    ],
+    "groups": {
+      "Act 3: Ghosts of the Old Net": {
+        "position": [
+          210,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a3_blaze_coils"
+  ],
+  "tasks": {
+    "hold_brewing_stand": {
+      "type": "theseus:item",
+      "title": "Have 1 brewing stand",
+      "item": "minecraft:brewing_stand",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:brewing_stand"
+      }
+    },
+    "hold_magma_cream": {
+      "type": "theseus:item",
+      "title": "Have 3 magma cream",
+      "item": "minecraft:magma_cream",
+      "amount": 3,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:magma_cream"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,000 Ryō",
+      "command": "function senko_quests:reward/a3_alchemists_bench"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

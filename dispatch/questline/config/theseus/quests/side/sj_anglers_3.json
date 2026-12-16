@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:pufferfish"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Full Net",
+    "description": [
+      "Pier Nine Anglers, part 3 of 3."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          140,
+          120
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_anglers_2"
+  ],
+  "tasks": {
+    "hold_pufferfish": {
+      "type": "theseus:item",
+      "title": "Have 1 pufferfish",
+      "item": "minecraft:pufferfish",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:pufferfish"
+      }
+    },
+    "hold_tropical_fish": {
+      "type": "theseus:item",
+      "title": "Have 1 tropical fish",
+      "item": "minecraft:tropical_fish",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:tropical_fish"
+      }
+    },
+    "hold_salmon": {
+      "type": "theseus:item",
+      "title": "Have 1 salmon",
+      "item": "minecraft:salmon",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:salmon"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,000 Ryō",
+      "command": "function senko_quests:reward/sj_anglers_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Dockmaster Hamada · Pier Nine",
+    "difficulty": "fair"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:recovery_compass"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Signal Lock",
+    "description": [
+      "Bind the echoes into a recovery compass. It always finds its way back."
+    ],
+    "groups": {
+      "Act 3: Ghosts of the Old Net": {
+        "position": [
+          350,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a3_echoes"
+  ],
+  "tasks": {
+    "hold_recovery_compass": {
+      "type": "theseus:item",
+      "title": "Have 1 recovery compass",
+      "item": "minecraft:recovery_compass",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:recovery_compass"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,000 Ryō",
+      "command": "function senko_quests:reward/a3_signal_lock"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

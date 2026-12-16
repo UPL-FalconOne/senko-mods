@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:creeper_head"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Powder Keg",
+    "description": [
+      "The Last Watch, part 2 of 4."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          70,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_watch_1"
+  ],
+  "tasks": {
+    "kill_creeper": {
+      "type": "theseus:kill_entity",
+      "title": "Kill 50 creepers",
+      "entity": "minecraft:creeper",
+      "amount": 50
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,500 Ryō",
+      "command": "function senko_quests:reward/hc_watch_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Captain Kuroda · The Last Watch",
+    "difficulty": "deadly"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:netherite_chestplate"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Black Iron",
+    "description": [
+      "Watchhouse Ironclad, part 1 of 3.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          0,
+          300
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a3_netherite_contract"
+  ],
+  "tasks": {
+    "talk_captain": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Last Watch Captain",
+      "advancement": "senko_quests:talk/hc_ironclad_1"
+    },
+    "hold_netherite_helmet": {
+      "type": "theseus:item",
+      "title": "Have 1 netherite helmet",
+      "item": "minecraft:netherite_helmet",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:netherite_helmet"
+      }
+    },
+    "hold_netherite_chestplate": {
+      "type": "theseus:item",
+      "title": "Have 1 netherite chestplate",
+      "item": "minecraft:netherite_chestplate",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "hold_netherite_leggings": {
+      "type": "theseus:item",
+      "title": "Have 1 netherite leggings",
+      "item": "minecraft:netherite_leggings",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:netherite_leggings"
+      }
+    },
+    "hold_netherite_boots": {
+      "type": "theseus:item",
+      "title": "Have 1 netherite boots",
+      "item": "minecraft:netherite_boots",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:netherite_boots"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "3,000 Ryō",
+      "command": "function senko_quests:reward/hc_ironclad_1"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Captain Kuroda · The Last Watch",
+    "difficulty": "hard"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:trial_key"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Key Ring",
+    "description": [
+      "The Sealed Vault, part 2 of 4."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          70,
+          240
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_vault_1"
+  ],
+  "tasks": {
+    "turnin_trial_key": {
+      "type": "theseus:item",
+      "title": "Hand in 10 trial keys",
+      "item": "minecraft:trial_key",
+      "amount": 10,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:trial_key"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "3,000 Ryō",
+      "command": "function senko_quests:reward/hc_vault_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Archivist Fumi · Sealed Archive",
+    "difficulty": "deadly"
+  }
+}

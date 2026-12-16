@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:netherite_block"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Forge Tithe",
+    "description": [
+      "Watchhouse Ironclad, part 3 of 3.",
+      "Final reward: Rooftop Bonsai Pruner (Epic)."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          140,
+          300
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_ironclad_2"
+  ],
+  "tasks": {
+    "turnin_netherite_ingot": {
+      "type": "theseus:item",
+      "title": "Hand in 4 netherite ingots",
+      "item": "minecraft:netherite_ingot",
+      "amount": 4,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:netherite_ingot"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "5,000 Ryō",
+      "command": "function senko_quests:reward/hc_ironclad_3"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Captain Kuroda · The Last Watch",
+    "difficulty": "deadly"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:emerald"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Trade Papers",
+    "description": [
+      "The Salt Market runs on favors. Earn a few: trade with villagers ten times.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          70,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_outer_wards"
+  ],
+  "tasks": {
+    "talk_broker": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Salt Market Broker",
+      "advancement": "senko_quests:talk/a2_trade_papers"
+    },
+    "stat_traded_with_villager": {
+      "type": "theseus:stat",
+      "title": "Trade 10 times",
+      "stat": "minecraft:traded_with_villager",
+      "target": 10
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "250 Ryō",
+      "command": "function senko_quests:reward/a2_trade_papers"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair",
+    "giver": "Broker Shiomi · Salt Market"
+  }
+}

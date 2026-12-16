@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:elytra"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/octagons.png",
+    "title": "Borrowed Wings",
+    "description": [
+      "The dead sky has wings to spare. Take a pair."
+    ],
+    "groups": {
+      "Act 4: Lights Out": {
+        "position": [
+          280,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a4_floating_ward"
+  ],
+  "tasks": {
+    "hold_elytra": {
+      "type": "theseus:item",
+      "title": "Have 1 elytra",
+      "item": "minecraft:elytra",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:elytra"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,500 Ryō",
+      "command": "function senko_quests:reward/a4_borrowed_wings"
+    },
+    "item0": {
+      "type": "theseus:item",
+      "title": "16 firework rocket",
+      "item": {
+        "id": "minecraft:firework_rocket",
+        "count": 16
+      }
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

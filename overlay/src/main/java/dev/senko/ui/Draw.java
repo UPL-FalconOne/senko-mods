@@ -13,8 +13,57 @@ public final class Draw {
 	public static final int CY = 0x3CEBF5, MG = 0xFF3CAA, AM = 0xFFB03C, VI = 0xB9C6DC, XPC = 0xC878FF,
 			AIR = 0x78C8FF, MNT = 0x78E696, PUR = 0xA335EE, ORG = 0xFF8000, DARK = 0x060812;
 
-	public static final FontDescription ZEN = new FontDescription.Resource(SenkoUi.id("zendots"));
-	public static final FontDescription AUDIO = new FontDescription.Resource(SenkoUi.id("audiowide"));
+	/**
+	 * Senkō UI fonts (Dec 15): Tektur SemiBold for big text (names, big numbers, headers), Kode Mono (a pixel font
+	 * baked at 12 px for GUI scale 2) for small text. Tektur is loaded at size 10 so its capitals are 7 units tall with
+	 * the baseline at 7, like vanilla. Kode Mono's sheet has 2 pixels per font unit, capitals 9 sheet px tall starting 5
+	 * sheet px below the glyph top; it is always drawn at a whole number of screen pixels per sheet pixel so it stays crisp.
+	 */
+	public static final FontDescription TEKTUR = new FontDescription.Resource(SenkoUi.id("tektur"));
+	public static final FontDescription KODE = new FontDescription.Resource(SenkoUi.id("kode_mono"));
+	/** Old names: ZEN (display) is Tektur, AUDIO (labels) is Kode Mono; AUDIO text of 20+ px switches to Tektur. */
+	public static final FontDescription ZEN = TEKTUR, AUDIO = KODE;
+
+	public static net.minecraft.network.chat.Component kode(String s) {
+		return net.minecraft.network.chat.Component.literal(s).withStyle(st -> st.withFont(KODE));
+	}
+
+	public static net.minecraft.network.chat.Component big(String s) {
+		return net.minecraft.network.chat.Component.literal(s).withStyle(st -> st.withFont(TEKTUR));
+	}
+
+	/** The component with Kode Mono as its base font (parts that set their own font keep it). */
+	public static net.minecraft.network.chat.Component kode(net.minecraft.network.chat.Component c) {
+		return c.copy().withStyle(st -> st.withFont(KODE));
+	}
+
+	/** Width of a string in Kode Mono, in font units. */
+	public static int pw(String s) { return Minecraft.getInstance().font.width(kode(s)); }
+
+	/** Width of a string in Tektur, in font units. */
+	public static int bw(String s) { return Minecraft.getInstance().font.width(big(s)); }
+
+	/** Kode Mono screen pixels per sheet pixel for text that vanilla drew at k screen px per font unit. */
+	public static int kn(int k) { return Math.max(1, Math.round(k * 7f / 9f)); }
+
+	/** Width in screen pixels of Kode Mono text drawn for vanilla size k. */
+	public static int kw(String s, int k) { return pw(s) * 2 * kn(k); }
+
+	/** Pose scale (GUI units per font unit) for Kode Mono at vanilla size k. */
+	public static float kodeScale(int k, int G) { return 2f * kn(k) / G; }
+
+	/**
+	 * Where Kode Mono's origin goes, in screen px, relative to the top of the 7k-tall capital box vanilla text used:
+	 * its (smaller) capitals end up centred in that box.
+	 */
+	public static int kodeY(int k) { int n = kn(k); return Math.round((7 * k - 9 * n) / 2f) - 5 * n; }
+
+	/** Longest prefix of s that is at most w font units wide in Kode Mono. */
+	public static String fit(String s, int w) {
+		int n = s.length();
+		while (n > 0 && pw(s.substring(0, n)) > w) n--;
+		return s.substring(0, n);
+	}
 
 	/** Global alpha multiplier (used for the target fade). */
 	public static float alpha = 1f;
@@ -207,13 +256,13 @@ public final class Draw {
 	// ---- glass strip ----
 
 	public static void strip(float x0, float x1, float top, float bot, int line, float pulse) {
-		strip(x0, x1, top, bot, line, MG, pulse, 0, 204);
+		strip(x0, x1, top, bot, line, MG, pulse, 0, GLASS_A);
 	}
 
 	/**
 	 * Senko glass strip, drawn on whole screen pixels: navy glass with the top-right and bottom-left corners cut at
-	 * 45 deg, a glowing top line in topCol (-1 = none) and a glowing bottom line in botCol, faint scanlines, and (on
-	 * strips tall enough) faint circuit traces kept strictly inside the glass. seed picks the trace layout.
+	 * 45 deg, a glowing top line in topCol (-1 = none) and a glowing bottom line in botCol. The fill is the frosted glass shared with
+	 * Dispatch (see {@link #glass}). seed is unused since circuit traces were dropped (Dec 14).
 	 */
 	public static void strip(float x0, float x1, float top, float bot, int topCol, int botCol, float pulse, int seed, int fillA) {
 		if (pulse > 0) {
@@ -229,25 +278,94 @@ public final class Draw {
 		int C = Math.max(2, Math.min(Math.round(12 * physPer), Math.min(X1 - X0, Y1 - Y0) / 3));   // 4 GUI px cut
 		int lw = Math.max(1, Math.round(2 * physPer));
 		Shape sh = new Shape(X0, Y0, X1, Y1, C);
-		int limit = Float.isNaN(traceMaxX) ? Integer.MAX_VALUE : Math.round(p.transformPosition(traceMaxX, top, new org.joml.Vector2f()).x * G);
 		p.pushMatrix();
 		p.identity();
 		p.scale(1f / G);
-		// glass
-		QuadBatch.fill(g, X0, Y0 + C, X1, Y1 - C, argb(DARK, fillA));
-		for (int y = Y0; y < Y0 + C; y++) QuadBatch.fill(g, sh.left(y), y, sh.right(y), y + 1, argb(DARK, fillA));
-		for (int y = Y1 - C; y < Y1; y++) QuadBatch.fill(g, sh.left(y), y, sh.right(y), y + 1, argb(DARK, fillA));
-		// scanlines: one faint white row every other GUI px
-		for (int y = Y0 + lw + G; y < Y1 - lw; y += 2 * G) QuadBatch.fill(g, sh.left(y), y, sh.right(y), y + 1, argb(0xFFFFFF, 15));
-		// circuit traces (tall strips only)
-		if (Y1 - Y0 >= 90 * physPer && topCol != -1 && !noTraces) {
-			traces(sh, seed, Math.max(2, Math.round(6 * physPer)), G, physPer, topCol, limit);
-		}
+		glass(sh, fillA, physPer, lw);
 		// edge lines with glow
 		if (topCol != -1) edge(sh, true, lw, topCol);
 		if (botCol != -1) edge(sh, false, lw, botCol);
 		p.popMatrix();
 		if (pulse > 0) outline(x0, top, x1, bot, 2, argb(0xFF2832, (int) (220 * pulse)));
+	}
+
+	/** Glass fill alpha: navy at 90% (Dispatch's frosted glass). Look-At uses 50%. */
+	public static final int GLASS_A = 230;
+	private static final int SHEEN = 0x96DCEB, BAND = 0xAAE6F0, GLASS_RGB = 0x070913;
+
+	/** Dispatch's sheen: 160deg gradient, alpha .10 -> .03 at 22% -> 0 at 42%. */
+	private static float sheenA(float t) {
+		if (t <= 0f) return 25.5f;
+		if (t < .22f) return 25.5f + (7.6f - 25.5f) * (t / .22f);
+		if (t < .42f) return 7.6f * (1f - (t - .22f) / .20f);
+		return 0f;
+	}
+
+	/** Dispatch's reflection band: 115deg, 0 at 58%, .035 at 62%, 0 at 70%. */
+	private static float bandA(float t) {
+		if (t <= .58f || t >= .70f) return 0f;
+		return t < .62f ? 9f * (t - .58f) / .04f : 9f * (1f - (t - .62f) / .08f);
+	}
+
+	/**
+	 * Frosted glass, the same recipe as Senko UI: Dispatch (Gfx.glass): dark navy fill, a soft diagonal sheen from the
+	 * top-left, a faint reflection band, an inner shadow fading in from every edge and a 1px highlight under the top line.
+	 * Drawn in physical pixels inside the strip's cut-corner shape. Lighter fills (Look-At) get proportionally lighter
+	 * shading. The HUD does not blur the world behind it (that would need a shader pass every frame).
+	 */
+	static void glass(Shape sh, int fillA, float physPer, int lw) {
+		int X0 = sh.X0(), Y0 = sh.Y0(), X1 = sh.X1(), Y1 = sh.Y1(), cut = sh.C();
+		int W = X1 - X0, H = Y1 - Y0;
+		float k = Math.min(1f, fillA / (float) GLASS_A);
+		int c = argb(GLASS_RGB, fillA);
+		QuadBatch.fill(g, X0, Y0 + cut, X1, Y1 - cut, c);
+		for (int y = Y0; y < Y0 + cut; y++) QuadBatch.fill(g, sh.left(y), y, sh.right(y), y + 1, c);
+		for (int y = Y1 - cut; y < Y1; y++) QuadBatch.fill(g, sh.left(y), y, sh.right(y), y + 1, c);
+
+		// sheen + reflection band as vertical gradient strips (at most ~160 columns per strip)
+		float L1 = 0.342f * W + 0.940f * H, L2 = 0.906f * W + 0.423f * H;
+		int step = Math.max(3, W / 160);
+		float[] ts = {0f, .22f, .42f}, tb = {.58f, .62f, .70f};
+		for (int sx = 0; sx < W; sx += step) {
+			int ex = Math.min(W, sx + step);
+			float cx = (sx + ex) * 0.5f;
+			int topY = Math.max(0, cut - (W - ex));
+			int botY = Math.min(H, H - cut + sx);
+			if (botY <= topY) continue;
+			float prevY = topY;
+			for (int i = 1; i < ts.length && prevY < botY; i++) {
+				float yb = (ts[i] * L1 - 0.342f * cx) / 0.940f;
+				if (yb <= prevY) continue;
+				float y1 = Math.min(yb, botY);
+				float t0 = (0.342f * cx + 0.940f * prevY) / L1, t1 = (0.342f * cx + 0.940f * y1) / L1;
+				int ya = Y0 + Math.round(prevY), yz = Y0 + Math.round(y1);
+				if (yz > ya) QuadBatch.fillGradient(g, X0 + sx, ya, X0 + ex, yz, argb(SHEEN, Math.round(sheenA(t0) * k)), argb(SHEEN, Math.round(sheenA(t1) * k)));
+				prevY = y1;
+			}
+			for (int i = 0; i < 2; i++) {
+				float ya = (tb[i] * L2 - 0.906f * cx) / 0.423f, yb = (tb[i + 1] * L2 - 0.906f * cx) / 0.423f;
+				float y0 = Math.max(ya, topY), y1 = Math.min(yb, botY);
+				if (y1 <= y0) continue;
+				float t0 = (0.906f * cx + 0.423f * y0) / L2, t1 = (0.906f * cx + 0.423f * y1) / L2;
+				int a0 = Y0 + Math.round(y0), a1 = Y0 + Math.round(y1);
+				if (a1 > a0) QuadBatch.fillGradient(g, X0 + sx, a0, X0 + ex, a1, argb(BAND, Math.round(bandA(t0) * k)), argb(BAND, Math.round(bandA(t1) * k)));
+			}
+		}
+
+		// inner shadow, fading in from every straight edge
+		int S = Math.max(2, Math.min(Math.round(40 * physPer), Math.min(W, H) / 4));
+		for (int d = 0; d < S; d++) {
+			float f = 1f - d / (float) S;
+			int col = argb(0x000000, Math.round(80f * f * f * k));
+			int yt = Y0 + d, yb = Y1 - 1 - d;
+			QuadBatch.fill(g, X0, yt, X1 - Math.max(0, cut - d), yt + 1, col);
+			QuadBatch.fill(g, X0 + Math.max(0, cut - d), yb, X1, yb + 1, col);
+			QuadBatch.fill(g, X0 + d, Y0, X0 + d + 1, Y1 - Math.max(0, cut - d), col);
+			QuadBatch.fill(g, X1 - 1 - d, Y0 + Math.max(0, cut - d), X1 - d, Y1, col);
+		}
+
+		// 1px highlight just under the top line
+		QuadBatch.fill(g, X0 + 1, Y0 + lw + 1, X1 - cut - 1, Y0 + lw + 2, argb(0xFFFFFF, Math.round(28 * k)));
 	}
 
 	/** The strip outline in physical px: a rectangle with the top-right and bottom-left corners cut by C. */
@@ -416,32 +534,37 @@ public final class Draw {
 		return Math.max(1, Math.round(0.72f * px * physPerDesign / CAP));
 	}
 
+	private static boolean isBig(FontDescription f, float px) { return f == TEKTUR || px >= 20; }
+
+	/** Width in screen px of s drawn by core() at vanilla size k. */
+	private static int physW(String s, boolean big, int k) { return big ? bw(s) * k : kw(s, k); }
+
 	/** Width in design px (current pose units). */
 	public static float textWidth(String s, FontDescription f, float px) {
 		int k = fontPx(px);
-		return Minecraft.getInstance().font.width(s) * k / (pose().m00() * guiScale());
+		return physW(s, isBig(f, px), k) / (pose().m00() * guiScale());
 	}
 
 	/** Draw text with its baseline at y. */
 	public static void text(String s, FontDescription f, float px, float x, float baseline, int rgb, int align, boolean shadow) {
-		core(s, px, x, baseline, 1f, rgb, align, shadow, 255, 0, 0);
+		core(s, f, px, x, baseline, 1f, rgb, align, shadow, 255, 0, 0);
 	}
 
 	/** Draw text vertically centered (on its capitals) at y. */
 	public static void textMid(String s, FontDescription f, float px, float x, float y, int rgb, int align, boolean shadow) {
-		core(s, px, x, y, 0.5f, rgb, align, shadow, 255, 0, 0);
+		core(s, f, px, x, y, 0.5f, rgb, align, shadow, 255, 0, 0);
 	}
 
 	/** Draw text with the top of its capitals at y. */
 	public static void textTop(String s, FontDescription f, float px, float x, float top, int rgb, int align, boolean shadow, int a) {
-		core(s, px, x, top, 0f, rgb, align, shadow, a, 0, 0);
+		core(s, f, px, x, top, 0f, rgb, align, shadow, a, 0, 0);
 	}
 
 	/**
 	 * @param yAnchor 1 = y is the baseline, 0.5 = y is the middle of the capitals, 0 = y is the top of the capitals
 	 * @param ox,oy   extra offset in physical pixels (for glow copies)
 	 */
-	private static void core(String s, float px, float x, float y, float yAnchor, int rgb, int align, boolean shadow, int a, int ox, int oy) {
+	private static void core(String s, FontDescription f, float px, float x, float y, float yAnchor, int rgb, int align, boolean shadow, int a, int ox, int oy) {
 		if (hideContent) return;
 		s = dec(s);
 		var font = Minecraft.getInstance().font;
@@ -449,28 +572,31 @@ public final class Draw {
 		int k = fontPx(px);
 		Matrix3x2fStack p = pose();
 		org.joml.Vector2f v = p.transformPosition(x, y, new org.joml.Vector2f());
-		int wPhys = font.width(s) * k;
+		boolean big = isBig(f, px);
+		int wPhys = physW(s, big, k);
 		int X = Math.round(v.x * G) - wPhys * align / 2 + ox;
-		int Y = Math.round(v.y * G - CAP * k * yAnchor) + oy;
+		int Y;
+		if (big) Y = Math.round(v.y * G - CAP * k * yAnchor) + oy;
+		else { int n = kn(k); Y = Math.round(v.y * G - (5 * n + 9 * n * yAnchor)) + oy; }
 		p.pushMatrix();
 		p.identity();
 		p.translate(X / (float) G, Y / (float) G);
-		p.scale(k / (float) G);
-		g.text(font, s, 0, 0, argb(rgb, a), shadow);
+		p.scale(big ? k / (float) G : kodeScale(k, G));
+		g.text(font, big ? big(s) : kode(s), 0, 0, argb(rgb, a), shadow);
 		p.popMatrix();
 	}
 
 	/** Text with a soft colored glow (big HP numbers). */
 	public static void glowText(String s, FontDescription f, float px, float x, float baseline, int rgb, int align) {
 		int[][] offs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-2, 0}, {2, 0}};
-		for (int[] o : offs) core(s, px, x, baseline, 1f, rgb, align, false, 45, o[0], o[1]);
-		core(s, px, x, baseline, 1f, rgb, align, true, 255, 0, 0);
+		for (int[] o : offs) core(s, f, px, x, baseline, 1f, rgb, align, false, 45, o[0], o[1]);
+		core(s, f, px, x, baseline, 1f, rgb, align, true, 255, 0, 0);
 	}
 
 	/** Width of a styled component in current pose units, at this mockup size. */
 	public static float textWidth(net.minecraft.network.chat.Component c, float px) {
 		int k = fontPx(px);
-		return Minecraft.getInstance().font.width(c) * k / (pose().m00() * guiScale());
+		return Minecraft.getInstance().font.width(kode(c)) * 2 * kn(k) / (pose().m00() * guiScale());
 	}
 
 	/** Styled component (keeps its own colors / fonts), left-aligned at x, vertically centered on its capitals at y. */
@@ -483,12 +609,13 @@ public final class Draw {
 		Matrix3x2fStack p = pose();
 		org.joml.Vector2f v = p.transformPosition(x, y, new org.joml.Vector2f());
 		int X = Math.round(v.x * G);
-		int Y = Math.round(v.y * G - CAP * k * 0.5f);
+		int n = kn(k);
+		int Y = Math.round(v.y * G - (5 * n + 4.5f * n));
 		p.pushMatrix();
 		p.identity();
 		p.translate(X / (float) G, Y / (float) G);
-		p.scale(k / (float) G);
-		g.text(font, c, 0, 0, argb(0xFFFFFF, a), shadow);
+		p.scale(kodeScale(k, G));
+		g.text(font, kode(c), 0, 0, argb(0xFFFFFF, a), shadow);
 		p.popMatrix();
 	}
 

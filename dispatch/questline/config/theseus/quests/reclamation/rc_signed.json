@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:iron_axe"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Reclamation Badge",
+    "description": [
+      "You signed on with Reclamation. The guild ranks you by your path level.",
+      "Ticks off on its own if Reclamation is your path."
+    ],
+    "groups": {
+      "Reclamation Guild": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a1_registrar"
+  ],
+  "tasks": {
+    "adv_signed_reclamation": {
+      "type": "theseus:advancement",
+      "title": "Be on the Reclamation path",
+      "advancement": "senko_quests:signed/reclamation"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "Reward",
+      "command": "function senko_quests:reward/rc_signed"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": true
+  },
+  "senko": {
+    "difficulty": "trivial"
+  }
+}

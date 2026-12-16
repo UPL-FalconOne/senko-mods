@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "check": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "senko.path": {
+              "min": 5,
+              "max": 5
+            },
+            "senko.q.lvl": {
+              "min": 30
+            }
+          }
+        }
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

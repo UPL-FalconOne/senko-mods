@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:ender_pearl"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Ronin Expert",
+    "description": [
+      "Reach Ronin level 51, then hand the guild 16 ender pearls.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Ronin Guild": {
+        "position": [
+          210,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "ro_journeyman"
+  ],
+  "tasks": {
+    "adv_ronin_expert": {
+      "type": "theseus:advancement",
+      "title": "Reach Ronin level 51",
+      "advancement": "senko_quests:ronin/expert"
+    },
+    "turnin_ender_pearl": {
+      "type": "theseus:item",
+      "title": "Hand in 16 ender pearls",
+      "item": "minecraft:ender_pearl",
+      "amount": 16,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:ender_pearl"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,500 Ryō",
+      "command": "function senko_quests:reward/ro_expert"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

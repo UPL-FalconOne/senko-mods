@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:ghast_tear"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Crying Static",
+    "description": [
+      "Ghosts of the Old Net, part 4 of 4.",
+      "Final reward: Night-Shift Grave Spade (Epic)."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          210,
+          180
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_ghosts_3"
+  ],
+  "tasks": {
+    "kill_ghast": {
+      "type": "theseus:kill_entity",
+      "title": "Kill 10 ghasts",
+      "entity": "minecraft:ghast",
+      "amount": 10
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "5,000 Ryō",
+      "command": "function senko_quests:reward/hc_ghosts_4"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Archivist Fumi · Sealed Archive",
+    "difficulty": "deadly"
+  }
+}

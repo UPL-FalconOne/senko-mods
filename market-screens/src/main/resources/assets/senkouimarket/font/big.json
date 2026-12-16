@@ -1,0 +1,28 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "senkouimarket:tektur.ttf",
+      "size": 10.5,
+      "oversample": 4.0,
+      "shift": [
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "type": "ttf",
+      "file": "senkouimarket:plexjp_ryo.ttf",
+      "size": 10.5,
+      "oversample": 2.0,
+      "shift": [
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/unifont"
+    }
+  ]
+}

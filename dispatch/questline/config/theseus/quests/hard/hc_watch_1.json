@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:zombie_head"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Hold the Line",
+    "description": [
+      "The Last Watch, part 1 of 4.",
+      "Starts with a quest giver."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_outer_wards"
+  ],
+  "tasks": {
+    "talk_captain": {
+      "type": "theseus:advancement",
+      "title": "Talk to the Last Watch Captain",
+      "advancement": "senko_quests:talk/hc_watch_1"
+    },
+    "kill_zombie": {
+      "type": "theseus:kill_entity",
+      "title": "Kill 100 zombies",
+      "entity": "minecraft:zombie",
+      "amount": 100
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,000 Ryō",
+      "command": "function senko_quests:reward/hc_watch_1"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": true,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Captain Kuroda · The Last Watch",
+    "difficulty": "hard"
+  }
+}

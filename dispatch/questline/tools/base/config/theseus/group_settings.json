@@ -1,0 +1,14 @@
+{
+  "Arrival in Senkō Bay": {
+    "icon": "minecraft:oak_boat",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Deepcore Guild": {
+    "icon": "minecraft:iron_pickaxe",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  }
+}

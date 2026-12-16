@@ -2,6 +2,8 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
+version = project.mod_version
+
 base { archivesName = project.archives_base_name }
 
 dependencies {

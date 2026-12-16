@@ -1,0 +1,97 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:iron_chestplate"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/gears.png",
+    "title": "Last Watch Kit",
+    "description": [
+      "The Last Watch stood the seawall in iron. Kit yourself out the same way."
+    ],
+    "groups": {
+      "Act 2: Salt and Steel": {
+        "position": [
+          280,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a2_night_shift"
+  ],
+  "tasks": {
+    "hold_iron_helmet": {
+      "type": "theseus:item",
+      "title": "Have 1 iron helmet",
+      "item": "minecraft:iron_helmet",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:iron_helmet"
+      }
+    },
+    "hold_iron_chestplate": {
+      "type": "theseus:item",
+      "title": "Have 1 iron chestplate",
+      "item": "minecraft:iron_chestplate",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "hold_iron_leggings": {
+      "type": "theseus:item",
+      "title": "Have 1 iron leggings",
+      "item": "minecraft:iron_leggings",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:iron_leggings"
+      }
+    },
+    "hold_iron_boots": {
+      "type": "theseus:item",
+      "title": "Have 1 iron boots",
+      "item": "minecraft:iron_boots",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:iron_boots"
+      }
+    },
+    "hold_shield": {
+      "type": "theseus:item",
+      "title": "Have 1 shield",
+      "item": "minecraft:shield",
+      "amount": 1,
+      "collection": "automatic",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:shield"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "400 Ryō",
+      "command": "function senko_quests:reward/a2_last_watch_kit"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "fair"
+  }
+}

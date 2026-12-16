@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:pumpkin_pie"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Greenline Master",
+    "description": [
+      "Reach Greenline level 65, then hand the guild 32 pumpkin pies.",
+      "The items are taken when you submit them."
+    ],
+    "groups": {
+      "Greenline Guild": {
+        "position": [
+          280,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "gl_expert"
+  ],
+  "tasks": {
+    "adv_greenline_master": {
+      "type": "theseus:advancement",
+      "title": "Reach Greenline level 65",
+      "advancement": "senko_quests:greenline/master"
+    },
+    "turnin_pumpkin_pie": {
+      "type": "theseus:item",
+      "title": "Hand in 32 pumpkin pies",
+      "item": "minecraft:pumpkin_pie",
+      "amount": 32,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:pumpkin_pie"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "10,000 Ryō",
+      "command": "function senko_quests:reward/gl_master"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

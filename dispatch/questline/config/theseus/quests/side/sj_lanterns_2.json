@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:sea_lantern"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Harbor Lights",
+    "description": [
+      "Lantern Makers, part 2 of 3."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          70,
+          240
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_lanterns_1"
+  ],
+  "tasks": {
+    "turnin_sea_lantern": {
+      "type": "theseus:item",
+      "title": "Hand in 16 sea lanterns",
+      "item": "minecraft:sea_lantern",
+      "amount": 16,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:sea_lantern"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "750 Ryō",
+      "command": "function senko_quests:reward/sj_lanterns_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Engineer Hikaru · Grid Works",
+    "difficulty": "fair"
+  }
+}

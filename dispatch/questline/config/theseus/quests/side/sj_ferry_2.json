@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:saddle"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/pentagons.png",
+    "title": "Overland Route",
+    "description": [
+      "Ferry Lines, part 2 of 3."
+    ],
+    "groups": {
+      "Side Jobs": {
+        "position": [
+          70,
+          180
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "sj_ferry_1"
+  ],
+  "tasks": {
+    "stat_horse_one_cm": {
+      "type": "theseus:stat",
+      "title": "Ride 1 km on a horse",
+      "stat": "minecraft:horse_one_cm",
+      "target": 100000
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "750 Ryō",
+      "command": "function senko_quests:reward/sj_ferry_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Dockmaster Hamada · Pier Nine",
+    "difficulty": "fair"
+  }
+}

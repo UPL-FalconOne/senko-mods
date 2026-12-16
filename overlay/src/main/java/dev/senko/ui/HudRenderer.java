@@ -159,7 +159,7 @@ public final class HudRenderer {
 		float pulse = 0;
 		if (!creative && hp / max < 0.3f) pulse = 0.55f + 0.45f * (float) Math.sin(System.currentTimeMillis() / 1000.0 * Math.PI * 2 * 1.2);
 
-		strip(0, 294, 0, 157, CY, MG, pulse, 3, 204);
+		strip(0, 294, 0, 157, CY, MG, pulse, 3, GLASS_A);
 		if (Draw.hideContent) return;
 		text(playerName(p), ZEN, 15, x, y - 16, rgb(235, 250, 255), LEFT, true);
 
@@ -348,7 +348,7 @@ public final class HudRenderer {
 	private static void drawHotbar(Player p) {
 		Inventory inv = p.getInventory();
 		Config c = Config.get();
-		strip(0, 635, 0, 157, CY, MG, 0, 4, 204);
+		strip(0, 635, 0, 157, CY, MG, 0, 4, GLASS_A);
 		if (Draw.hideContent) return;
 		int sel = inv.getSelectedSlot();
 		for (int i = 0; i < 9; i++) {
@@ -456,7 +456,7 @@ public final class HudRenderer {
 		float ch = 34 + 6 + PITCH * nrows + 23;
 		float y = (157 - ch) / 2f + 34;
 		int hcol = t.rank.color;
-		strip(0, 294, 0, 157, hcol, hcol == CY ? MG : CY, 0, 5, 204);   // flipped: accent on top, cyan below
+		strip(0, 294, 0, 157, hcol, hcol == CY ? MG : CY, 0, 5, GLASS_A);   // flipped: accent on top, cyan below
 		if (Draw.hideContent) return;
 		float f = Math.max(0, Math.min(1, t.hp / t.max));
 

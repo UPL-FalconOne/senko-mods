@@ -39,7 +39,7 @@ import static dev.senko.ui.Draw.*;
  */
 public final class LookAt {
 	static final float H = 28, PAD = 10, ROW_CY = 14;
-	static final int GREEN = rgb(120, 230, 150), RED = rgb(255, 50, 60), BG_A = 89;   // ~35%
+	static final int GREEN = rgb(120, 230, 150), RED = rgb(255, 50, 60), BG_A = 128;   // 50% (Dec 14)
 	static final long FADE_MS = 150;
 
 	static final String[] CHECK = {"......X", ".....X.", "X...X..", ".X.X...", "..X...."};
@@ -210,9 +210,9 @@ public final class LookAt {
 		var font = Minecraft.getInstance().font;
 		int w = 0;
 		if (!v.icon.isEmpty()) w += iconS(k) + 6 * k;
-		w += font.width(v.name) * k;
-		if (v.mod != null) w += 8 * k + font.width(v.mod) * k;
-		if (v.extra != null) w += 8 * k + font.width(v.extra) * k;
+		w += Draw.kw(v.name, k);
+		if (v.mod != null) w += 8 * k + Draw.kw(v.mod, k);
+		if (v.extra != null) w += 8 * k + Draw.kw(v.extra, k);
 		if (v.tool != null) w += 10 * k + iconS(k) + 3 * k + 7 * k;
 		return w;
 	}
@@ -259,9 +259,9 @@ public final class LookAt {
 				x += S + 6 * k;
 			}
 			InfoPanel.text(v.name, x, top, k, rgb(235, 242, 252));
-			x += font.width(v.name) * k;
-			if (v.mod != null) { x += 8 * k; InfoPanel.text(v.mod, x, top, k, InfoPanel.DIMC); x += font.width(v.mod) * k; }
-			if (v.extra != null) { x += 8 * k; InfoPanel.text(v.extra, x, top, k, GREEN); x += font.width(v.extra) * k; }
+			x += Draw.kw(v.name, k);
+			if (v.mod != null) { x += 8 * k; InfoPanel.text(v.mod, x, top, k, InfoPanel.DIMC); x += Draw.kw(v.mod, k); }
+			if (v.extra != null) { x += 8 * k; InfoPanel.text(v.extra, x, top, k, GREEN); x += Draw.kw(v.extra, k); }
 			if (v.tool != null) {
 				x += 10 * k;
 				if (fade > 0.35f) item(v.tool, x, iy, S);

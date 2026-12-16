@@ -1,0 +1,51 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 3.5,
+        " ": 3.5
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "senkouidispatch:font/kode_mono.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": [
+        "!\"#$%&'()*+,-./0",
+        "123456789:;<=>?@",
+        "ABCDEFGHIJKLMNOP",
+        "QRSTUVWXYZ[\\]^_`",
+        "abcdefghijklmnop",
+        "qrstuvwxyz{|}~¡¢",
+        "£¤¥¦§¨©ª«¬®¯°±²³",
+        "´¶·¸¹º»¼½¾¿ÀÁÂÃÄ",
+        "ÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔ",
+        "ÕÖ×ØÙÚÛÜÝÞßàáâãä",
+        "åæçèéêëìíîïðñòóô",
+        "õö÷øùúûüýþÿĀāĂăĄ",
+        "ąĆćĊċČčĎďĐđĒēĖėĘ",
+        "ęĚěĞğĠġĢģĦħĪīĮįİ",
+        "ıĲĳĶķĹĺĻļĽľŁłŃńŅ",
+        "ņŇňŌōŐőŒœŔŕŘřŚśŞ",
+        "şŠšŤťŪūŮůŰűŲųŴŵŶ",
+        "ŷŸŹźŻżŽžȘșȚțȷ\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "ttf",
+      "file": "senkouidispatch:plexjp_ryo.ttf",
+      "size": 7.0,
+      "oversample": 4.0,
+      "shift": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/unifont"
+    }
+  ]
+}

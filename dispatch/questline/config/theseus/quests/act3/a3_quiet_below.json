@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:sculk"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Quiet Below",
+    "description": [
+      "The Deep Survey Crew went quiet somewhere down here. Find the ancient city."
+    ],
+    "groups": {
+      "Act 3: Ghosts of the Old Net": {
+        "position": [
+          210,
+          70
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a3_sealed_archive"
+  ],
+  "tasks": {
+    "find_ancient_city": {
+      "type": "theseus:structure",
+      "title": "Find a ancient city",
+      "structures": "minecraft:ancient_city"
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "1,500 Ryō",
+      "command": "function senko_quests:reward/a3_quiet_below"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "hard"
+  }
+}

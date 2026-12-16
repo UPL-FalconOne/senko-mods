@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:coal"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/hexagons.png",
+    "title": "Deepcore Apprentice",
+    "subtitle": "Level 10",
+    "description": [
+      "Reach Deepcore level 10, then hand the guild a load of coal for the furnaces.",
+      "The items are taken when you submit them. Pays 500 Ryō."
+    ],
+    "groups": {
+      "Deepcore Guild": {
+        "position": [
+          70,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "dc_signed"
+  ],
+  "tasks": {
+    "level": {
+      "type": "theseus:advancement",
+      "title": "Reach Deepcore level 10",
+      "advancement": "senko_quests:deepcore/apprentice"
+    },
+    "turn_in": {
+      "type": "theseus:item",
+      "title": "Hand in 64 coal",
+      "item": "minecraft:coal",
+      "amount": 64,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:coal"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "Rank pay: 500 Ryō",
+      "command": "function senko_quests:reward/dc_apprentice"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true
+  },
+  "senko": {
+    "difficulty": "easy"
+  }
+}

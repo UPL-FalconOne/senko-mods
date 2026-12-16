@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:shulker_shell"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/octagons.png",
+    "title": "Shulker Cargo",
+    "description": [
+      "The Zaibatsu wants shulker shells for cargo boxes. Bring ten."
+    ],
+    "groups": {
+      "Act 4: Lights Out": {
+        "position": [
+          350,
+          0
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "a4_borrowed_wings"
+  ],
+  "tasks": {
+    "turnin_shulker_shell": {
+      "type": "theseus:item",
+      "title": "Hand in 10 shulker shells",
+      "item": "minecraft:shulker_shell",
+      "amount": 10,
+      "collection": "consume",
+      "icon": {
+        "type": "theseus:item",
+        "item": "minecraft:shulker_shell"
+      }
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "2,500 Ryō",
+      "command": "function senko_quests:reward/a4_shulker_cargo"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "difficulty": "deadly"
+  }
+}

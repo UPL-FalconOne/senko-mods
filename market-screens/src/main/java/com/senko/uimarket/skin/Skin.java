@@ -38,8 +38,9 @@ public abstract class Skin {
     static final int HOVER = 0x242EE6E6, TRACK = 0x142EE6E6;
 
     /** Minecraft's built-in Unifont ("Force Unicode Font" font). No font file is shipped. */
-    static final FontDescription UNIFONT = new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouimarket", "plex")); // IBM Plex Mono + Plex JP 両 (Talon, Dec 11)
-    static final Identifier OVERLAY = id("textures/gui/overlay.png");
+    static final FontDescription UNIFONT = new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouimarket", "body")); // Kode Mono pixel font + Plex JP 両 (Dec 16)
+    /** Headers (the ZAIBATSU-OS title bar): Tektur (Dec 16). */
+    static final FontDescription HEAD = new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouimarket", "head"));
 
     public enum Input { PICKUP, QUICK_MOVE, THROW }
     public record Click(int slot, int button, Input input) {}
@@ -77,7 +78,7 @@ public abstract class Skin {
         rebuild(mc, title);
     }
 
-    /** Spacing rule (Talon, Dec 11): 6 units between every rule, text line, button row and the panel's bottom edge. */
+    /** Spacing rule (Dec 11): 6 units between every rule, text line, button row and the panel's bottom edge. */
     static final int G = 6, NAV_RULE = 213, NAV_Y = 219;
 
     /** Panel height; screens with little content (confirm, number, search boxes) shrink to fit. */
@@ -95,9 +96,9 @@ public abstract class Skin {
         int mx = mouseX - left, my = mouseY - top;
         int ph = panelH();
         if (ph == H) {
+            Glass.draw(g, left, top, left + W, top + H, 4);
+            // the texture now holds only the baked dashed rules (the glass is drawn live)
             g.blit(RenderPipelines.GUI_TEXTURED, background(), left, top, 0f, 0f, W, H, W * 2, H * 2, W * 2, H * 2);
-            // Scanlines go on the background, under the text, so letters stay clean.
-            g.blit(RenderPipelines.GUI_TEXTURED, OVERLAY, left, top, 0f, 0f, W, H, W * 2, H * 2, W * 2, H * 2);
         } else {
             glass(g, left, top, ph);
         }
@@ -137,7 +138,7 @@ public abstract class Skin {
 
     protected final boolean present(int i) { return !Ec.isFiller(stack(i)); }
 
-    /** Text scale (Talon, Dec 11: smaller text at GUI scale 2). Widths in Labels are already scaled. */
+    /** Text scale (Dec 11: smaller text at GUI scale 2). Widths in Labels are already scaled. */
     static final float TS = 1.0f;
     static int tw(Font f, Component c) { return (int) Math.ceil(f.width(c) * TS); }
 
@@ -152,6 +153,12 @@ public abstract class Skin {
 
     protected static Component uni(String s) { return Component.literal(s).withStyle(st -> st.withFont(UNIFONT)); }
 
+    /** Header text in Tektur. */
+    protected static Label head(Font font, String s) {
+        Component c = Component.literal(s).withStyle(st -> st.withFont(HEAD));
+        return new Label(c, tw(font, c));
+    }
+
     protected static Label label(Font font, String s) {
         Component c = uni(s);
         return new Label(c, tw(font, c));
@@ -165,17 +172,11 @@ public abstract class Skin {
         stext(g, f, l.text(), right - l.width(), y, color);
     }
 
-    /** Short panels: the same glass as the textures (Senko UI navy at 80%, scanlines, header rule at 18), drawn live. */
+    /** Short panels: the family glass (see Glass) plus the header rule at 18, drawn live. */
     private static void glass(GuiGraphicsExtractor g, int x, int y, int h) {
-        int c = 0xCC060812, cut = 4;
-        g.fill(x, y + cut, x + W, y + h - cut, c);
-        for (int i = 0; i < cut; i++) {
-            g.fill(x, y + i, x + W - (cut - i), y + i + 1, c);
-            g.fill(x + (cut - i), y + h - 1 - i, x + W, y + h - i, c);
-        }
+        Glass.draw(g, x, y, x + W, y + h, 4);
         g.pose().pushMatrix();
         g.pose().scale(0.5f, 0.5f);
-        for (int yy = (y + 2) * 2 + 1; yy < (y + h - 2) * 2; yy += 4) g.fill(x * 2 + 2, yy, (x + W) * 2 - 2, yy + 1, 0x0FFFFFFF);
         int ry = (y + 18) * 2;
         for (int xx = (x + 7) * 2; xx < (x + W - 7) * 2; xx += 7) g.fill(xx, ry, Math.min(xx + 4, (x + W - 7) * 2), ry + 1, 0x5A2EE6E6);
         g.pose().popMatrix();

@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "theseus:item",
+      "item": "minecraft:prismarine_shard"
+    },
+    "icon_background": "theseus:textures/gui/quest_backgrounds/diamonds.png",
+    "title": "Elder Watch",
+    "description": [
+      "The Drowned Line, part 2 of 4."
+    ],
+    "groups": {
+      "Hard Contracts": {
+        "position": [
+          70,
+          120
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "hc_drowned_1"
+  ],
+  "tasks": {
+    "kill_elder_guardian": {
+      "type": "theseus:kill_entity",
+      "title": "Kill 3 elder guardians",
+      "entity": "minecraft:elder_guardian",
+      "amount": 3
+    }
+  },
+  "rewards": {
+    "pay": {
+      "type": "theseus:command",
+      "title": "4,000 Ryō",
+      "command": "function senko_quests:reward/hc_drowned_2"
+    }
+  },
+  "settings": {
+    "individual_progress": true,
+    "showDependencyArrow": true,
+    "unlockNotification": false,
+    "autoClaimRewards": false
+  },
+  "senko": {
+    "giver": "Dockmaster Hamada · Pier Nine",
+    "difficulty": "deadly"
+  }
+}
