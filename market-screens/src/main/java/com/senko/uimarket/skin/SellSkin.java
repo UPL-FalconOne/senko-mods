@@ -41,7 +41,7 @@ final class SellSkin extends Skin {
         Font f = mc.font;
         list.clear();
         buttons.clear();
-        sys = label(f, SYS);
+        sys = head(f, SYS);
         path = label(f, "> SELL ITEMS // DROP ITEMS IN");
         yen = label(f, Ec.symPrefix());
         balWord = label(f, "BAL");

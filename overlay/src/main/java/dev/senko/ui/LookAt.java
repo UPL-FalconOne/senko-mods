@@ -210,9 +210,9 @@ public final class LookAt {
 		var font = Minecraft.getInstance().font;
 		int w = 0;
 		if (!v.icon.isEmpty()) w += iconS(k) + 6 * k;
-		w += Draw.pw(v.name) * k;
-		if (v.mod != null) w += 8 * k + Draw.pw(v.mod) * k;
-		if (v.extra != null) w += 8 * k + Draw.pw(v.extra) * k;
+		w += Draw.kw(v.name, k);
+		if (v.mod != null) w += 8 * k + Draw.kw(v.mod, k);
+		if (v.extra != null) w += 8 * k + Draw.kw(v.extra, k);
 		if (v.tool != null) w += 10 * k + iconS(k) + 3 * k + 7 * k;
 		return w;
 	}
@@ -259,9 +259,9 @@ public final class LookAt {
 				x += S + 6 * k;
 			}
 			InfoPanel.text(v.name, x, top, k, rgb(235, 242, 252));
-			x += Draw.pw(v.name) * k;
-			if (v.mod != null) { x += 8 * k; InfoPanel.text(v.mod, x, top, k, InfoPanel.DIMC); x += Draw.pw(v.mod) * k; }
-			if (v.extra != null) { x += 8 * k; InfoPanel.text(v.extra, x, top, k, GREEN); x += Draw.pw(v.extra) * k; }
+			x += Draw.kw(v.name, k);
+			if (v.mod != null) { x += 8 * k; InfoPanel.text(v.mod, x, top, k, InfoPanel.DIMC); x += Draw.kw(v.mod, k); }
+			if (v.extra != null) { x += 8 * k; InfoPanel.text(v.extra, x, top, k, GREEN); x += Draw.kw(v.extra, k); }
 			if (v.tool != null) {
 				x += 10 * k;
 				if (fade > 0.35f) item(v.tool, x, iy, S);

@@ -13,24 +13,52 @@ public final class Draw {
 	public static final int CY = 0x3CEBF5, MG = 0xFF3CAA, AM = 0xFFB03C, VI = 0xB9C6DC, XPC = 0xC878FF,
 			AIR = 0x78C8FF, MNT = 0x78E696, PUR = 0xA335EE, ORG = 0xFF8000, DARK = 0x060812;
 
-	/** IBM Plex Mono Medium: the one font of every Senkō UI mod (Talon, Dec 14). ZEN / AUDIO are kept as names for the old
-	 * call sites; all HUD text is Plex now. Size 10 puts the capitals 7 units tall with the baseline at 7, like vanilla. */
-	public static final FontDescription PLEX = new FontDescription.Resource(SenkoUi.id("plex"));
-	public static final FontDescription ZEN = PLEX, AUDIO = PLEX;
+	/**
+	 * Senkō UI fonts (Talon, Dec 15): Tektur SemiBold for big text (names, big numbers, headers), Kode Mono (a pixel font
+	 * baked at 12 px for GUI scale 2) for small text. Tektur is loaded at size 10 so its capitals are 7 units tall with
+	 * the baseline at 7, like vanilla. Kode Mono's sheet has 2 pixels per font unit, capitals 9 sheet px tall starting 5
+	 * sheet px below the glyph top; it is always drawn at a whole number of screen pixels per sheet pixel so it stays crisp.
+	 */
+	public static final FontDescription TEKTUR = new FontDescription.Resource(SenkoUi.id("tektur"));
+	public static final FontDescription KODE = new FontDescription.Resource(SenkoUi.id("kode_mono"));
+	/** Old names: ZEN (display) is Tektur, AUDIO (labels) is Kode Mono; AUDIO text of 20+ px switches to Tektur. */
+	public static final FontDescription ZEN = TEKTUR, AUDIO = KODE;
 
-	public static net.minecraft.network.chat.Component plex(String s) {
-		return net.minecraft.network.chat.Component.literal(s).withStyle(st -> st.withFont(PLEX));
+	public static net.minecraft.network.chat.Component kode(String s) {
+		return net.minecraft.network.chat.Component.literal(s).withStyle(st -> st.withFont(KODE));
 	}
 
-	/** The component with Plex as its base font (parts that set their own font keep it). */
-	public static net.minecraft.network.chat.Component plex(net.minecraft.network.chat.Component c) {
-		return c.copy().withStyle(st -> st.withFont(PLEX));
+	public static net.minecraft.network.chat.Component big(String s) {
+		return net.minecraft.network.chat.Component.literal(s).withStyle(st -> st.withFont(TEKTUR));
 	}
 
-	/** Width of a string in Plex, in font units. */
-	public static int pw(String s) { return Minecraft.getInstance().font.width(plex(s)); }
+	/** The component with Kode Mono as its base font (parts that set their own font keep it). */
+	public static net.minecraft.network.chat.Component kode(net.minecraft.network.chat.Component c) {
+		return c.copy().withStyle(st -> st.withFont(KODE));
+	}
 
-	/** Longest prefix of s that is at most w font units wide in Plex. */
+	/** Width of a string in Kode Mono, in font units. */
+	public static int pw(String s) { return Minecraft.getInstance().font.width(kode(s)); }
+
+	/** Width of a string in Tektur, in font units. */
+	public static int bw(String s) { return Minecraft.getInstance().font.width(big(s)); }
+
+	/** Kode Mono screen pixels per sheet pixel for text that vanilla drew at k screen px per font unit. */
+	public static int kn(int k) { return Math.max(1, Math.round(k * 7f / 9f)); }
+
+	/** Width in screen pixels of Kode Mono text drawn for vanilla size k. */
+	public static int kw(String s, int k) { return pw(s) * 2 * kn(k); }
+
+	/** Pose scale (GUI units per font unit) for Kode Mono at vanilla size k. */
+	public static float kodeScale(int k, int G) { return 2f * kn(k) / G; }
+
+	/**
+	 * Where Kode Mono's origin goes, in screen px, relative to the top of the 7k-tall capital box vanilla text used:
+	 * its (smaller) capitals end up centred in that box.
+	 */
+	public static int kodeY(int k) { int n = kn(k); return Math.round((7 * k - 9 * n) / 2f) - 5 * n; }
+
+	/** Longest prefix of s that is at most w font units wide in Kode Mono. */
 	public static String fit(String s, int w) {
 		int n = s.length();
 		while (n > 0 && pw(s.substring(0, n)) > w) n--;
@@ -506,32 +534,37 @@ public final class Draw {
 		return Math.max(1, Math.round(0.72f * px * physPerDesign / CAP));
 	}
 
+	private static boolean isBig(FontDescription f, float px) { return f == TEKTUR || px >= 20; }
+
+	/** Width in screen px of s drawn by core() at vanilla size k. */
+	private static int physW(String s, boolean big, int k) { return big ? bw(s) * k : kw(s, k); }
+
 	/** Width in design px (current pose units). */
 	public static float textWidth(String s, FontDescription f, float px) {
 		int k = fontPx(px);
-		return pw(s) * k / (pose().m00() * guiScale());
+		return physW(s, isBig(f, px), k) / (pose().m00() * guiScale());
 	}
 
 	/** Draw text with its baseline at y. */
 	public static void text(String s, FontDescription f, float px, float x, float baseline, int rgb, int align, boolean shadow) {
-		core(s, px, x, baseline, 1f, rgb, align, shadow, 255, 0, 0);
+		core(s, f, px, x, baseline, 1f, rgb, align, shadow, 255, 0, 0);
 	}
 
 	/** Draw text vertically centered (on its capitals) at y. */
 	public static void textMid(String s, FontDescription f, float px, float x, float y, int rgb, int align, boolean shadow) {
-		core(s, px, x, y, 0.5f, rgb, align, shadow, 255, 0, 0);
+		core(s, f, px, x, y, 0.5f, rgb, align, shadow, 255, 0, 0);
 	}
 
 	/** Draw text with the top of its capitals at y. */
 	public static void textTop(String s, FontDescription f, float px, float x, float top, int rgb, int align, boolean shadow, int a) {
-		core(s, px, x, top, 0f, rgb, align, shadow, a, 0, 0);
+		core(s, f, px, x, top, 0f, rgb, align, shadow, a, 0, 0);
 	}
 
 	/**
 	 * @param yAnchor 1 = y is the baseline, 0.5 = y is the middle of the capitals, 0 = y is the top of the capitals
 	 * @param ox,oy   extra offset in physical pixels (for glow copies)
 	 */
-	private static void core(String s, float px, float x, float y, float yAnchor, int rgb, int align, boolean shadow, int a, int ox, int oy) {
+	private static void core(String s, FontDescription f, float px, float x, float y, float yAnchor, int rgb, int align, boolean shadow, int a, int ox, int oy) {
 		if (hideContent) return;
 		s = dec(s);
 		var font = Minecraft.getInstance().font;
@@ -539,28 +572,31 @@ public final class Draw {
 		int k = fontPx(px);
 		Matrix3x2fStack p = pose();
 		org.joml.Vector2f v = p.transformPosition(x, y, new org.joml.Vector2f());
-		int wPhys = pw(s) * k;
+		boolean big = isBig(f, px);
+		int wPhys = physW(s, big, k);
 		int X = Math.round(v.x * G) - wPhys * align / 2 + ox;
-		int Y = Math.round(v.y * G - CAP * k * yAnchor) + oy;
+		int Y;
+		if (big) Y = Math.round(v.y * G - CAP * k * yAnchor) + oy;
+		else { int n = kn(k); Y = Math.round(v.y * G - (5 * n + 9 * n * yAnchor)) + oy; }
 		p.pushMatrix();
 		p.identity();
 		p.translate(X / (float) G, Y / (float) G);
-		p.scale(k / (float) G);
-		g.text(font, plex(s), 0, 0, argb(rgb, a), shadow);
+		p.scale(big ? k / (float) G : kodeScale(k, G));
+		g.text(font, big ? big(s) : kode(s), 0, 0, argb(rgb, a), shadow);
 		p.popMatrix();
 	}
 
 	/** Text with a soft colored glow (big HP numbers). */
 	public static void glowText(String s, FontDescription f, float px, float x, float baseline, int rgb, int align) {
 		int[][] offs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-2, 0}, {2, 0}};
-		for (int[] o : offs) core(s, px, x, baseline, 1f, rgb, align, false, 45, o[0], o[1]);
-		core(s, px, x, baseline, 1f, rgb, align, true, 255, 0, 0);
+		for (int[] o : offs) core(s, f, px, x, baseline, 1f, rgb, align, false, 45, o[0], o[1]);
+		core(s, f, px, x, baseline, 1f, rgb, align, true, 255, 0, 0);
 	}
 
 	/** Width of a styled component in current pose units, at this mockup size. */
 	public static float textWidth(net.minecraft.network.chat.Component c, float px) {
 		int k = fontPx(px);
-		return Minecraft.getInstance().font.width(plex(c)) * k / (pose().m00() * guiScale());
+		return Minecraft.getInstance().font.width(kode(c)) * 2 * kn(k) / (pose().m00() * guiScale());
 	}
 
 	/** Styled component (keeps its own colors / fonts), left-aligned at x, vertically centered on its capitals at y. */
@@ -573,12 +609,13 @@ public final class Draw {
 		Matrix3x2fStack p = pose();
 		org.joml.Vector2f v = p.transformPosition(x, y, new org.joml.Vector2f());
 		int X = Math.round(v.x * G);
-		int Y = Math.round(v.y * G - CAP * k * 0.5f);
+		int n = kn(k);
+		int Y = Math.round(v.y * G - (5 * n + 4.5f * n));
 		p.pushMatrix();
 		p.identity();
 		p.translate(X / (float) G, Y / (float) G);
-		p.scale(k / (float) G);
-		g.text(font, plex(c), 0, 0, argb(0xFFFFFF, a), shadow);
+		p.scale(kodeScale(k, G));
+		g.text(font, kode(c), 0, 0, argb(0xFFFFFF, a), shadow);
 		p.popMatrix();
 	}
 

@@ -31,7 +31,7 @@ final class HubSkin extends Skin {
     private record Entry(Label num, Label name, Hit hit) {}
 
     private final List<Entry> entries = new ArrayList<>();
-    private static final net.minecraft.network.chat.FontDescription BIG = new net.minecraft.network.chat.FontDescription.Resource(net.minecraft.resources.Identifier.fromNamespaceAndPath("senkouimarket", "plex_big"));
+    private static final net.minecraft.network.chat.FontDescription BIG = new net.minecraft.network.chat.FontDescription.Resource(net.minecraft.resources.Identifier.fromNamespaceAndPath("senkouimarket", "big"));
     private static net.minecraft.network.chat.Component big(Label l) { return net.minecraft.network.chat.Component.literal(l.text().getString()).withStyle(st -> st.withFont(BIG)); }
 
     private Label menuTitle, sys, user, balTitle, balAmount, yen, daily, close, admin;
@@ -44,7 +44,7 @@ final class HubSkin extends Skin {
     protected void rebuild(Minecraft mc, Component title) {
         Font f = mc.font;
         entries.clear();
-        sys = label(f, SYS);
+        sys = head(f, SYS);
         menuTitle = label(f, "> MAIN MENU");
         user = label(f, "USER: " + (mc.player == null ? "" : upper(mc.player.getName())));
 

@@ -191,7 +191,7 @@ public final class ChatHud {
 		QuadBatch.fill(gg, X0, Y0 - 1, X1, Y0, argb(CY, 45));
 		QuadBatch.fill(gg, X0, Y1, X1, Y1 + 1, argb(CY, 45));
 		p.popMatrix();
-		gg.text(mc().font, Draw.plex(">"), x0 + 3, y0 + 3, argb(CY, 255), true);
+		gg.text(mc().font, Draw.kode(">"), x0 + 3, y0 + 3, argb(CY, 255), true);
 		QuadBatch.flush();
 	}
 
@@ -304,13 +304,13 @@ public final class ChatHud {
 		p.scale((float) s);
 		for (int i = 0; i < rows.length; i++) {
 			int y = -(rows.length - i) * lineH() + 1;
-			gg.text(font, Draw.plex(rows[i][0]), 4, y, argb(STAMP, 255), true);
+			gg.text(font, Draw.kode(rows[i][0]), 4, y, argb(STAMP, 255), true);
 			int tx = 4 + TS_W;
-			gg.text(font, Draw.plex(rows[i][1]), tx, y, argb(cols[i], 255), true);
+			gg.text(font, Draw.kode(rows[i][1]), tx, y, argb(cols[i], 255), true);
 			tx += Draw.pw(rows[i][1]);
-			gg.text(font, Draw.plex(rows[i][2]), tx, y, argb(SEP, 255), true);
+			gg.text(font, Draw.kode(rows[i][2]), tx, y, argb(SEP, 255), true);
 			tx += Draw.pw(rows[i][2]);
-			gg.text(font, Draw.plex(rows[i][3]), tx, y, argb(0xFFFFFF, 255), true);
+			gg.text(font, Draw.kode(rows[i][3]), tx, y, argb(0xFFFFFF, 255), true);
 		}
 		p.popMatrix();
 		inputBar(gg);

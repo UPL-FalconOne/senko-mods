@@ -179,7 +179,7 @@ public final class MinimapFrame {
 				double sx = Math.sin(th), sy = -Math.cos(th);
 				double t = Math.min(Math.abs(sx) < 1e-4 ? 1e9 : hx / Math.abs(sx), Math.abs(sy) < 1e-4 ? 1e9 : hy / Math.abs(sy));
 				int px = (int) Math.round(cx + sx * t), py = (int) Math.round(cy + sy * t);
-				int tw = Draw.pw(L[i]) * lk;
+				int tw = Draw.kw(L[i], lk);
 				int bw = tw / 2 + G;
 				QuadBatch.fill(gg, px - bw, py - ch, px - bw + 2 * bw, py - ch + 2 * ch, argb(DARK, 235));
 				InfoPanel.text(L[i], px - tw / 2, py - ch + G, lk, i == 0 ? CY : STEEL);
@@ -191,11 +191,11 @@ public final class MinimapFrame {
 
 	/** One label line, centred, crisp (InfoPanel's pixel text), trimmed with "..." only if it still doesn't fit. */
 	private static void label(Font font, String s, int cx, int top, int k, int maxW, int rgb) {
-		if (Draw.pw(s) * k > maxW) {
-			int avail = maxW / k - Draw.pw("...");
+		if (Draw.kw(s, k) > maxW) {
+			int avail = maxW / (2 * Draw.kn(k)) - Draw.pw("...");
 			s = Draw.fit(s, Math.max(0, avail)).stripTrailing() + "...";
 		}
-		int w = Draw.pw(s) * k;
+		int w = Draw.kw(s, k);
 		InfoPanel.text(s, cx - w / 2, top, k, rgb);
 	}
 

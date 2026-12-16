@@ -169,7 +169,7 @@ public final class InfoPanel {
 
 	static int segW(Seg s, int k) {
 		return switch (s.kind) {
-			case 0 -> s.fw * k;
+			case 0 -> s.fw * 2 * Draw.kn(k);
 			case 1 -> s.gap * k;
 			case 2 -> compassSize(k);
 			case 4 -> 1;
@@ -242,9 +242,9 @@ public final class InfoPanel {
 		for (int pass = 0; pass < 2; pass++) {
 			p.pushMatrix();
 			p.scale(G);                                    // back to GUI units
-			p.translate((x + (pass == 0 ? 1 : 0)) / (float) G, (top + (pass == 0 ? 1 : 0)) / (float) G);
-			p.scale(k / (float) G);
-			g.text(font, Draw.plex(s), 0, 0, pass == 0 ? argb(0x000000, 153) : argb(rgb, 255), false);
+			p.translate((x + (pass == 0 ? 1 : 0)) / (float) G, (top + Draw.kodeY(k) + (pass == 0 ? 1 : 0)) / (float) G);
+			p.scale(Draw.kodeScale(k, G));
+			g.text(font, Draw.kode(s), 0, 0, pass == 0 ? argb(0x000000, 153) : argb(rgb, 255), false);
 			p.popMatrix();
 		}
 	}

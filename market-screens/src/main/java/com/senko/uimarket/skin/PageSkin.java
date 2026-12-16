@@ -234,7 +234,7 @@ final class PageSkin extends Skin {
         numSlot = -1;
         String self = mc.player == null ? "" : mc.player.getName().getString();
 
-        sys = label(f, SYS);
+        sys = head(f, SYS);
         yen = label(f, Ec.symPrefix());
         balWord = label(f, "BAL");
         hasBal = false;

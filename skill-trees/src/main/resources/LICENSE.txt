@@ -6,5 +6,7 @@ You may not re-upload, redistribute, modify, or sell this mod or its art without
 
 This mod contains no EconomyCraft code. EconomyCraft is a separate mod by its own authors.
 
-Bundled fonts: IBM Plex Mono and IBM Plex Sans JP, SIL Open Font License 1.1
-(see assets/senkouimarket/font/OFL-IBM-Plex.txt).
+Bundled fonts, both under the SIL Open Font License 1.1 (files in assets/senkouiskills/font/):
+  Tektur, Copyright 2023 The Tektur Project Authors (https://www.github.com/hyvyys/Tektur), OFL-Tektur.txt
+  Kode Mono, Copyright 2023 The Kode Mono Project Authors (https://github.com/isaozler/kode-mono), OFL-KodeMono.txt
+The SemiBold Tektur and the pixel Kode Mono are modified versions under the same license.

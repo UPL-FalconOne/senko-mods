@@ -26,16 +26,16 @@ public final class Sidebar {
     // 3/4 size (Talon, Dec 11): its own Plex font at 5.25 (drawn natively, no scaling blur)
     // the "BANK OF SENKŌ BAY" stamp: pink, 3/4 of the row text (Talon, Dec 11)
     private static final net.minecraft.network.chat.FontDescription TINY =
-            new net.minecraft.network.chat.FontDescription.Resource(net.minecraft.resources.Identifier.fromNamespaceAndPath("senkouimarket", "plex_tiny"));
+            new net.minecraft.network.chat.FontDescription.Resource(net.minecraft.resources.Identifier.fromNamespaceAndPath("senkouimarket", "tiny"));
     private static final int TITLE_H = 7;
     private static final net.minecraft.network.chat.FontDescription SMALL =
-            new net.minecraft.network.chat.FontDescription.Resource(net.minecraft.resources.Identifier.fromNamespaceAndPath("senkouimarket", "plex_small"));
+            new net.minecraft.network.chat.FontDescription.Resource(net.minecraft.resources.Identifier.fromNamespaceAndPath("senkouimarket", "body"));
     private static final Comparator<PlayerScoreEntry> ORDER =
             Comparator.comparingInt(PlayerScoreEntry::value).reversed().thenComparing(PlayerScoreEntry::owner, String.CASE_INSENSITIVE_ORDER);
 
     public static boolean handles(Objective o) { return "eco_balance".equals(o.getName()); }
 
-    private static Component plex(String s) { return Component.literal(s).withStyle(st -> st.withFont(SMALL)); }
+    private static Component kode(String s) { return Component.literal(s).withStyle(st -> st.withFont(SMALL)); }
 
     /** Text with a 1 physical px dark drop shadow (readability over the open world). */
     private static void st(GuiGraphicsExtractor g, net.minecraft.client.gui.Font f, Component c, int x, int y, int color) {
@@ -55,16 +55,16 @@ public final class Sidebar {
         String self = mc.player == null ? "" : mc.player.getScoreboardName();
 
         // Talon (Dec 11): fixed two-line header instead of the objective title
-        Component title = Component.literal("BANK OF SENKŌ BAY").withStyle(st -> st.withFont(TINY)), sub = plex("CURRENT BALANCE");
+        Component title = Component.literal("BANK OF SENKŌ BAY").withStyle(st -> st.withFont(TINY)), sub = kode("CURRENT BALANCE");
         int n = entries.size();
         Component[] rank = new Component[n], name = new Component[n], value = new Component[n];
         boolean[] mine = new boolean[n];
         int rankW = 0, nameW = 0, valueW = 0;
         for (int i = 0; i < n; i++) {
             PlayerScoreEntry e = entries.get(i);
-            rank[i] = plex(String.format("%02d", i + 1));
-            name[i] = plex(Ec.clean(PlayerTeam.formatNameForTeam(board.getPlayersTeam(e.owner()), e.ownerName()).getString()));
-            value[i] = plex(Ec.clean(e.formatValue(fmt).getString()));
+            rank[i] = kode(String.format("%02d", i + 1));
+            name[i] = kode(Ec.clean(PlayerTeam.formatNameForTeam(board.getPlayersTeam(e.owner()), e.ownerName()).getString()));
+            value[i] = kode(Ec.clean(e.formatValue(fmt).getString()));
             mine[i] = e.owner().equals(self);
             rankW = Math.max(rankW, f.width(rank[i]));
             nameW = Math.max(nameW, f.width(name[i]));

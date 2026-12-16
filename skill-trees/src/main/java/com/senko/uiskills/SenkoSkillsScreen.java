@@ -185,11 +185,11 @@ public final class SenkoSkillsScreen extends Screen {
     private void drawHeader(GuiGraphicsExtractor g, Font font, ClientCategoryData cat, Tree tree) {
         // Unified Senkō UI title bar (Talon, Dec 13): ZAIBATSU-OS // PATHS.SYS-<mod version>+<MC version>
         float tx = 40;
-        tx += text(g, font, "ZAIBATSU-OS ", BODY, tx, 27, GRAY);
-        tx += text(g, font, "// ", BODY, tx, 27, 0xFF3D5A60);
-        tx += text(g, font, "PATHS.SYS", BODY, tx, 27, CYAN);
-        tx += text(g, font, "-" + VERSION, BODY, tx, 27, 0xFFB8D8DC);
-        text(g, font, "+" + MC_VERSION, BODY, tx, 27, 0xFF3D5A60);
+        tx += text(g, font, "ZAIBATSU-OS ", BAR, tx, 27, GRAY);
+        tx += text(g, font, "// ", BAR, tx, 27, 0xFF3D5A60);
+        tx += text(g, font, "PATHS.SYS", BAR, tx, 27, CYAN);
+        tx += text(g, font, "-" + VERSION, BAR, tx, 27, 0xFFB8D8DC);
+        text(g, font, "+" + MC_VERSION, BAR, tx, 27, 0xFF3D5A60);
         int limit = cat.getConfig().levelLimit();
         String lv = String.valueOf(cat.getCurrentLevel());
         String tail = limit > 0 && limit < Integer.MAX_VALUE ? "/" + limit : "";

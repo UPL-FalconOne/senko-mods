@@ -129,7 +129,7 @@ public final class ItemName {
 		float s = Config.get().itemName.scale;
 		float physPer = s / 3f * G;
 		int k = Math.max(1, Math.round(0.72f * TEXT_PX * physPer / 7f));
-		float tw = Minecraft.getInstance().font.width(Draw.plex(c)) * k / physPer;
+		float tw = Minecraft.getInstance().font.width(Draw.kode(c)) * 2 * Draw.kn(k) / physPer;
 		return Math.round(SIDE + iconSize() + GAP + tw + SIDE);
 	}
 

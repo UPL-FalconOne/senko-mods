@@ -38,7 +38,9 @@ public abstract class Skin {
     static final int HOVER = 0x242EE6E6, TRACK = 0x142EE6E6;
 
     /** Minecraft's built-in Unifont ("Force Unicode Font" font). No font file is shipped. */
-    static final FontDescription UNIFONT = new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouimarket", "plex")); // IBM Plex Mono + Plex JP 両 (Talon, Dec 11)
+    static final FontDescription UNIFONT = new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouimarket", "body")); // Kode Mono pixel font + Plex JP 両 (Talon, Dec 16)
+    /** Headers (the ZAIBATSU-OS title bar): Tektur (Talon, Dec 16). */
+    static final FontDescription HEAD = new FontDescription.Resource(Identifier.fromNamespaceAndPath("senkouimarket", "head"));
 
     public enum Input { PICKUP, QUICK_MOVE, THROW }
     public record Click(int slot, int button, Input input) {}
@@ -150,6 +152,12 @@ public abstract class Skin {
     }
 
     protected static Component uni(String s) { return Component.literal(s).withStyle(st -> st.withFont(UNIFONT)); }
+
+    /** Header text in Tektur. */
+    protected static Label head(Font font, String s) {
+        Component c = Component.literal(s).withStyle(st -> st.withFont(HEAD));
+        return new Label(c, tw(font, c));
+    }
 
     protected static Label label(Font font, String s) {
         Component c = uni(s);

@@ -8,5 +8,8 @@ without written permission from the author.
 Downloading and using the mod for personal play is allowed.
 
 Bundled third-party fonts keep their own license:
-IBM Plex Mono is licensed under the SIL Open Font License 1.1.
+Tektur (Copyright 2023 The Tektur Project Authors, https://www.github.com/hyvyys/Tektur) and
+Kode Mono (Copyright 2023 The Kode Mono Project Authors, https://github.com/isaozler/kode-mono)
+are licensed under the SIL Open Font License 1.1. The SemiBold Tektur and the pixel Kode Mono
+are modified versions under the same license.
 See the licenses folder inside the jar.
