@@ -27,7 +27,7 @@ Everything that reaches Alpha reaches a free Release within 90 days of its first
 - MINOR goes up for new features, PATCH for fixes only. The `a`/`b` counter restarts with each new MINOR.
 - `+MC` is the Minecraft version the jar is built for, and it is part of `mod_version` (`mod_version=2.1.0-a.1+26.3`). Both MC builds of a mod share the same number.
 - Set it in one place: `mod_version` in the mod's `gradle.properties`. `fabric.mod.json` reads it. Paths keeps it in `senko-paths/VERSION`.
-- Jar and zip names carry the full version: `senkoui-2.1.0-b.1+26.4.jar`, `Senko_Paths-0.1.0-a.1.zip`.
+- Jar and zip names carry the full version: `senkoui-2.1.0-b.1+26.4.jar`, `Senko_Paths-0.1.0-a.1+26.3.zip`.
 
 ## Build records
 
