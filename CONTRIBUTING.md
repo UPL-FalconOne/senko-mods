@@ -1,5 +1,7 @@
 # For developers
 
+Versions, channels and release checklists: see [RELEASING.md](RELEASING.md).
+
 ## Layout
 | Folder | Mod | Mod id | Jar |
 | --- | --- | --- | --- |

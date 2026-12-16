@@ -26,7 +26,7 @@ import java.util.*;
 import static com.senko.uidispatch.Gfx.*;
 
 /**
- * Design B v2 "Journal" (Talon, Dec 15): quest list on the left (JOURNAL = active quests grouped by type, CHAPTERS =
+ * Design B v2 "Journal" (Dec 15): quest list on the left (JOURNAL = active quests grouped by type, CHAPTERS =
  * every chapter as a numbered chain), dossier for the selected quest on the right. Laid out on a 960x540 canvas and
  * scaled like the other Senkō UI screens.
  */
