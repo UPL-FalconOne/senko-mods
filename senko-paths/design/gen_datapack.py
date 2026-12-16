@@ -34,7 +34,9 @@ for kind in ('function', 'loot_table'):
             text = open(os.path.join(root, f), encoding='utf-8').read()
             w(f'data/senko/{kind}/paths/deepcore/{rel}', text)
 
-js('pack.mcmeta', {"pack":{"description":"Senko Paths: all five paths, path picker, respec, Black Protocols, capped XP","min_format":121,"max_format":121}})
+VERSION = open(os.path.join(HERE, '..', 'VERSION'), encoding='utf-8').read().strip()
+js('pack.mcmeta', {"pack":{"description":f"Senko Paths {VERSION}: all five paths, path picker, respec, Black Protocols, capped XP","min_format":121,"max_format":121}})
+shutil.copy(os.path.join(HERE, '..', 'LICENSE.txt'), os.path.join(OUT, 'LICENSE.txt'))
 js('data/minecraft/tags/function/load.json', {"values":["senko:paths/load"]})
 js('data/minecraft/tags/function/tick.json', {"values":["senko:paths/tick"]})
 
