@@ -10,7 +10,8 @@
     "AnvilScreenAccessor",
     "HudSidebarMixin",
     "ContainerCloseMixin",
-    "ScreenBlurInvoker"
+    "ScreenBlurInvoker",
+    "TrueTypeLightHintMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -93,13 +93,16 @@ final class Px {
             return this;
         }
 
+        private void ensure(int k) {
+            if (builtK == k) return;
+            FontDescription d = desc(font, k);
+            glyphs = new Component[chars.size()];
+            for (int i = 0; i < glyphs.length; i++) glyphs[i] = Component.literal(chars.get(i)).withStyle(st -> st.withFont(d));
+            builtK = k;
+        }
+
         void draw(GuiGraphicsExtractor g, Font f, int k, float x, int baseline) {
-            if (builtK != k) {
-                FontDescription d = desc(font, k);
-                glyphs = new Component[chars.size()];
-                for (int i = 0; i < glyphs.length; i++) glyphs[i] = Component.literal(chars.get(i)).withStyle(st -> st.withFont(d));
-                builtK = k;
-            }
+            ensure(k);
             int run = 0, color = colorRuns.isEmpty() ? 0xFFFFFFFF : colorRuns.get(0)[1];
             for (int i = 0; i < glyphs.length; i++) {
                 while (run + 1 < colorRuns.size() && colorRuns.get(run + 1)[0] <= i) color = colorRuns.get(++run)[1];
@@ -107,6 +110,28 @@ final class Px {
                 g.text(f, glyphs[i], Math.round(x + xs[i]), baseline - 7, color, false);
             }
         }
+
+        /**
+         * CSS text-shadow 0 0 R: the glyphs [from, to) redrawn faintly on rings around their spot, under the text.
+         * Draw this first, then {@link #draw}.
+         */
+        void glow(GuiGraphicsExtractor g, Font f, int k, float x, int baseline, int from, int to, int rgb, float a, int r) {
+            ensure(k);
+            int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}};
+            for (int rad = r; rad >= 1; rad -= Math.max(1, r / 4)) {
+                float w = 1f - (rad - 1f) / r;
+                int c = argb(rgb, a * 0.11f * w * w);
+                for (int[] d : dirs) {
+                    float dx = d[0] * rad * (d[1] != 0 ? 0.7071f : 1f), dy = d[1] * rad * (d[0] != 0 ? 0.7071f : 1f);
+                    for (int i = Math.max(0, from); i < Math.min(to, glyphs.length); i++) {
+                        if (chars.get(i).equals(" ")) continue;
+                        g.text(f, glyphs[i], Math.round(x + xs[i] + dx), Math.round(baseline - 7 + dy), c, false);
+                    }
+                }
+            }
+        }
+
+        int length() { return chars.size(); }
 
         /** Same text, one colour for all runs (hover states). */
         void drawColored(GuiGraphicsExtractor g, Font f, int k, float x, int baseline, int argb) {
@@ -151,6 +176,43 @@ final class Px {
             g.fill(x0 - d, y1 + d - 1, x1 + d, y1 + d, c);
             g.fill(x0 - d, y0 - d + 1, x0 - d + 1, y1 + d - 1, c);
             g.fill(x1 + d - 1, y0 - d + 1, x1 + d, y1 + d - 1, c);
+        }
+    }
+
+    /**
+     * Glowing 2 px edge line that runs along a straight side and down a 45° corner cut.
+     * top = true: line along y0 from x0, turning down into the top-right cut; false: line along the bottom edge from
+     * the bottom-left cut to x1. Glow rings are drawn once per pixel, so overlaps never double up.
+     */
+    static void edge(GuiGraphicsExtractor g, int x0, int x1, int y, int cut, boolean top, int rgb, float a, int r) {
+        int solid = 0xFF000000 | rgb, lw = 2;
+        for (int d = r; d >= 1; d--) {
+            float t = 1f - (d - 0.5f) / r;
+            int c = argb(rgb, a * t * t * 0.55f);
+            if (top) {
+                g.fill(x0, y - d, x1 - cut + d, y - d + 1, c);              // above the straight part
+                g.fill(x0, y + lw - 1 + d, x1 - cut - d, y + lw + d, c);     // below it
+                for (int i = 0; i < cut; i++) {                               // either side of the cut
+                    int px = x1 - cut + i;
+                    g.fill(px + d, y + i, px + d + 1, y + i + 1, c);
+                    if (px - lw - d + 1 >= x0) g.fill(px - lw - d + 1, y + i, px - lw - d + 2, y + i + 1, c);
+                }
+            } else {
+                g.fill(x0 + cut - d, y + lw - 1 + d, x1, y + lw + d, c);
+                g.fill(x0 + cut + d, y - d, x1, y - d + 1, c);
+                for (int i = 0; i < cut; i++) {
+                    int px = x0 + cut - 1 - i, py = y + lw - 1 - i;           // climbs up-left from the line's start
+                    g.fill(px - d, py, px - d + 1, py + 1, c);
+                    g.fill(px + lw + d - 1, py, px + lw + d, py + 1, c);
+                }
+            }
+        }
+        if (top) {
+            g.fill(x0, y, x1 - cut, y + lw, solid);
+            for (int i = 0; i < cut; i++) { int px = x1 - cut + i; g.fill(px - lw + 1, y + i, px + 1, y + i + 1, solid); }
+        } else {
+            g.fill(x0 + cut, y, x1, y + lw, solid);
+            for (int i = 0; i < cut; i++) { int px = x0 + cut - 1 - i, py = y + lw - 1 - i; g.fill(px, py, px + lw, py + 1, solid); }
         }
     }
 

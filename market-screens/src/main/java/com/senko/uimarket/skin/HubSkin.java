@@ -51,6 +51,7 @@ final class HubSkin extends Skin {
     private Px.Txt bar, user, balLabel, amount, sym, daily, menu, close, admin;
     private boolean dailyReady, hasDaily, hasClose, hasAdmin, hasBalance, symAfter;
     private Hit closeHit, adminHit;
+    private int barGlowFrom, barGlowTo;
 
     @Override protected Identifier background() { return BG; }
     @Override protected void drawContent(GuiGraphicsExtractor g, Font font, int mx, int my) {}
@@ -66,8 +67,11 @@ final class HubSkin extends Skin {
         String module = dash > 0 ? rest.substring(0, dash) : rest;
         String ver = dash > 0 ? (plus > dash ? rest.substring(dash, plus) : rest.substring(dash)) : "";
         String mcv = plus > dash && dash > 0 ? rest.substring(plus) : "";
-        bar = new Px.Txt("k14", 1, K14).add("ZAIBATSU-OS ", C_GRAY).add("//", C_DIM).add(" ", C_GRAY)
-                .add(module, C_GHOST).add(ver, C_TXT).add(mcv, C_DIM).measure(f);
+        bar = new Px.Txt("k14", 1, K14).add("ZAIBATSU-OS ", C_GRAY).add("//", C_DIM).add(" ", C_GRAY);
+        barGlowFrom = bar.length();
+        bar.add(module, C_GHOST);
+        barGlowTo = bar.length();
+        bar.add(ver, C_TXT).add(mcv, C_DIM).measure(f);
         user = new Px.Txt("k14", 1, K14).add("USER: ", C_GRAY).add(mc.player == null ? "" : upper(mc.player.getName()), C_TXT).measure(f);
 
         // Balance: value from the balance item's first lore line ("Balance: 12,480").
@@ -152,12 +156,12 @@ final class HubSkin extends Skin {
             // Panel: Void glass, cut top-right + bottom-left corners
             Glass.draw(g, 0, 0, PW, PH, CUT, false, VOID);
             // Edge lines: Ghost on top, Corruption on the bottom
-            Px.glow(g, 0, 0, PW - CUT, 2, GHOST, 1f, 10);
-            g.fill(0, 0, PW - CUT, 2, C_GHOST);
-            Px.glow(g, CUT, PH - 2, PW, PH, CORRUPTION, 1f, 10);
-            g.fill(CUT, PH - 2, PW, PH, 0xFF000000 | CORRUPTION);
+            // Edge lines follow the corner cuts: Ghost on top into the top-right cut, Corruption on the bottom from the bottom-left cut
+            Px.edge(g, 0, PW, 0, CUT, true, GHOST, 1f, 10);
+            Px.edge(g, 0, PW, PH - 2, CUT, false, CORRUPTION, 1f, 10);
 
             // Title bar
+            bar.glow(g, f, k, PAD, 36, barGlowFrom, barGlowTo, GHOST, .5f, 8);   // MARKETS.SYS glows like the mockup
             bar.draw(g, f, k, PAD, 36);
             user.draw(g, f, k, PW - PAD - user.width, 36);
             Px.dashed(g, PAD, PW - PAD, 54, Px.argb(GHOST, .3f));
@@ -166,9 +170,13 @@ final class HubSkin extends Skin {
             if (hasBalance) {
                 balLabel.draw(g, f, k, 36, 97);
                 float x = 36;
-                if (!symAfter && !sym.chars.isEmpty()) { sym.draw(g, f, k, x, 143); x += sym.width + 4; }
-                amount.draw(g, f, k, x, 143);
-                if (symAfter && !sym.chars.isEmpty()) sym.draw(g, f, k, x + amount.width, 143);
+                float sx = symAfter ? x + amount.width : x, ax = symAfter ? x : x + sym.width + 4;
+                boolean hasSym = !sym.chars.isEmpty();
+                // soft Legacy glow under the number and the symbol (mockup: text-shadow 0 0 14px at 35%)
+                amount.glow(g, f, k, ax, 143, 0, amount.length(), LEGACY, .35f, 12);
+                if (hasSym) sym.glow(g, f, k, sx, 143, 0, sym.length(), LEGACY, .35f, 12);
+                amount.draw(g, f, k, ax, 143);
+                if (hasSym) sym.draw(g, f, k, sx, 143);
             }
             if (hasDaily) {
                 int dot = dailyReady ? ALERT : RECLAMATION;

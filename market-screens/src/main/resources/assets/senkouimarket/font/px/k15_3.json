@@ -8,7 +8,8 @@
       "shift": [
         0,
         0
-      ]
+      ],
+      "skip": "\ue5e0"
     },
     {
       "type": "ttf",
@@ -18,7 +19,8 @@
       "shift": [
         0,
         0
-      ]
+      ],
+      "skip": "\ue5e0"
     },
     {
       "type": "reference",
