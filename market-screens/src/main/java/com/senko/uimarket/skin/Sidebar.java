@@ -87,21 +87,21 @@ public final class Sidebar {
         int y1 = y0 + h;
 
         // glass with cut top-right and bottom-left corners
-        Glass.draw(g, x0, y0, x1, y1, CUT, true);
+        Glass.draw(g, x0, y0, x1, y1, CUT, true, Skin.VOID);
         // no scanlines on the sidebar: it sits over the bright world all the time (option F)
         g.pose().pushMatrix();
         g.pose().scale(0.5f, 0.5f);
         // dashed rule under the title
         int ry = (y0 + 4 + TITLE_H + ROW_H) * 2;
-        for (int x = (x0 + PAD) * 2; x < (x1 - PAD) * 2; x += 7) g.fill(x, ry, Math.min(x + 4, (x1 - PAD) * 2), ry + 1, 0x5A2EE6E6);
+        for (int x = (x0 + PAD) * 2; x < (x1 - PAD) * 2; x += 7) g.fill(x, ry, Math.min(x + 4, (x1 - PAD) * 2), ry + 1, 0x4D00D9F2);
         g.pose().popMatrix();
         Edges.draw(g, x0, y0, x1, y1, CUT, Edges.CYAN, Edges.PINK, true);
 
-        st(g, f, title, x0 + PAD, y0 + 4, Skin.PINK);
+        st(g, f, title, x0 + PAD, y0 + 4, Skin.LEG);
         st(g, f, sub, x0 + PAD, y0 + 4 + TITLE_H, Skin.DIM);
         int y = y0 + 4 + TITLE_H + ROW_H + 4;
         for (int i = 0; i < n; i++) {
-            int c = mine[i] ? Skin.PINK : Skin.CYAN;
+            int c = mine[i] ? Skin.LEG : Skin.CYAN;
             st(g, f, rank[i], x0 + PAD, y, Skin.DIM);
             st(g, f, name[i], x0 + PAD + rankW + 5, y, c);
             st(g, f, value[i], x1 - PAD - f.width(value[i]), y, c);

@@ -3,6 +3,11 @@
 Newest first. One heading per published build, alphas and betas included. Written for players: what changed and what they'll notice. Patreon posts and the CurseForge changelog box are pasted from here.
 
 ## Unreleased
+- Every other Market screen now matches the main menu: same size panel, Void glass, Ghost top edge and Corruption bottom edge, ZAIBATSU-OS title bar with glow, dashed rules, Tektur headings and sharp Kode Mono text on real screen pixels. Covers shop lists, categories, auction house, orders, deliveries, pay, leaderboards, transactions, sell, autosell, search box, confirm and number boxes, and every admin page.
+- New palette roles on those screens: Legacy gold for headings, prices and your balance; Reclamation jade for selling, confirms and gains; Corruption for cancel, drop all and losses; Alert amber for admin and shop editor headings.
+- Hover, click sounds and click flashes on every screen, plus a quick text decode when a screen opens.
+- Tooltips redrawn in the same style (Void glass, Ghost frame, palette colours).
+- The balance sidebar uses the new palette too.
 - Main menu motion pack: opening animation (glass unrolls, edges draw in, rows slide in), text decodes from scrambled symbols, one holo scan sweep, a signal pulse that runs along the top line every few seconds, parallax light that follows your mouse, a faint 市 watermark, a sliding hover highlight with a fading trail, click flashes, a balance that counts up or down when your money changes, a live status readout (signal, node, clock; LINK UNSTABLE in storms, NO CARRIER in the Nether), Sell and the daily reward fading from corrupted magenta to jade, and a quick collapse into the top line when you close it.
 - UI sounds for open, hover, click, money and close (placeholder tones for now).
 - New config/senkouimarket.json: reduceMotion, sounds, soundVolume.

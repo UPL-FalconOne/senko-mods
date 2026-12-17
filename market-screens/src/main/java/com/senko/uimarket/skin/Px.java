@@ -99,6 +99,7 @@ final class Px {
         float width;           // includes the trailing letter-spacing, like Chrome
         private int builtK = -1;
         private Component[] glyphs;
+        private int forced;    // non-zero: draw every run in this colour
 
         Txt(String font, float ls, float mono) { this.font = font; this.ls = ls; this.mono = mono; }
 
@@ -135,6 +136,7 @@ final class Px {
             int run = 0, color = colorRuns.isEmpty() ? 0xFFFFFFFF : colorRuns.get(0)[1];
             for (int i = 0; i < glyphs.length; i++) {
                 while (run + 1 < colorRuns.size() && colorRuns.get(run + 1)[0] <= i) color = colorRuns.get(++run)[1];
+                if (forced != 0) color = forced;
                 if (chars.get(i).equals(" ")) continue;
                 if (C < 1f && (i + 1f) / glyphs.length > C) {
                     if (C <= 0f && i % 2 == 1) continue;      // not started: sparse noise only
@@ -173,13 +175,12 @@ final class Px {
 
         /** Same text, one colour for all runs (hover states). */
         void drawColored(GuiGraphicsExtractor g, Font f, int k, float x, int baseline, int argb) {
-            List<int[]> keep = new ArrayList<>(colorRuns);
-            colorRuns.clear();
-            colorRuns.add(new int[]{0, argb});
-            draw(g, f, k, x, baseline);
-            colorRuns.clear();
-            colorRuns.addAll(keep);
+            forced = argb == 0 ? 0x01000000 : argb;
+            try { draw(g, f, k, x, baseline); } finally { forced = 0; }
         }
+
+        /** Visible width: without the letter-spacing Chrome adds after the last character. */
+        float inkWidth() { return chars.isEmpty() ? 0 : width - ls; }
     }
 
     private static final java.util.Map<String, FontDescription> DESCS = new java.util.HashMap<>();

@@ -162,17 +162,15 @@ public final class HubSkin extends Skin {
         Sfx.play("open");
     }
 
-    private float now() {
+    @Override
+    protected float now() {
         return com.senko.uimarket.Config.INSTANCE.reduceMotion ? 99f : (System.nanoTime() - openNanos) / 1e9f;
     }
-
-    private static boolean motion() { return !com.senko.uimarket.Config.INSTANCE.reduceMotion; }
 
     @Override
     public Click click(double mouseX, double mouseY, int button, boolean shift) {
         Click c = super.click(mouseX, mouseY, button, shift);
         if (c != null) {
-            Sfx.play("confirm");
             flashSlot = c.slot();
             flashStart = now();
             ringStart = flashStart;
@@ -187,6 +185,10 @@ public final class HubSkin extends Skin {
         top = 0;
         px.fit();
     }
+
+    // Hit boxes are in mockup pixels and hoveredSlotAt converts itself, so the base's unit conversion is skipped.
+    @Override protected double toUX(double guiX) { return guiX; }
+    @Override protected double toUY(double guiY) { return guiY; }
 
     /** Hit boxes are in mockup pixels; mouse comes in GUI units. */
     @Override
@@ -204,6 +206,7 @@ public final class HubSkin extends Skin {
         lastMouseY = mouseY;
         double ux = px.ux(mouseX), uy = px.uy(mouseY);
         int k = px.k;
+        K = k;                                   // tooltips use the same font scale
         float t = now();
         long nowN = System.nanoTime();
         float dt = lastFrame == 0 ? 0f : Math.min(0.1f, (nowN - lastFrame) / 1e9f);

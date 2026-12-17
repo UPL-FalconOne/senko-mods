@@ -22,10 +22,8 @@ public final class HoldScreen extends Screen {
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         g.fill(0, 0, width, height, 0x50000000);
-        if (width >= Skin.W && height >= Skin.H) {
-            skin.layout(width, height);
-            skin.render(g, mouseX, mouseY);
-        }
+        skin.layout(width, height);
+        skin.render(g, mouseX, mouseY);
     }
 
     @Override public void tick() { if (System.currentTimeMillis() - start > 1500) onClose(); }

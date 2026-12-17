@@ -11,7 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 final class Edges {
     private Edges() {}
 
-    static final int CYAN = 0x3CEBF5, PINK = 0xFF3CAA;   // Senko UI 'senko2' frame colours
+    static final int CYAN = 0x00D9F2, PINK = 0xD92D83;   // Senko Bay palette: Ghost top, Corruption bottom (Dec 17)
     private static final int[] GLOW = {70, 40, 18};
 
     private static int argb(int rgb, int a) { return (a << 24) | (rgb & 0xFFFFFF); }

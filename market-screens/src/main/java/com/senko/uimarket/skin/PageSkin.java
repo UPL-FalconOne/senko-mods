@@ -30,8 +30,8 @@ final class PageSkin extends Skin {
     private static final Identifier PLAIN_BG = id("textures/gui/plain_bg.png");  // rules at 18, 211
     private static final Identifier BLANK_BG = id("textures/gui/blank_bg.png");  // rule at 18
 
-    private static final int PAD = 7, BODY_W = W - PAD * 2, ROW_H = 11, LIST_Y = 47, ACT_Y = NAV_RULE - G - 14, BTN_Y = NAV_Y;
-    private static final int SCROLL_X = 310, RIGHT = W - PAD - 10;
+    private static final int PAD = 9, BODY_W = W - PAD * 2, ROW_H = 11, LIST_Y = 47, ACT_Y = NAV_RULE - G - 14, BTN_Y = NAV_Y;
+    private static final int SCROLL_X = W - PAD - 2, RIGHT = W - PAD - 10;
 
     // ------------------------------------------------------------------ specs
 
@@ -118,11 +118,11 @@ final class PageSkin extends Skin {
         };
     }
     private boolean twoRows;
-    private Label sys, path, right, bal, yen, balWord, page, hint, nameHeader, empty, numName, numValue;
+    private Label path, right, page, hint, nameHeader, empty, numName, numValue;
     private boolean hasBal;
-    private int scroll, listBottom, gridRowH, numSlot = -1;
+    private int scroll, listBottom, gridRowH, numSlot = -1, pathColor = LEG;
 
-    @Override protected void opened() { scroll = 0; }
+    @Override protected void opened() { super.opened(); scroll = 0; }
 
     @Override
     protected Identifier background() {
@@ -234,9 +234,7 @@ final class PageSkin extends Skin {
         numSlot = -1;
         String self = mc.player == null ? "" : mc.player.getName().getString();
 
-        sys = head(f, SYS);
-        yen = label(f, Ec.symPrefix());
-        balWord = label(f, "BAL");
+        setBalance(f, null);
         hasBal = false;
         page = Label.EMPTY;
         right = Label.EMPTY;
@@ -249,8 +247,9 @@ final class PageSkin extends Skin {
         spec = confirm ? new Spec(Layout.CONFIRM, upper(title), null, null, List.of(), null)
                 : number ? new Spec(Layout.NUMBER, upper(title), null, null, List.of(), null)
                 : spec(titleS, title);
-        path = label(f, "> " + spec.path());
-        if (spec.right() != null) right = label(f, spec.right());
+        path = head(f, "> " + spec.path());
+        pathColor = spec.path().startsWith("ADMIN") || spec.path().startsWith("SHOP EDITOR") || spec.path().startsWith("EDIT ") ? ALRT : LEG;
+        if (spec.right() != null) right = small(f, spec.right());
 
         int footer = footerStart();
         boolean hasContentRows = footer > 0 && footer < size;
@@ -262,14 +261,13 @@ final class PageSkin extends Skin {
                 case ACTION -> actions.add(i);
                 case NAV_LEFT -> left.add(i);
                 case NAV_RIGHT -> rightNav.add(i);
-                case PAGE -> page = label(f, upper(stack(i).getHoverName()));
+                case PAGE -> page = small(f, upper(stack(i).getHoverName()));
                 case TOGGLE -> toggle = i;
                 case BALANCE -> {
                     hasBal = true;
                     List<Component> l = Ec.lore(stack(i));
                     if (!l.isEmpty()) Ec.learn(Ec.plain(l.get(0)));
-                    bal = label(f, l.isEmpty() ? "" : Ec.amt(Ec.money(l.get(0).getString())));
-                    yen = label(f, Ec.symPrefix());
+                    setBalance(f, l.isEmpty() ? null : Ec.money(l.get(0).getString()));
                     hits.add(new Hit(W - PAD - 90, 5, 90, 11, i));
                     // Autosell shows how many items are listed on the balance head? No: on its own line. Keep header only.
                 }
@@ -285,11 +283,11 @@ final class PageSkin extends Skin {
                 if (t.startsWith("•") && Ec.isBold(line)) chosen = t.substring(1).strip().toUpperCase(Locale.ROOT);
             }
             Label l = label(f, "[ " + upper(stack(toggle).getHoverName()) + (chosen.isEmpty() ? "" : ": " + chosen) + " ]");
-            int w = l.width() + 8;
+            int w = l.width() + BP;
             buttons.add(new Btn(toggle, l, CYAN, W - PAD - w, 21, w));
             hits.add(new Hit(W - PAD - w, 21, w, 14, toggle));
         }
-        if ("SELL ITEMS / AUTOSELL".equals(spec.path())) right = label(f, "LISTED " + content.stream().filter(i -> !stack(i).is(Items.ITEM_FRAME)).count() + "/" + content.size());
+        if ("SELL ITEMS / AUTOSELL".equals(spec.path())) right = small(f, "LISTED " + content.stream().filter(i -> !stack(i).is(Items.ITEM_FRAME)).count() + "/" + content.size());
 
         // Economy Craft puts an info item (the page's own title and a description) at the top of some pages.
         // It is not clickable, and the mockups show it as the path line, so it is left out of the list.
@@ -310,8 +308,8 @@ final class PageSkin extends Skin {
             case CONFIRM -> buildConfirm(f, content);
             case NUMBER -> buildNumber(f, content, actions);
         }
-        hint = spec.hint() == null ? Label.EMPTY : label(f, spec.hint());
-        empty = label(f, "NOTHING HERE YET.");
+        hint = spec.hint() == null ? Label.EMPTY : small(f, spec.hint());
+        empty = small(f, "NOTHING HERE YET.");
 
         // Grid screens have no action row in the mockups: their extra buttons (Edit shop...) sit in the nav bar, right side
         if (spec.layout() == Layout.GRID) { rightNav.addAll(actions); actions.clear(); }
@@ -328,7 +326,7 @@ final class PageSkin extends Skin {
             for (int slot : actions) {
                 Label l = label(f, "[ " + upper(stack(slot).getHoverName()) + " ]");
                 ls.add(l);
-                total += l.width() + 8;
+                total += l.width() + BP;
             }
             total += Math.max(0, actions.size() - 1) * 6;
             twoRows = total > BODY_W;
@@ -341,7 +339,7 @@ final class PageSkin extends Skin {
                 int top = actY - 14 - G, rowRight = W - PAD;
                 if (help >= 0) {
                     Label hl = ls.get(help);
-                    int hw = hl.width() + 8;
+                    int hw = hl.width() + BP;
                     buttons.add(new Btn(actions.get(help), hl, CYAN, W - PAD - hw, top, hw));
                     hits.add(new Hit(W - PAD - hw, top, hw, 14, actions.get(help)));
                     rowRight = W - PAD - hw - 6;
@@ -351,7 +349,7 @@ final class PageSkin extends Skin {
                     if (n == help) continue;
                     int slot = actions.get(n);
                     Label l = ls.get(n);
-                    int w = l.width() + 8;
+                    int w = l.width() + BP;
                     if (x + w > (y == top ? rowRight : W - PAD)) { x = PAD; y += 14 + G; }
                     buttons.add(new Btn(slot, l, CYAN, x, y, w));
                     hits.add(new Hit(x, y, w, 14, slot));
@@ -363,7 +361,7 @@ final class PageSkin extends Skin {
             for (int n = 0; n < actions.size(); n++) {
                 int slot = actions.get(n);
                 Label l = ls.get(n);
-                int w = l.width() + 8;
+                int w = l.width() + BP;
                 buttons.add(new Btn(slot, l, upper(stack(slot).getHoverName()).equals("DROP ALL") ? PINK : CYAN, x, actY, w));
                 hits.add(new Hit(x, actY, w, 14, slot));
                 x += w + 6;
@@ -378,8 +376,8 @@ final class PageSkin extends Skin {
             String name = upper(s.getHoverName());
             boolean arrow = s.is(Items.ARROW);
             Label l = label(f, arrow ? (name.contains("PREV") ? "[ < ]" : "[ > ]") : "[ " + name + " ]");
-            int w = l.width() + 8;
-            buttons.add(new Btn(slot, l, arrow ? CYAN : PINK, x, navY, w));
+            int w = l.width() + BP;
+            buttons.add(new Btn(slot, l, s.is(Items.STAINED_GLASS_PANE.red()) ? PINK : CYAN, x, navY, w));
             hits.add(new Hit(x, navY, w, 14, slot));
             x += w + 6;
         }
@@ -389,18 +387,18 @@ final class PageSkin extends Skin {
             ItemStack s = stack(slot);
             String name = upper(s.getHoverName());
             Label l = label(f, "[ " + name + " ]");
-            int w = l.width() + 8;
+            int w = l.width() + BP;
             r -= w;
-            boolean pink = s.is(Items.NETHER_STAR) || s.is(Items.STAINED_GLASS_PANE.red());
+            int col = s.is(Items.STAINED_GLASS_PANE.red()) ? PINK : s.is(Items.STAINED_GLASS_PANE.lime()) ? REC : CYAN;
             // Main menu sits on the left in the mockups
             if (s.is(Items.NETHER_STAR)) {
                 r += w;
-                buttons.add(new Btn(slot, l, PINK, x, navY, w));
+                buttons.add(new Btn(slot, l, CYAN, x, navY, w));
                 hits.add(new Hit(x, navY, w, 14, slot));
                 x += w + 6;
                 continue;
             }
-            buttons.add(new Btn(slot, l, pink ? PINK : CYAN, r, navY, w));
+            buttons.add(new Btn(slot, l, col, r, navY, w));
             hits.add(new Hit(r, navY, w, 14, slot));
             r -= 6;
         }
@@ -415,8 +413,8 @@ final class PageSkin extends Skin {
         int rx = RIGHT;
         for (int c = cols.size() - 1; c >= 0; c--) { colRight[c] = rx; rx -= cols.get(c).width(); }
         int nameMax = rx - (PAD + 4) - 4;
-        nameHeader = label(f, spec.nameHeader() == null ? "" : spec.nameHeader());
-        for (Col c : cols) headers.add(label(f, c.header()));
+        nameHeader = small(f, spec.nameHeader() == null ? "" : spec.nameHeader());
+        for (Col c : cols) headers.add(small(f, c.header()));
 
         for (int slot : content) {
             ItemStack s = stack(slot);
@@ -427,7 +425,7 @@ final class PageSkin extends Skin {
             List<Cell> cells = new ArrayList<>();
             for (Col c : cols) {
                 String v;
-                int color = CYAN;
+                int color = c.money() ? LEG : CYAN;
                 if (c.src() == Src.COUNT) v = String.valueOf(s.getCount());
                 else if ("*".equals(c.label())) {
                     v = "";
@@ -439,13 +437,15 @@ final class PageSkin extends Skin {
                     v = v.toUpperCase(Locale.ROOT);
                     if (c.label().equals("items") && !v.isEmpty() && cols.size() == 1 && c.header().isEmpty()) v = v + " ITEMS";
                 }
-                if (v.equals("YOU")) color = PINK;
+                if (v.equals("YOU")) color = LEG;
+                if (v.equals("ONLINE")) color = REC;
                 if (v.equals("OFFLINE")) color = DIM;
                 if (c.signed() && v.startsWith("-")) color = PINK;
-                cells.add(new Cell(label(f, fit(font, v, c.width() - 4)), color));
+                if (c.signed() && v.startsWith("+")) color = REC;
+                cells.add(new Cell(label(f, fitUnits(v, c.width() - 4)), color));
             }
             String name = Ec.rowName(s).toUpperCase(Locale.ROOT);
-            rows.add(new Row(slot, Label.EMPTY, label(f, fit(font, name, nameMax)), CYAN, cells, List.of()));
+            rows.add(new Row(slot, Label.EMPTY, label(f, fitUnits(name, nameMax)), CYAN, cells, List.of()));
         }
         listBottom = hintRule >= 0 ? hintRule - G + 2 : actions.isEmpty() ? NAV_RULE - G + 2 : ACT_Y - G + 2;
     }
@@ -454,10 +454,10 @@ final class PageSkin extends Skin {
         listBottom = NAV_RULE - G;
         int n = 0;
         for (int slot : content) {
-            rows.add(new Row(slot, label(f, String.format("%02d", ++n)), label(f, fit(f, Ec.rowName(stack(slot)).toUpperCase(Locale.ROOT), 120)), CYAN, List.of(), List.of()));
+            rows.add(new Row(slot, label(f, String.format("%02d", ++n)), big(f, fitUnits(Ec.rowName(stack(slot)).toUpperCase(Locale.ROOT), 108)), CYAN, List.of(), List.of()));
         }
         int perCol = Math.max(1, (rows.size() + 1) / 2);
-        gridRowH = Math.min(36, (listBottom - 40) / perCol);
+        gridRowH = Math.min(21, (listBottom - 40) / perCol);   // 21 units = the main menu's 66 px rows
         int colW = (BODY_W - 8) / 2;
         for (int i = 0; i < rows.size(); i++) {
             int col = i / perCol, row = i % perCol;
@@ -467,7 +467,7 @@ final class PageSkin extends Skin {
 
     private void buildConfirm(Font f, List<Integer> content) {
         for (int slot : content) {
-            rows.add(new Row(slot, Label.EMPTY, label(f, fit(f, Ec.rowName(stack(slot)).toUpperCase(Locale.ROOT), BODY_W - 12)), CYAN, List.of(), List.of()));
+            rows.add(new Row(slot, Label.EMPTY, label(f, fitUnits(Ec.rowName(stack(slot)).toUpperCase(Locale.ROOT), BODY_W - 12)), CYAN, List.of(), List.of()));
             hits.add(new Hit(PAD, 38, BODY_W, 20, slot));
             break;
         }
@@ -483,30 +483,23 @@ final class PageSkin extends Skin {
         actions.removeIf(s -> s < 9);
         ItemStack v = stack(4);
         numSlot = 4;
-        numName = label(f, fit(f, Ec.plain(v.getItemName()).toUpperCase(Locale.ROOT), 70));
+        numName = small(f, fitUnits(Ec.plain(v.getItemName()).toUpperCase(Locale.ROOT), 70));
         numValue = label(f, upper(v.getHoverName()));
         for (int slot : content) {
             if (slot == 13) {
                 Label l = label(f, "[ " + upper(stack(13).getHoverName()) + " ]");
-                int w = l.width() + 8;
+                int w = l.width() + BP;
                 buttons.add(new Btn(13, l, CYAN, PAD, BOX_Y + 20 + G, w));
                 hits.add(new Hit(PAD, BOX_Y + 20 + G, w, 14, 13));
             }
         }
-        for (int slot = 0; slot < 9; slot++) if (slot != 4 && !Ec.isFiller(stack(slot))) rows.add(new Row(slot, Label.EMPTY, label(f, upper(stack(slot).getHoverName())), slot < 4 ? PINK : CYAN, List.of(), List.of()));
+        for (int slot = 0; slot < 9; slot++) if (slot != 4 && !Ec.isFiller(stack(slot))) rows.add(new Row(slot, Label.EMPTY, label(f, upper(stack(slot).getHoverName())), slot < 4 ? PINK : REC, List.of(), List.of()));
     }
 
     private static int boxX(int slot) {
         if (slot < 4) return PAD + slot * 29;
         if (slot == 4) return PAD + 4 * 29;
         return PAD + 4 * 29 + 76 + (slot - 5) * 29;
-    }
-
-    private static String fit(Font f, String s, int max) {
-        if (max <= 0) return "";
-        if (tw(f, uni(s)) <= max) return s;
-        while (s.length() > 1 && tw(f, uni(s + "…")) > max) s = s.substring(0, s.length() - 1);
-        return s + "…";
     }
 
     // ------------------------------------------------------------------ scrolling and hover
@@ -532,14 +525,7 @@ final class PageSkin extends Skin {
 
     @Override
     protected void drawContent(GuiGraphicsExtractor g, Font f, int mx, int my) {
-        text(g, f, sys, PAD, 7, DIM);
-        if (hasBal) {
-            int r = W - PAD;
-            textRight(g, f, bal, r, 7, DIM);
-            textRight(g, f, yen, r - bal.width() - 1, 7, PINK);
-            textRight(g, f, balWord, r - bal.width() - yen.width() - 4, 7, DIM);
-        }
-        text(g, f, path, PAD, 24, CYAN);
+        text(g, f, path, PAD, 24, pathColor);
         if (right.width() > 0) textRight(g, f, right, W - PAD, 24, DIM);
 
         int hovered = hoveredSlotAt(mx, my);
@@ -547,46 +533,48 @@ final class PageSkin extends Skin {
             case TABLE -> drawTable(g, f, hovered);
             case GRID -> drawGrid(g, f, hovered);
             case CONFIRM -> {
-                dashedBox(g, PAD, BOX_Y, BODY_W, 20, 0x592EE6E6);
+                dashedBox(g, PAD, BOX_Y, BODY_W, 20, Px.argb(GHOST, .35f));
                 if (!rows.isEmpty()) {
-                    if (rows.get(0).slot() == hovered) g.fill(PAD, BOX_Y, PAD + BODY_W, BOX_Y + 20, HOVER);
-                    text(g, f, rows.get(0).name(), PAD + 4, BOX_Y + 6, CYAN);
+                    rowFx(g, rows.get(0).slot(), hovered, PAD, BOX_Y, PAD + BODY_W, BOX_Y + 20, GHOST);
+                    text(g, f, rows.get(0).name(), PAD + 5, BOX_Y + 6, CYAN);
                 }
-                dashedRule(g, CONFIRM_RULE);
+                rule(g, CONFIRM_RULE);
             }
             case NUMBER -> {
                 for (Row r : rows) {
                     int x = boxX(r.slot());
-                    if (r.slot() == hovered) g.fill(x, BOX_Y, x + 27, BOX_Y + 20, (r.nameColor() & 0x00FFFFFF) | 0x29000000);
+                    rowFx(g, r.slot(), -2, x, BOX_Y, x + 27, BOX_Y + 20, r.nameColor() & 0xFFFFFF);
+                    if (r.slot() == hovered) fill(g, x, BOX_Y, x + 27, BOX_Y + 20, Px.argb(r.nameColor() & 0xFFFFFF, .16f));
                     hairBox(g, x, BOX_Y, 27, 20, r.nameColor());
-                    text(g, f, r.name(), x + (27 - r.name().width()) / 2, BOX_Y + 6, r.nameColor());
+                    textCenter(g, f, r.name(), x + 13.5, BOX_Y + 6, r.nameColor());
                 }
                 int cx = boxX(4);
-                g.fill(cx, BOX_Y, cx + 74, BOX_Y + 20, hovered == 4 ? 0x332EE6E6 : 0x1F2EE6E6);
+                fill(g, cx, BOX_Y, cx + 74, BOX_Y + 20, Px.argb(GHOST, hovered == 4 ? .18f : .10f));
+                Px.innerGlow(g, X(cx) + 1, Y(BOX_Y) + 1, X(cx + 74) - 1, Y(BOX_Y + 20) - 1, GHOST, .18f, 8);
                 hairBox(g, cx, BOX_Y, 74, 20, CYAN);
-                text(g, f, numName, cx + (74 - numName.width()) / 2, BOX_Y + 2, CYAN);
-                text(g, f, numValue, cx + (74 - numValue.width()) / 2, BOX_Y + 11, CYAN);
-                dashedRule(g, NUMBER_RULE);
+                textCenter(g, f, numName, cx + 37, BOX_Y + 2, DIM);
+                textCenter(g, f, numValue, cx + 37, BOX_Y + 11, LEG);
+                rule(g, NUMBER_RULE);
             }
         }
 
         if (spec.layout() == Layout.TABLE || spec.layout() == Layout.GRID) {
-            if (hintRule >= 0) dashedRule(g, hintRule);
-            if (hint.width() > 0) text(g, f, hint, (W - hint.width()) / 2, hintRule + G, DIM);
-            if (page.width() > 0) text(g, f, page, (W - page.width()) / 2, BTN_Y + 3, DIM);
+            if (hintRule >= 0) rule(g, hintRule);
+            if (hint.width() > 0) textCenter(g, f, hint, W / 2.0, hintRule + G, DIM);
+            if (page.width() > 0) textCenter(g, f, page, W / 2.0, BTN_Y + 3, DIM);
         }
         for (Btn b : buttons) button(g, f, b.label(), b.x(), b.y(), b.color(), mx, my, b.slot(), false);
     }
 
     private void drawTable(GuiGraphicsExtractor g, Font f, int hovered) {
-        text(g, f, nameHeader, PAD + 2, 37, DIM);
-        for (int c = 0; c < headers.size(); c++) textRight(g, f, headers.get(c), colRight[c], 37, DIM);
-        g.enableScissor(PAD, LIST_Y, PAD + BODY_W, listBottom);
+        text(g, f, nameHeader, PAD + 4, 37, FAINT);
+        for (int c = 0; c < headers.size(); c++) textRight(g, f, headers.get(c), colRight[c], 37, FAINT);
+        scissor(g, PAD - 1, LIST_Y, PAD + BODY_W, listBottom);
         int first = scroll / ROW_H, last = Math.min(rows.size() - 1, (scroll + listH()) / ROW_H);
         for (int i = first; i <= last; i++) {
             Row r = rows.get(i);
             int y = LIST_Y + i * ROW_H - scroll;
-            if (r.slot() == hovered) g.fill(PAD, y, PAD + BODY_W - 4, y + ROW_H, HOVER);
+            rowFx(g, r.slot(), hovered, PAD, y, PAD + BODY_W - 4, y + ROW_H, GHOST);
             text(g, f, r.name(), PAD + 10, y + 2, r.nameColor());
             for (int c = 0; c < r.cells().size(); c++) textRight(g, f, r.cells().get(c).text(), colRight[c], y + 2, r.cells().get(c).color());
         }
@@ -594,10 +582,10 @@ final class PageSkin extends Skin {
         if (rows.isEmpty()) text(g, f, empty, PAD + 10, LIST_Y + 2, DIM);
         int max = maxScroll();
         if (max > 0) {
-            g.fill(SCROLL_X, LIST_Y, SCROLL_X + 2, listBottom, TRACK);
+            fill(g, SCROLL_X, LIST_Y, SCROLL_X + 1, listBottom, TRACK);
             int thumb = Math.max(12, listH() * listH() / (rows.size() * ROW_H));
             int ty = LIST_Y + (listH() - thumb) * scroll / max;
-            g.fill(SCROLL_X, ty, SCROLL_X + 2, ty + thumb, CYAN);
+            fill(g, SCROLL_X, ty, SCROLL_X + 1, ty + thumb, CYAN);
         }
     }
 
@@ -607,33 +595,11 @@ final class PageSkin extends Skin {
             Row r = rows.get(i);
             int col = i / perCol, row = i % perCol;
             int x = PAD + col * (colW + 8), y = 40 + row * gridRowH;
-            if (r.slot() == hovered) g.fill(x, y, x + colW, y + gridRowH, HOVER);
-            int ty = y + (gridRowH - 8) / 2;
-            text(g, f, r.num(), x + 3, ty, DIM);
-            text(g, f, r.name(), x + 17, ty, CYAN);
+            rowFx(g, r.slot(), hovered, x, y, x + colW, y + gridRowH, GHOST);
+            int ty = y + (gridRowH - 7) / 2;
+            text(g, f, r.num(), x + 6, ty, FAINT);
+            text(g, f, r.name(), x + 24, ty, CYAN);
         }
         if (rows.isEmpty()) text(g, f, empty, PAD + 3, 44, DIM);
-    }
-
-    private static void dashedRule(GuiGraphicsExtractor g, int y) {
-        g.pose().pushMatrix();
-        g.pose().scale(0.5f, 0.5f);
-        for (int x = PAD * 2; x < (W - PAD) * 2; x += 7) g.fill(x, y * 2, Math.min(x + 4, (W - PAD) * 2), y * 2 + 1, 0x5A2EE6E6);
-        g.pose().popMatrix();
-    }
-
-    private static void dashedBox(GuiGraphicsExtractor g, int x, int y, int w, int h, int color) {
-        g.pose().pushMatrix();
-        g.pose().scale(0.5f, 0.5f);
-        int x2 = x * 2, y2 = y * 2, w2 = w * 2, h2 = h * 2;
-        for (int i = 0; i < w2; i += 7) {
-            g.fill(x2 + i, y2, Math.min(x2 + i + 4, x2 + w2), y2 + 1, color);
-            g.fill(x2 + i, y2 + h2 - 1, Math.min(x2 + i + 4, x2 + w2), y2 + h2, color);
-        }
-        for (int i = 0; i < h2; i += 7) {
-            g.fill(x2, y2 + i, x2 + 1, Math.min(y2 + i + 4, y2 + h2), color);
-            g.fill(x2 + w2 - 1, y2 + i, x2 + w2, Math.min(y2 + i + 4, y2 + h2), color);
-        }
-        g.pose().popMatrix();
     }
 }

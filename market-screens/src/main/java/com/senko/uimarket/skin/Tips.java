@@ -20,13 +20,14 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Shows the item's own tooltip (Economy Craft's wording, unchanged) in the Senko CRT style:
- * Unifont, upper case, cyan title, dim labels, pink highlights.
+ * Shows the item's own tooltip (Economy Craft's wording, unchanged) in the Senko Bay style, on the same real-pixel
+ * canvas as the screens: Kode Mono 14 px, upper case, Ghost title, colours mapped onto the palette.
  * Each slot's tooltip is converted once, on first hover, and dropped when the menu changes.
  */
 final class Tips {
-    private record Tip(List<Component> lines, int width) {}
+    private record Tip(List<Px.Txt> lines, float width) {}
     private final Map<Integer, Tip> cache = new HashMap<>();
+    private static final int LINE = 20, PADX = 14, PADY = 10;
 
     void clear() { cache.clear(); }
 
@@ -34,51 +35,64 @@ final class Tips {
         if (Ec.isFiller(stack)) return;
         Tip t = cache.computeIfAbsent(slot, k -> build(f, mc, stack));
         if (t.lines().isEmpty()) return;
-        int lineH = 8, w = t.width() + 12, h = t.lines().size() * lineH + 8;
-        int x = mx + 12, y = my + 4;
-        if (x + w > sw - 4) x = Math.max(4, mx - w - 12);
-        if (y + h > sh - 4) y = Math.max(4, sh - h - 4);
+        int G = Math.max(1, mc.getWindow().getGuiScale()), k = Skin.K;
+        // mockup pixels: one = k screen pixels
+        float mxp = mx * G / (float) k, myp = my * G / (float) k;
+        int swp = mc.getWindow().getWidth() / k, shp = mc.getWindow().getHeight() / k;
+        int w = Math.round(t.width()) + PADX * 2, h = t.lines().size() * LINE + PADY * 2 - 4;
+        int x = Math.round(mxp) + 24, y = Math.round(myp) + 8;
+        if (x + w > swp - 8) x = Math.max(8, Math.round(mxp) - w - 24);
+        if (y + h > shp - 8) y = Math.max(8, shp - h - 8);
         g.nextStratum();   // draw above the panel and its overlay
-        Glass.draw(g, x, y, x + w, y + h, 0);
-        Skin.hairBox(g, x, y, w, h, Skin.CYAN);
-        for (int i = 0; i < t.lines().size(); i++) Skin.stext(g, f, t.lines().get(i), x + 6, y + 4 + i * lineH, Skin.CYAN);
+        g.pose().pushMatrix();
+        g.pose().identity();
+        g.pose().scale(k / (float) G, k / (float) G);
+        try {
+            Glass.draw(g, x, y, x + w, y + h, 0, false, Skin.VOID);
+            Px.box(g, x, y, w, h, Px.argb(Skin.GHOST, .55f));
+            g.fill(x, y, x + w, y + 2, Skin.CYAN);
+            for (int i = 0; i < t.lines().size(); i++) t.lines().get(i).draw(g, f, k, x + PADX, y + PADY + 14 + i * LINE);
+        } finally {
+            g.pose().popMatrix();
+        }
     }
+
+    private static Px.Txt line() { return new Px.Txt("k14", 1, 8.4f); }
 
     private static Tip build(Font f, Minecraft mc, ItemStack stack) {
         List<Component> src = Screen.getTooltipFromItem(mc, stack);
-        List<Component> out = new ArrayList<>(src.size());
-        int w = 0;
+        List<Px.Txt> out = new ArrayList<>(src.size());
+        float w = 0;
         for (int i = 0; i < src.size(); i++) {
-            Component c = i == 0
-                    ? Component.literal(Ec.plain(src.get(0)).toUpperCase(Locale.ROOT)).withStyle(st -> st.withFont(Skin.UNIFONT).withColor(Skin.CYAN & 0xFFFFFF))
-                    : restyle(src.get(i), false);
-            out.add(c);
-            w = Math.max(w, Skin.tw(f, c));
+            Px.Txt t = i == 0 ? line().add(Ec.plain(src.get(0)).toUpperCase(Locale.ROOT), Skin.CYAN) : restyle(src.get(i));
+            t.measure(f);
+            out.add(t);
+            w = Math.max(w, t.inkWidth());
         }
         return new Tip(out, w);
     }
 
-    private static Component restyle(Component line, boolean title) {
-        MutableComponent out = Component.empty();
+    private static Px.Txt restyle(Component line) {
+        Px.Txt out = line();
         line.visit((Style st, String txt) -> {
-            // Drop icon glyphs (resource-pack fonts / private-use characters): Unifont has no art for them, they show as boxes.
+            // Drop icon glyphs (resource-pack fonts / private-use characters): there is no art for them, they show as boxes.
             if (!st.getFont().equals(FontDescription.DEFAULT)) return Optional.empty();
             txt = Ec.clean(txt);
             if (txt.isEmpty()) return Optional.empty();
-            int color = title ? Skin.CYAN : map(st.getColor());
-            out.append(Component.literal(txt.toUpperCase(Locale.ROOT))
-                    .withStyle(s -> s.withFont(Skin.UNIFONT).withColor(color & 0xFFFFFF).withItalic(st.isItalic())));
+            out.add(txt.toUpperCase(Locale.ROOT), map(st.getColor()));
             return Optional.empty();
         }, Style.EMPTY);
         return out;
     }
 
-    /** Economy Craft colours mapped onto the Senko palette. */
+    /** Economy Craft colours mapped onto the Senko Bay palette. */
     private static int map(TextColor c) {
         if (c == null) return Skin.DIM;
         if (is(c, ChatFormatting.GRAY) || is(c, ChatFormatting.DARK_GRAY)) return Skin.DIM;
-        if (is(c, ChatFormatting.YELLOW) || is(c, ChatFormatting.GOLD) || is(c, ChatFormatting.LIGHT_PURPLE)
-                || is(c, ChatFormatting.RED)) return Skin.PINK;
+        if (is(c, ChatFormatting.YELLOW) || is(c, ChatFormatting.GOLD)) return Skin.LEG;
+        if (is(c, ChatFormatting.GREEN) || is(c, ChatFormatting.DARK_GREEN)) return Skin.REC;
+        if (is(c, ChatFormatting.RED) || is(c, ChatFormatting.DARK_RED) || is(c, ChatFormatting.LIGHT_PURPLE)) return Skin.PINK;
+        if (is(c, ChatFormatting.WHITE)) return Skin.TXT;
         return Skin.CYAN;
     }
 
