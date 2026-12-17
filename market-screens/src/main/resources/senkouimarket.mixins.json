@@ -11,7 +11,8 @@
     "HudSidebarMixin",
     "ContainerCloseMixin",
     "ScreenBlurInvoker",
-    "TrueTypeLightHintMixin"
+    "TrueTypeLightHintMixin",
+    "NativeImageLightHintMixin"
   ],
   "injectors": {
     "defaultRequire": 1
