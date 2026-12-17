@@ -159,6 +159,13 @@ public final class HubSkin extends Skin {
         openNanos = System.nanoTime();
         hoverEntry = null;
         hlA = 0;
+        // Timers below are measured from the open, so leftovers from the last visit would replay mid-screen
+        // (Dec 17 bug: the last clicked row lit up a few seconds after reopening, the balance re-counted).
+        flashSlot = -1;
+        flashStart = -9;
+        ringStart = -9;
+        ghostStart = -9;
+        tickStart = -1;
         Sfx.play("open");
     }
 

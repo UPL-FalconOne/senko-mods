@@ -142,6 +142,8 @@ public abstract class Skin {
     protected void opened() {
         openNanos = System.nanoTime();
         lastHover = -1;
+        flashSlot = -1;          // flash times count from the open: a leftover would replay later on this screen
+        flashStart = -9;
     }
 
     /** Balance shown at the right of the title bar ("BALANCE 9,598 両"), or null. Set in rebuild. */

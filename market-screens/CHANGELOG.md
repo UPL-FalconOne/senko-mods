@@ -3,6 +3,7 @@
 Newest first. One heading per published build, alphas and betas included. Written for players: what changed and what they'll notice. Patreon posts and the CurseForge changelog box are pasted from here.
 
 ## Unreleased
+- Fixed rows and buttons lighting up on their own a few seconds after reopening a menu (the last click's flash replayed), and the balance re-counting on every open.
 - Every other Market screen now matches the main menu: same size panel, Void glass, Ghost top edge and Corruption bottom edge, ZAIBATSU-OS title bar with glow, dashed rules, Tektur headings and sharp Kode Mono text on real screen pixels. Covers shop lists, categories, auction house, orders, deliveries, pay, leaderboards, transactions, sell, autosell, search box, confirm and number boxes, and every admin page.
 - New palette roles on those screens: Legacy gold for headings, prices and your balance; Reclamation jade for selling, confirms and gains; Corruption for cancel, drop all and losses; Alert amber for admin and shop editor headings.
 - Hover, click sounds and click flashes on every screen, plus a quick text decode when a screen opens.
