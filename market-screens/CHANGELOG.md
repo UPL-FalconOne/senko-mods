@@ -10,7 +10,7 @@ Newest first. One heading per published build, alphas and betas included. Writte
 - Tooltips redrawn in the same style (Void glass, Ghost frame, palette colours).
 - The balance sidebar uses the new palette too.
 - Main menu motion pack: opening animation (glass unrolls, edges draw in, rows slide in), text decodes from scrambled symbols, one holo scan sweep, a signal pulse that runs along the top line every few seconds, parallax light that follows your mouse, a faint 市 watermark, a sliding hover highlight with a fading trail, click flashes, a balance that counts up or down when your money changes, a live status readout (signal, node, clock; LINK UNSTABLE in storms, NO CARRIER in the Nether), Sell and the daily reward fading from corrupted magenta to jade, and a quick collapse into the top line when you close it.
-- UI sounds for open, hover, click, money and close (placeholder tones for now).
+- UI sounds for open, hover, click, money in, money out and close: "Harbor Terminal", a warm CRT hum, soft thump and little chirps, made for Senkō.
 - New config/senkouimarket.json: reduceMotion, sounds, soundVolume.
 - Edge glow now bends smoothly round the cut corners instead of stopping short.
 - Fixed a crash opening /eco (light hinting measured glyphs one way and drew them another).
