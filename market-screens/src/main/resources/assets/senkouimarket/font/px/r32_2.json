@@ -1,0 +1,28 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "senkouimarket:plexjp_ryo_sb.ttf",
+      "size": 32,
+      "oversample": 2,
+      "shift": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "ttf",
+      "file": "senkouimarket:kodemono.ttf",
+      "size": 32,
+      "oversample": 2,
+      "shift": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/unifont"
+    }
+  ]
+}

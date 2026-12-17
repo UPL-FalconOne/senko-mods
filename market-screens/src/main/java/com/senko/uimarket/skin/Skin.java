@@ -60,13 +60,13 @@ public abstract class Skin {
     protected int left, top;
     protected int lastMouseX = -1, lastMouseY = -1;
     protected final List<Hit> hits = new ArrayList<>();
-    private final Tips tips = new Tips();
+    protected final Tips tips = new Tips();
 
     static Identifier id(String path) { return Identifier.fromNamespaceAndPath("senkouimarket", path); }
 
     final void bind(AbstractContainerMenu menu, int size) { this.menu = menu; this.size = size; }
 
-    public final void layout(int screenW, int screenH) {
+    public void layout(int screenW, int screenH) {
         left = (screenW - W) / 2;
         top = (screenH - panelH()) / 2;
     }
@@ -88,7 +88,7 @@ public abstract class Skin {
     protected abstract Identifier background();
     protected abstract void drawContent(GuiGraphicsExtractor g, Font font, int mx, int my);
 
-    public final void render(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    public void render(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         Minecraft mc = Minecraft.getInstance();
         Font font = mc.font;
         lastMouseX = mouseX;

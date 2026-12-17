@@ -121,6 +121,10 @@ final class Ec {
     }
 
     /** Symbol for the separate pink label drawn before an amount (empty when the symbol goes after). */
+    /** The learned currency symbol and whether it goes after the number. */
+    static String sym() { return sym; }
+    static boolean symAfter() { return symSuffix; }
+
     static String symPrefix() { return symSuffix ? "" : sym; }
 
     /** Amount text to draw after the pink prefix label: adds the symbol when it goes after the number. */
