@@ -180,40 +180,62 @@ final class Px {
     }
 
     /**
-     * Glowing 2 px edge line that runs along a straight side and down a 45° corner cut.
-     * top = true: line along y0 from x0, turning down into the top-right cut; false: line along the bottom edge from
-     * the bottom-left cut to x1. Glow rings are drawn once per pixel, so overlaps never double up.
+     * Glowing 2 px edge line that runs along a straight side and turns 45° into a corner cut.
+     * top = true: along y from x0, turning down into the top-right cut; false: along the bottom edge from the
+     * bottom-left cut to x1. The glow is shaded by distance to the line, so it bends smoothly round the corner:
+     * the straight run uses 1 px rings (one fill each), only the small corner box is shaded per pixel.
      */
     static void edge(GuiGraphicsExtractor g, int x0, int x1, int y, int cut, boolean top, int rgb, float a, int r) {
         int solid = 0xFF000000 | rgb, lw = 2;
-        for (int d = r; d >= 1; d--) {
-            float t = 1f - (d - 0.5f) / r;
-            int c = argb(rgb, a * t * t * 0.55f);
-            if (top) {
-                g.fill(x0, y - d, x1 - cut + d, y - d + 1, c);              // above the straight part
-                g.fill(x0, y + lw - 1 + d, x1 - cut - d, y + lw + d, c);     // below it
-                for (int i = 0; i < cut; i++) {                               // either side of the cut
-                    int px = x1 - cut + i;
-                    g.fill(px + d, y + i, px + d + 1, y + i + 1, c);
-                    if (px - lw - d + 1 >= x0) g.fill(px - lw - d + 1, y + i, px - lw - d + 2, y + i + 1, c);
-                }
-            } else {
-                g.fill(x0 + cut - d, y + lw - 1 + d, x1, y + lw + d, c);
-                g.fill(x0 + cut + d, y - d, x1, y - d + 1, c);
-                for (int i = 0; i < cut; i++) {
-                    int px = x0 + cut - 1 - i, py = y + lw - 1 - i;           // climbs up-left from the line's start
-                    g.fill(px - d, py, px - d + 1, py + 1, c);
-                    g.fill(px + lw + d - 1, py, px + lw + d, py + 1, c);
-                }
+        float cy = y + 1f;                                   // centre line of the 2 px stroke
+        // corner polyline, in pixel-centre coordinates
+        float ax, ay, bx, by;                                // the diagonal, from where it leaves the straight run
+        int boxX0, boxX1, boxY0, boxY1;                      // area shaded per pixel
+        if (top) {
+            ax = x1 - cut; ay = cy; bx = x1; by = cy + cut;
+            boxX0 = x1 - cut - r - 2; boxX1 = x1 + r; boxY0 = y - r; boxY1 = y + cut + r + 2;
+        } else {
+            ax = x0 + cut; ay = cy; bx = x0; by = cy - cut;
+            boxX0 = x0 - r; boxX1 = x0 + cut + r + 2; boxY0 = y - cut - r - 1; boxY1 = y + lw + r;
+        }
+        // straight run: rings above and below, stopping where the corner box takes over
+        int sx0 = top ? x0 : boxX1, sx1 = top ? boxX0 : x1;
+        for (int d = 1; d <= r; d++) {
+            int c = argb(rgb, falloff(d - 0.5f, a, r));
+            g.fill(sx0, y - d, sx1, y - d + 1, c);
+            g.fill(sx0, y + lw - 1 + d, sx1, y + lw + d, c);
+        }
+        // corner box: distance to the straight piece and the diagonal, per pixel
+        for (int py = boxY0; py < boxY1; py++) {
+            for (int px = boxX0; px < boxX1; px++) {
+                float qx = px + 0.5f, qy = py + 0.5f;
+                float dStraight = top ? segDist(qx, qy, x0, cy, ax, ay) : segDist(qx, qy, ax, ay, x1, cy);
+                float d = Math.min(dStraight, segDist(qx, qy, ax, ay, bx, by)) - lw / 2f;
+                if (d >= r) continue;                         // inside the stroke: full glow, the solid line covers it
+                d = Math.max(0f, d);
+                g.fill(px, py, px + 1, py + 1, argb(rgb, falloff(d, a, r)));
             }
         }
         if (top) {
             g.fill(x0, y, x1 - cut, y + lw, solid);
-            for (int i = 0; i < cut; i++) { int px = x1 - cut + i; g.fill(px - lw + 1, y + i, px + 1, y + i + 1, solid); }
+            for (int i = 0; i < cut; i++) { int px = x1 - cut + i; g.fill(px - lw, y + i, px + 1, y + i + 1, solid); }   // 3 px across = 2 px thick at 45°
         } else {
             g.fill(x0 + cut, y, x1, y + lw, solid);
-            for (int i = 0; i < cut; i++) { int px = x0 + cut - 1 - i, py = y + lw - 1 - i; g.fill(px, py, px + lw, py + 1, solid); }
+            for (int i = 0; i < cut; i++) { int px = x0 + cut - 1 - i, py = y + lw - 1 - i; g.fill(px, py, px + lw + 1, py + 1, solid); }
         }
+    }
+
+    private static float falloff(float d, float a, int r) {
+        float t = 1f - d / r;
+        return a * t * t * 0.55f;
+    }
+
+    private static float segDist(float px, float py, float ax, float ay, float bx, float by) {
+        float vx = bx - ax, vy = by - ay, wx = px - ax, wy = py - ay;
+        float len = vx * vx + vy * vy;
+        float t = len == 0 ? 0 : Math.max(0, Math.min(1, (wx * vx + wy * vy) / len));
+        float dx = px - (ax + t * vx), dy = py - (ay + t * vy);
+        return (float) Math.sqrt(dx * dx + dy * dy);
     }
 
     /** CSS inset box-shadow 0 0 Rpx: rings fading in from the inside of a rectangle. */
