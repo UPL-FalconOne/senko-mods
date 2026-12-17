@@ -57,6 +57,35 @@ final class Px {
     double ux(double guiX) { return (guiX * G - ox) / s; }
     double uy(double guiY) { return (guiY * G - oy) / s; }
 
+    // ---------------------------------------------------------------- fades
+
+    /** Global opacity for text and fills drawn through {@link #mul} (fades during the opening animation). */
+    static float A = 1f;
+
+    /** colour with its alpha scaled by {@link #A}. */
+    static int mul(int argb) {
+        if (A >= 1f) return argb;
+        int a = Math.round(((argb >>> 24) & 0xFF) * Math.max(0f, A));
+        return (a << 24) | (argb & 0xFFFFFF);
+    }
+
+    /** Cipher reveal (13): characters past this share of a line show as scrambling symbols. 1 = off. */
+    static float C = 1f;
+    private static final String CIPHER = "ABCDEFHKLMNPRSTUVXYZ0123456789#$%&*+=<>/";
+
+    static float clamp01(float v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    static float easeOut(float v) { v = clamp01(v); return 1 - (1 - v) * (1 - v) * (1 - v); }
+
+    static int lerpColor(int a, int b, float t) {
+        t = clamp01(t);
+        int r = 0;
+        for (int sh = 0; sh <= 24; sh += 8) {
+            int ca = (a >>> sh) & 0xFF, cb = (b >>> sh) & 0xFF;
+            r |= (Math.round(ca + (cb - ca) * t) & 0xFF) << sh;
+        }
+        return r;
+    }
+
     // ---------------------------------------------------------------- text
 
     /** One line of text in one font: precomputed glyph positions, so drawing is just N text calls. */
@@ -107,7 +136,15 @@ final class Px {
             for (int i = 0; i < glyphs.length; i++) {
                 while (run + 1 < colorRuns.size() && colorRuns.get(run + 1)[0] <= i) color = colorRuns.get(++run)[1];
                 if (chars.get(i).equals(" ")) continue;
-                g.text(f, glyphs[i], Math.round(x + xs[i]), baseline - 7, color, false);
+                if (C < 1f && (i + 1f) / glyphs.length > C) {
+                    if (C <= 0f && i % 2 == 1) continue;      // not started: sparse noise only
+                    long tick = System.nanoTime() / 45_000_000L;
+                    char r = CIPHER.charAt((int) Math.floorMod(tick * 31 + i * 17L + glyphs.length, CIPHER.length()));
+                    FontDescription d = desc(font, k);
+                    g.text(f, Component.literal(String.valueOf(r)).withStyle(st -> st.withFont(d)), Math.round(x + xs[i]), baseline - 7, mul(color & 0x99FFFFFF), false);
+                    continue;
+                }
+                g.text(f, glyphs[i], Math.round(x + xs[i]), baseline - 7, mul(color), false);
             }
         }
 
@@ -116,6 +153,7 @@ final class Px {
          * Draw this first, then {@link #draw}.
          */
         void glow(GuiGraphicsExtractor g, Font f, int k, float x, int baseline, int from, int to, int rgb, float a, int r) {
+            if (C < 1f) return;                     // no glow while the text is still scrambled
             ensure(k);
             int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}};
             for (int rad = r; rad >= 1; rad -= Math.max(1, r / 4)) {
@@ -125,7 +163,7 @@ final class Px {
                     float dx = d[0] * rad * (d[1] != 0 ? 0.7071f : 1f), dy = d[1] * rad * (d[0] != 0 ? 0.7071f : 1f);
                     for (int i = Math.max(0, from); i < Math.min(to, glyphs.length); i++) {
                         if (chars.get(i).equals(" ")) continue;
-                        g.text(f, glyphs[i], Math.round(x + xs[i] + dx), Math.round(baseline - 7 + dy), c, false);
+                        g.text(f, glyphs[i], Math.round(x + xs[i] + dx), Math.round(baseline - 7 + dy), mul(c), false);
                     }
                 }
             }
@@ -156,6 +194,7 @@ final class Px {
 
     /** 1 px outline. */
     static void box(GuiGraphicsExtractor g, int x, int y, int w, int h, int c) {
+        c = mul(c);
         g.fill(x, y, x + w, y + 1, c);
         g.fill(x, y + h - 1, x + w, y + h, c);
         g.fill(x, y + 1, x + 1, y + h - 1, c);
@@ -164,6 +203,7 @@ final class Px {
 
     /** Horizontal dashed rule, Chrome's 1 px dashed border: 3 on, 2 off. */
     static void dashed(GuiGraphicsExtractor g, int x0, int x1, int y, int c) {
+        c = mul(c);
         for (int x = x0; x < x1; x += 5) g.fill(x, y, Math.min(x + 3, x1), y + 1, c);
     }
 
@@ -171,7 +211,7 @@ final class Px {
     static void glow(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int rgb, float a, int r) {
         for (int d = 1; d <= r; d++) {
             float t = 1f - (d - 0.5f) / r;
-            int c = argb(rgb, a * t * t * 0.55f);
+            int c = mul(argb(rgb, a * t * t * 0.55f));
             g.fill(x0 - d, y0 - d, x1 + d, y0 - d + 1, c);
             g.fill(x0 - d, y1 + d - 1, x1 + d, y1 + d, c);
             g.fill(x0 - d, y0 - d + 1, x0 - d + 1, y1 + d - 1, c);
@@ -242,7 +282,7 @@ final class Px {
     static void innerGlow(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int rgb, float a, int r) {
         for (int d = 0; d < r; d++) {
             float t = 1f - (d + 0.5f) / r;
-            int c = argb(rgb, a * t * t * 0.6f);
+            int c = mul(argb(rgb, a * t * t * 0.6f));
             g.fill(x0 + d, y0 + d, x1 - d, y0 + d + 1, c);
             g.fill(x0 + d, y1 - d - 1, x1 - d, y1 - d, c);
             g.fill(x0 + d, y0 + d + 1, x0 + d + 1, y1 - d - 1, c);

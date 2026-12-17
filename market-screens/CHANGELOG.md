@@ -3,6 +3,9 @@
 Newest first. One heading per published build, alphas and betas included. Written for players: what changed and what they'll notice. Patreon posts and the CurseForge changelog box are pasted from here.
 
 ## Unreleased
+- Main menu motion pack: opening animation (glass unrolls, edges draw in, rows slide in), text decodes from scrambled symbols, one holo scan sweep, a signal pulse that runs along the top line every few seconds, parallax light that follows your mouse, a faint 市 watermark, a sliding hover highlight with a fading trail, click flashes, a balance that counts up or down when your money changes, a live status readout (signal, node, clock; LINK UNSTABLE in storms, NO CARRIER in the Nether), Sell and the daily reward fading from corrupted magenta to jade, and a quick collapse into the top line when you close it.
+- UI sounds for open, hover, click, money and close (placeholder tones for now).
+- New config/senkouimarket.json: reduceMotion, sounds, soundVolume.
 - Edge glow now bends smoothly round the cut corners instead of stopping short.
 - Fixed a crash opening /eco (light hinting measured glyphs one way and drew them another).
 - Main menu: glow on MARKETS.SYS and the balance, edge lines follow the corner cuts again, and the menu fonts use light hinting so letters keep their real shapes like in the mockup.
