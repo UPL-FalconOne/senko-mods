@@ -16,6 +16,10 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 public final class SenkoUiMarketClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        // Market home close animation (draws for 0.16 s after the menu closes, nothing otherwise)
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath("senkouimarket", "hub_close"),
+                (g, delta) -> com.senko.uimarket.skin.HubSkin.drawClosing(g));
         ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
             if (!(screen instanceof AbstractContainerScreen<?> acs)) return;
             // Mouse wheel scrolls the skin's list. Registered per screen, so it costs nothing elsewhere.

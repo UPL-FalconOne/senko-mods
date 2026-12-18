@@ -51,6 +51,11 @@ public final class Glass {
      * @param leftCuts true = top-left and bottom-left corners cut (the HUD sidebar), false = top-right and bottom-left.
      */
     public static void draw(GuiGraphicsExtractor g, float x0, float y0, float x1, float y1, float cut, boolean leftCuts) {
+        draw(g, x0, y0, x1, y1, cut, leftCuts, RGB);
+    }
+
+    /** @param rgb base tint (the Senko Bay palette's Void #080D16 on the Market home). */
+    public static void draw(GuiGraphicsExtractor g, float x0, float y0, float x1, float y1, float cut, boolean leftCuts, int rgb) {
         int G = G();
         Vector2f a = g.pose().transformPosition(x0, y0, new Vector2f()), b = g.pose().transformPosition(x1, y1, new Vector2f());
         float per = (b.x - a.x) / Math.max(1e-3f, x1 - x0);           // GUI units per local unit
@@ -62,7 +67,7 @@ public final class Glass {
         g.pose().identity();
         g.pose().scale(1f / G, 1f / G);
         try {
-            int c = argb(ALPHA, RGB);
+            int c = argb(ALPHA, rgb);
             // base
             for (int k = 0; k < C; k++) {
                 if (leftCuts) fillPx(g, X0 + (C - k), Y0 + k, X1, Y0 + k + 1, c);

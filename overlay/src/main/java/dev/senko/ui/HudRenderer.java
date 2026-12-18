@@ -54,6 +54,7 @@ public final class HudRenderer {
 		if (p == null) return;
 		Draw.g = g;
 		Draw.alpha = 1f;
+		Fx.frame();
 		float W = canvasW(g), H = canvasH(g);
 		boolean boot = !preview && Boot.active();
 		if (boot) Boot.frameBegin(g, W, H);
@@ -78,12 +79,16 @@ public final class HudRenderer {
 			if (tm == 1) {
 				el(true, Layout.El.TARGET, W, H, () -> drawTarget(TargetView.selfTest()));
 			} else if (t != null && a > 0.02f) {
-				Draw.alpha = a;
-				el(boot, Layout.El.TARGET, W, H, () -> drawTarget(TargetView.of(t, p)));
+				if (a < 1 && !tClosing) Fx.sound("close");
+				tClosing = a < 1;
+				if (Fx.reduce()) Draw.alpha = a;
+				el(boot, Layout.El.TARGET, W, H, () -> collapsed(1 - a, () -> drawTarget(TargetView.of(t, p))));
 			} else if (preview) {
 				Prof.push("target"); begin(Layout.El.TARGET, W, H); drawTarget(TargetView.preview()); pose.popMatrix(); Prof.pop();
 			}
 		} finally {
+			Fx.cur = null;
+			Draw.watermark = false;
 			Draw.alpha = 1f;
 			Draw.hideContent = false;
 			Draw.decode = Float.NaN;
@@ -96,6 +101,25 @@ public final class HudRenderer {
 		Draw.swellX = Float.NaN;
 		QuadBatch.flush();                                 // nothing of ours may wait past the end of our pass
 	}
+
+	private static boolean tClosing;
+
+	/** Close collapse: squeezes into the top line, then shrinks to its middle (q = 0 open .. 1 gone). */
+	static void collapsed(float q, Runnable body) {
+		if (q <= 0 || Fx.reduce()) { body.run(); return; }
+		float sy = q < .65f ? 1 - q / .65f * .97f : .03f, sx = q < .65f ? 1 : Math.max(0, 1 - (q - .65f) / .35f);
+		Matrix3x2fStack pose = Draw.g.pose();
+		pose.pushMatrix();
+		pose.translate(147, 0);
+		pose.scale(Math.max(0.001f, sx), sy);
+		pose.translate(-147, 0);
+		boolean hid = Draw.hideContent;
+		Draw.hideContent = true;          // text and icons do not squash, so only the glass and edges collapse
+		try { body.run(); } finally { pose.popMatrix(); Draw.hideContent = hid; }
+	}
+
+	/** Effect key of a layout element ("player", "hotbar", ...). */
+	static String key(Layout.El e) { return e.name().toLowerCase(java.util.Locale.ROOT); }
 
 	/** Draws one element, wrapped in its boot-up effects while the boot sequence runs. */
 	private static void el(boolean boot, Layout.El e, float W, float H, Runnable body) {
@@ -114,7 +138,13 @@ public final class HudRenderer {
 		}
 	}
 
+	/** Pushes the pose for a layout element (VanillaSkin's jump bar uses the locator slot). */
+	static void beginEl(Layout.El e, float W, float H) { begin(e, W, H); }
+
 	private static void begin(Layout.El e, float W, float H) {
+		Fx.cur = key(e);
+		Draw.watermark = e == Layout.El.PLAYER || e == Layout.El.HOTBAR;
+		Fx.pulsePeriod = 5f;
 		float[] a = Layout.anchor(e, W, H);
 		float s = Config.get().pos(e).scale;
 		Matrix3x2fStack pose = Draw.g.pose();
@@ -142,42 +172,79 @@ public final class HudRenderer {
 
 	private static String num(float v) { return Integer.toString((int) Math.ceil(v)); }
 
+	// event state for the player frame (hit / heal rings, low health, level up, eating)
+	private static float evHp = -1; private static int evLvl = -1, evFood = -1; private static boolean evLow;
+	/** Shown fill of a bar, ticking toward the real value like the Market balance. */
+	private static float tf(String key, float v) { return (float) Fx.tick(key, v); }
+
+	private static void playerEvents(Player p, float hp, float max) {
+		boolean creative = p.isCreative();
+		if (evHp >= 0 && !creative) {
+			if (hp < evHp - 0.01f) { Fx.ring("player", 60, MG); Fx.flash("player", MG); }
+			else if (hp > evHp + 0.99f) { Fx.ring("player", 60, REC); Fx.flash("player", REC); }
+		}
+		boolean low = !creative && hp / max < 0.3f;
+		if (low && !evLow && evHp >= 0) Fx.sound("error");
+		evLow = low;
+		evHp = hp;
+		int lvl = p.experienceLevel;
+		if (evLvl >= 0 && lvl > evLvl) { Fx.wash("player", LEG); Fx.scan("player"); Fx.ring("player", 250, LEG); Fx.sound("coin"); }
+		evLvl = lvl;
+		int food = p.getFoodData().getFoodLevel();
+		if (evFood >= 0 && food > evFood && !creative) {
+			int sel = p.getInventory().getSelectedSlot();
+			Fx.ring("hotbar", HB_X0 + sel * (SW + GAP) + SW / 2f, REC);
+			Fx.sound("confirm");
+		}
+		evFood = food;
+	}
+
 	private static void drawPlayer(Player p) {
-		float x = 12, y = 48, w = 270;
+		float x = 12, w = 270;
 		boolean creative = p.isCreative();
 		float hp = p.getHealth(), max = Math.max(1f, p.getMaxHealth()), abs = p.getAbsorptionAmount();
 		updateTrail(hp, max);
+		playerEvents(p, hp, max);
 		float total = Math.max(max, hp + abs);        // with absorption at full health, the bar makes room for it
-		float f = Math.max(0, Math.min(1, hp / total));
+		float f = Math.max(0, Math.min(1, tf("player.hpbar", hp) / total));
 
 		int hcol = CY;
-		boolean frost = false, witherLine = false;
+		boolean frost = false, witherLine = false, low = !creative && hp / max < 0.3f;
 		if (p.hasEffect(MobEffects.WITHER)) { hcol = rgb(88, 80, 98); witherLine = true; }
 		else if (p.hasEffect(MobEffects.POISON)) hcol = rgb(110, 205, 60);
 		else if (p.getTicksFrozen() > 0) { hcol = rgb(150, 220, 255); frost = true; }
-		else if (hp / max < 0.3f) hcol = rgb(255, 50, 60);
-		float pulse = 0;
-		if (!creative && hp / max < 0.3f) pulse = 0.55f + 0.45f * (float) Math.sin(System.currentTimeMillis() / 1000.0 * Math.PI * 2 * 1.2);
+		else if (low) hcol = MG;
+		if (low) {   // Corruption top line, fast pulse, slow breathing flash
+			Fx.pulsePeriod = 1.1f;
+			if (Fx.flashA("player") <= 0 && (SenkoUi.ticks % 24) == 0) Fx.flash("player", MG);
+		}
 
-		strip(0, 294, 0, 157, CY, MG, pulse, 3, GLASS_A);
+		strip(0, 294, 0, 157, low ? MG : CY, MG, 0, 3, GLASS_A);
 		if (Draw.hideContent) return;
-		text(playerName(p), ZEN, 15, x, y - 16, rgb(235, 250, 255), LEFT, true);
+		// mock: .nm left 14 top 12, Tektur 500 19px, letter-spacing 1.5
+		Draw.ls = 1.5f;
+		textTop(playerName(p).toUpperCase(Locale.ROOT), TEKTUR, 19, 14, 12 + 0.30f * 19, TXT, LEFT, false, 255);
+		Draw.ls = 0;
+		// level, top right (.lv: Tektur 700 34px Legacy + glow, baseline 2 + 34; "LV" 500 14px gray, raised 7px)
+		String lv = Fx.tickInt("player.lvl", p.experienceLevel);
+		int lvc = Fx.tickColor("player.lvl", LEG);
+		glowText(lv, TEKB, 34, 282, 36, lvc, RIGHT);
+		Draw.ls = 1f;
+		text("LV", TEKTUR, 14, 282 - textWidth(lv, TEKB, 34) - 4 - 1, 29, GRAY, RIGHT, false);
+		Draw.ls = 0;
 
 		if (!creative) {
-			String hs = num(hp);
-			glowText(hs, AUDIO, 26, x + w, y - 13, hcol, RIGHT);
-			if (abs > 0) {
-				float nw = textWidth(hs, AUDIO, 26);
-				text("+" + num(abs), AUDIO, 14, x + w - nw - 6, y - 15, MG, RIGHT, true);
-			}
+			float y = 48;
+			String hs = Fx.tickInt("player.hp", Math.ceil(hp));
+			textMid(hs, TEKB, 22, 282, y + 6, Fx.tickColor("player.hp", hcol), RIGHT, false);
 			glyph("heart", x + 11, y + 6, hcol, hcol != CY);
-			float bx0 = x + 30, bx1 = x + w;
+			float bx0 = x + 30, bx1 = 244;
 			float s = sbar(bx0, bx1, y, 12, f, hcol, false, 6);
 			if (trailHp > hp) para(bx0, bx1, y, 12, s, f, Math.min(1, trailHp / total), false, argb(0xFFFFFF, 215));
-			if (abs > 0) {
+			if (abs > 0) {   // absorption in Legacy
 				float fb = Math.min(1, (hp + abs) / total);
-				paraExt(bx0, bx1, y, 12, s, f, fb, false, argb(MG, 40), 2);
-				para(bx0, bx1, y, 12, s, f, fb, false, argb(MG, 235));
+				paraExt(bx0, bx1, y, 12, s, f, fb, false, argb(LEG, 40), 2);
+				para(bx0, bx1, y, 12, s, f, fb, false, argb(LEG, 235));
 			}
 			if (frost) {
 				float L = (bx1 - bx0 - s) * f;
@@ -191,26 +258,27 @@ public final class HudRenderer {
 		}
 
 		// rows 1-3 keep fixed positions so the frame never grows
-		record Row(String icon, float frac, String val, int col) {}
+		record Row(String key, String icon, float frac, double val, String suffix, int col) {}
 		List<Row> rows = new ArrayList<>();
 		LivingEntity mount = p.getVehicle() instanceof LivingEntity le ? le : null;
 		if (!creative) {
-			if (mount != null) rows.add(new Row("mount", mount.getHealth() / Math.max(1, mount.getMaxHealth()),
-					num(mount.getHealth()) + "/" + num(mount.getMaxHealth()), MNT));
-			else rows.add(new Row("food", p.getFoodData().getFoodLevel() / 20f, Integer.toString(p.getFoodData().getFoodLevel()), AM));
-			rows.add(new Row("armor", p.getArmorValue() / 20f, Integer.toString(p.getArmorValue()), VI));
+			if (mount != null) rows.add(new Row("mount", "mount", mount.getHealth() / Math.max(1, mount.getMaxHealth()),
+					Math.ceil(mount.getHealth()), null, MG));
+			else rows.add(new Row("food", "food", p.getFoodData().getFoodLevel() / 20f, p.getFoodData().getFoodLevel(), null, AM));
+			rows.add(new Row("armor", "armor", p.getArmorValue() / 20f, p.getArmorValue(), null, GRAY));
 		} else { rows.add(null); rows.add(null); }
 		int air = p.getAirSupply(), maxAir = Math.max(1, p.getMaxAirSupply());
 		if (p.isUnderWater() || air < maxAir)
-			rows.add(new Row("air", Math.max(0, air) / (float) maxAir, Integer.toString((int) Math.ceil(Math.max(0, air) / 30.0)), AIR));
-		else rows.add(new Row("xp", p.experienceProgress, Integer.toString(p.experienceLevel), XPC));
+			rows.add(new Row("air", "air", Math.max(0, air) / (float) maxAir, Math.ceil(Math.max(0, air) / 30.0), null, AIR));
+		else rows.add(new Row("xp", "xp", p.experienceProgress, Math.floor(p.experienceProgress * 100), null, LEG));
 
-		float cy = y + 6 + PITCH;
+		float cy = 84;
 		for (Row r : rows) {
 			if (r != null) {
+				String k = "player." + r.key;
 				glyph(r.icon, x + 11, cy, r.col, false);
-				sbar(x + 30, x + w - 44, cy - 3, 6, r.frac, r.col, false, 3);
-				textMid(r.val, AUDIO, 14, x + w, cy, r.col, RIGHT, true);
+				sbar(x + 30, 236, cy - 3, 6, Math.max(0, Math.min(1, tf(k + ".bar", r.frac))), r.col, false, 3);
+				textMid(Fx.tickInt(k, r.val), TEKB, 18, 282, cy, Fx.tickColor(k, r.col), RIGHT, false);
 			}
 			cy += PITCH;
 		}
@@ -271,12 +339,15 @@ public final class HudRenderer {
 	}
 
 	static void aura(float x, float y, MobEffectInstance e, int s) {
-		int col = isDebuff(e) ? MG : CY;
-		rect(x, y, x + s, y + s, argb(0x0E101E, 200));
+		boolean neg = isDebuff(e);
+		rect(x, y, x + s, y + s, argb(DARK, 215));
 		Holder<MobEffect> h = e.getEffect();
-		g.blitSprite(RenderPipelines.GUI_TEXTURED, Hud.getMobEffectSprite(h), Math.round(x + 1), Math.round(y + 1), s - 2, s - 2, argb(0xFFFFFF, 255));
-		glowOutline(x - 2, y - 2, x + s + 2, y + s + 2, 2, col, 255, 3);
-		text(timer(e), AUDIO, 12, x + s / 2f, y + s + 15, col, CENTER, true);
+		g.blitSprite(RenderPipelines.GUI_TEXTURED, Hud.getMobEffectSprite(h), Math.round(x + 3), Math.round(y + 3), s - 6, s - 6, argb(0xFFFFFF, 255));
+		if (neg) glowOutline(x - 1, y - 1, x + s + 1, y + s + 1, 1, MG, 255, 3);
+		else outline(x - 1, y - 1, x + s + 1, y + s + 1, 1, argb(CY, 128));
+		Draw.ls = -0.5f;
+		textTop(timer(e), KODE, 11, x + s / 2f, y + 31 + 0.28f * 11, neg ? MG : REC, CENTER, false, 255);
+		Draw.ls = 0;
 	}
 
 	// ------------------------------------------------------------------ hotbar
@@ -286,16 +357,19 @@ public final class HudRenderer {
 	static final float BTN_X = OX + 7, BTN_Y = Y2 + 14, BTN_W = 40, BTN_H = 26;
 
 	private static void slotBg(float sx, float sy, boolean dim) {
-		rect(sx, sy, sx + SW, sy + SW, argb(0x0E101E, dim ? 120 : 170));
-		outline(sx, sy, sx + SW, sy + SW, 1, argb(rgb(70, 80, 110), dim ? 150 : 220));
-		// small cyan L ticks at the top-left and bottom-right corners (3 GUI px)
-		int tc = argb(CY, dim ? 110 : 200);
-		float t = 9;
-		rectSnap(sx, sy, sx + t, sy + 1, tc, true);
-		rectSnap(sx, sy, sx + 1, sy + t, tc, true);
-		rectSnap(sx + SW - t, sy + SW - 1, sx + SW, sy + SW, tc, true);
-		rectSnap(sx + SW - 1, sy + SW - t, sx + SW, sy + SW, tc, true);
+		rect(sx, sy, sx + SW, sy + SW, argb(0xFFFFFF, dim ? 4 : 6));
+		outline(sx, sy, sx + SW, sy + SW, 1, argb(CY, dim ? 24 : 33));
+		// Ghost L ticks at the top-left and bottom-right corners
+		int tc = argb(CY, dim ? 95 : 140);
+		float t = 8;
+		rectSnap(sx - 1, sy - 1, sx + t, sy + 1, tc, true);
+		rectSnap(sx - 1, sy - 1, sx + 1, sy + t, tc, true);
+		rectSnap(sx + SW - t, sy + SW - 1, sx + SW + 1, sy + SW + 1, tc, true);
+		rectSnap(sx + SW - 1, sy + SW - t, sx + SW + 1, sy + SW + 1, tc, true);
 	}
+
+	// selection trace: the slot you left keeps a fading Ghost outline (cursor-trace stand-in)
+	private static int lastSel = -1; private static float selFrom = -1, selAt = -99;
 
 	private static void slotItem(ItemStack st, float sx, float sy) {
 		if (st.isEmpty()) return;
@@ -305,7 +379,14 @@ public final class HudRenderer {
 		pose.scale(3f);
 		item(st);
 		pose.popMatrix();
-		if (st.getCount() > 1) text(Integer.toString(st.getCount()), AUDIO, 14, sx + SW - 4, sy + SW - 2, rgb(240, 245, 255), RIGHT, true);
+		if (st.getCount() > 1) count(st.getCount(), sx, sy);
+	}
+
+	/** Stack count: mock .sl b, Tektur 700 19px, right 3 / bottom 0, with the dark text-shadow. */
+	private static void count(int n, float sx, float sy) {
+		Draw.dropShadow = true;
+		try { text(Integer.toString(n), TEKB, 19, sx + SW - 4, sy + SW - 1 - 1.3f * 19 + 19, Draw.TXT, RIGHT, false); }
+		finally { Draw.dropShadow = false; }
 	}
 
 	/** Item at a given scale around the slot center (animations); scale 1 is the normal, pixel-aligned draw. */
@@ -319,7 +400,7 @@ public final class HudRenderer {
 		pose.translate(-8, -8);
 		item(st);
 		pose.popMatrix();
-		if (count && st.getCount() > 1) text(Integer.toString(st.getCount()), AUDIO, 14, sx + SW - 4, sy + SW - 2, rgb(240, 245, 255), RIGHT, true);
+		if (count && st.getCount() > 1) count(st.getCount(), sx, sy);
 	}
 
 	private static void slotItemNoCount(ItemStack st, float sx, float sy) {
@@ -351,6 +432,8 @@ public final class HudRenderer {
 		strip(0, 635, 0, 157, CY, MG, 0, 4, GLASS_A);
 		if (Draw.hideContent) return;
 		int sel = inv.getSelectedSlot();
+		if (lastSel >= 0 && sel != lastSel) { selFrom = lastSel; selAt = Fx.now(); Fx.sound("hover"); }
+		lastSel = sel;
 		for (int i = 0; i < 9; i++) {
 			for (int row = 0; row < 2; row++) {
 				float age = Boot.slotAge(i, row), sx = HB_X0 + i * (SW + GAP), sy = row == 0 ? Y1 : Y2;
@@ -376,9 +459,16 @@ public final class HudRenderer {
 			float prevA = Draw.alpha;
 			Draw.alpha = prevA * a;
 			float sx0 = Math.round(HB_X0 + pos * (SW + GAP));
-			rect(sx0 + 1, Y1 + 1, sx0 + SW - 1, Y1 + SW - 1, argb(CY, 40));
+			// focus wash: the held slot breathes softly (hover-wash stand-in)
+			float br = Fx.reduce() ? 0.5f : 0.5f + 0.5f * (float) Math.sin(Fx.now() * Math.PI * 2 / 2.4);
+			rect(sx0 + 1, Y1 + 1, sx0 + SW - 1, Y1 + SW - 1, argb(CY, (int) (14 + 22 * br)));
 			glowOutline(sx0 - 1, Y1 - 1, sx0 + SW + 1, Y1 + SW + 1, 2, CY, 255, 6);
 			Draw.alpha = prevA;
+		}
+		float ta = (Fx.now() - selAt) / 0.45f;
+		if (selFrom >= 0 && ta < 1 && !Fx.reduce()) {
+			float fx0 = HB_X0 + selFrom * (SW + GAP);
+			glowOutline(fx0 - 1, Y1 - 1, fx0 + SW + 1, Y1 + SW + 1, 1, CY, (int) (170 * (1 - ta)), 3);
 		}
 		int lit = Math.round(selp[1] >= 0.5f ? selp[0] : selp[2]);   // the slot number highlight follows the selector
 		for (int i = 0; i < 9; i++) {
@@ -389,12 +479,12 @@ public final class HudRenderer {
 			if (gh != null) slotItemScaled((ItemStack) gh[0], sx, Y1, (Float) gh[1], false);
 			if (Boot.slotAge(i, 0) > 0.08f) slotItemScaled(st, sx, Y1, HotbarAnim.scale(i, sel) * Boot.itemPop(i, 0), true);
 			if (Boot.slotAge(i, 1) > 0.08f) slotItemScaled(inv.getItem(9 * c.swapRow + i), sx, Y2, Boot.itemPop(i, 1), true);
-			textTop(Integer.toString(i + 1), AUDIO, 11, sx + 4, Y1 + 4, i == lit ? CY : rgb(120, 140, 170), LEFT, true, 255);
+			textTop(Integer.toString(i + 1), KODE, 13, sx + 5, Y1 + 2 + 0.28f * 13, i == lit ? CY : Draw.DIMT, LEFT, false, 255);
 		}
 		// O/H slot (always shown)
 		slotBg(OX, Y1, false);
 		slotItem(p.getOffhandItem(), OX, Y1);
-		textTop("O/H", AUDIO, 10, OX + 4, Y1 + 4, rgb(120, 140, 170), LEFT, true, 255);
+		textTop("O/H", KODE, 11, OX + 5, Y1 + 2 + 0.28f * 11, Draw.DIMT, LEFT, false, 255);
 		// cooldowns go on top of the items (new stratum), on every slot we show
 		float partial = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
 		boolean any = p.getCooldowns().isOnCooldown(p.getOffhandItem());
@@ -409,18 +499,17 @@ public final class HudRenderer {
 			}
 			cooldown(p, p.getOffhandItem(), OX, Y1, partial);
 		}
-		// A/B toggle
+		// A/B toggle (Corruption, like the mock; the live set is the bright letter)
 		boolean b = c.setBLive;
-		int col = b ? MG : CY;
-		rect(BTN_X, BTN_Y, BTN_X + BTN_W, BTN_Y + BTN_H, argb(col, 55));
-		glowOutline(BTN_X, BTN_Y, BTN_X + BTN_W, BTN_Y + BTN_H, 2, col, 255, 3);
+		rect(BTN_X, BTN_Y, BTN_X + BTN_W, BTN_Y + BTN_H, argb(MG, b ? 50 : 18));
+		glowOutline(BTN_X, BTN_Y, BTN_X + BTN_W, BTN_Y + BTN_H, 1, MG, 255, 3);
 		float cx = BTN_X + BTN_W / 2f, cyy = BTN_Y + BTN_H / 2f;
-		int off = rgb(110, 120, 150);
-		float wa = textWidth("A", AUDIO, 12), ws = textWidth("/", AUDIO, 12), wb = textWidth("B", AUDIO, 12);
+		int dim = Draw.mix(MG, DARK, 0.45f);
+		float wa = textWidth("A", TEKB, 13), ws = textWidth("/", TEKB, 13), wb = textWidth("B", TEKB, 13);
 		float lx = cx - (wa + ws + wb) / 2f;
-		textMid("A", AUDIO, 12, lx, cyy, b ? off : rgb(235, 250, 255), LEFT, !b);
-		textMid("/", AUDIO, 12, lx + wa, cyy, off, LEFT, false);
-		textMid("B", AUDIO, 12, lx + wa + ws, cyy, b ? rgb(255, 225, 240) : off, LEFT, b);
+		textMid("A", TEKB, 13, lx, cyy, b ? dim : MG, LEFT, false);
+		textMid("/", TEKB, 13, lx + wa, cyy, dim, LEFT, false);
+		textMid("B", TEKB, 13, lx + wa + ws, cyy, b ? MG : dim, LEFT, false);
 	}
 
 	/** True if a design-px point is on the A/B button. */
@@ -450,44 +539,67 @@ public final class HudRenderer {
 		}
 	}
 
+	// target events: cipher + wash + scan on a new target, ring on a hit
+	private static String tName = null; private static float tHp = -1;
+
 	private static void drawTarget(TargetView t) {
 		float x = 12, w = 270;
-		int nrows = t.armor > 0 ? 1 : 0;
-		float ch = 34 + 6 + PITCH * nrows + 23;
-		float y = (157 - ch) / 2f + 34;
+		boolean real = t.sub == null;
+		if (real && !t.name.equals(tName)) {
+			Fx.wash("target", t.rank.color); Fx.scan("target"); Fx.cipherRestart("target.name");
+			tHp = -1;
+		}
+		if (real && tHp >= 0 && t.hp < tHp - 0.01f) { Fx.ring("target", 234, MG); Fx.flash("target", MG); }
+		if (real) { tName = t.name; tHp = t.hp; }
 		int hcol = t.rank.color;
-		strip(0, 294, 0, 157, hcol, hcol == CY ? MG : CY, 0, 5, GLASS_A);   // flipped: accent on top, cyan below
+		strip(0, 294, 0, 157, hcol, hcol == CY ? MG : CY, 0, 5, GLASS_A);   // flipped: accent on top, Ghost below
 		if (Draw.hideContent) return;
-		float f = Math.max(0, Math.min(1, t.hp / t.max));
+		float f = Math.max(0, Math.min(1, tf("target.hpbar", t.hp) / t.max));
 
-		String hs = num(t.hp);
-		glowText(hs, AUDIO, 26, x, y - 13, hcol, LEFT);
-		float nw = textWidth(hs, AUDIO, 26);
-		String pct = (int) (f * 100) + "%";
-		text(pct, AUDIO, 14, x + nw + 8, y - 16, rgb(200, 190, 200), LEFT, true);
+		// big HP top left (Tektur, ticks), percent beside it
+		String hs = Fx.tickInt("target.hp", Math.ceil(t.hp));
+		glowText(hs, TEKB, 34, 14, 36, Fx.tickColor("target.hp", hcol), LEFT);
+		float nw = textWidth(hs, TEKB, 34);
+		String pct = (int) (Math.max(0, Math.min(1, t.hp / t.max)) * 100) + "%";
+		float px0 = Math.max(58, 14 + nw + 8);
+		text(pct, KODE, 16, px0, 14 + 0.98f * 16, GRAY, LEFT, false);
+		// name top right, cipher reveal on a new target
 		String name = t.name.toUpperCase(Locale.ROOT);
-		float maxName = w - (nw + 8 + textWidth(pct, AUDIO, 14)) - 14;
-		float npx = textWidth(name, ZEN, 26) <= maxName ? 26 : 15; // long names drop to the small size instead of being cut
-		while (name.length() > 3 && textWidth(name, ZEN, npx) > maxName) name = name.substring(0, name.length() - 1);
+		Draw.ls = 2f;
+		float maxName = 280 - (px0 + textWidth(pct, KODE, 16)) - 12;
+		while (name.length() > 3 && textWidth(name, TEKTUR, 19) > maxName) name = name.substring(0, name.length() - 1);
 		if (!name.equals(t.name.toUpperCase(Locale.ROOT))) name = name.substring(0, Math.max(1, name.length() - 1)) + ".";
-		int namecol = t.rank == TargetTracker.Rank.HOSTILE ? rgb(255, 225, 240) : mix(0xFFFFFF, hcol, 0.18f);
-		text(name, ZEN, npx, x + w, y - 13, namecol, RIGHT, true);
+		float cp = real ? Fx.cipher("target.name", name, 0.55f) : Float.NaN;
+		float oldDec = Draw.decode;
+		if (!Float.isNaN(cp)) Draw.decode = cp;
+		textTop(name, TEKTUR, 19, 280, 12 + 0.30f * 19, t.rank == TargetTracker.Rank.HOSTILE ? MG : mix(TXT, hcol, 0.35f), RIGHT, false, 255);
+		Draw.decode = oldDec;
+		Draw.ls = 0;
 
+		float y = 60;
 		glyph("heart", x + w - 11, y + 6, hcol, true);
-		float bx0 = x, bx1 = x + w - 30;
+		float bx0 = x + 44, bx1 = x + w - 30;
+		textMid(Integer.toString((int) Math.ceil(t.hp)), TEKB, 18, x, y + 6, hcol, LEFT, false);
 		float s = sbar(bx0, bx1, y, 12, f, hcol, true, 6);
 		for (int i = 1; i < 10; i++) divider(bx0, bx1, y, 12, s, i / 10f, true, argb(DARK, 255));
 
-		float cy = y + 6 + PITCH;
-		if (nrows > 0) {
-			glyph("armor", x + w - 11, cy, VI, false);
-			sbar(x + 44, x + w - 30, cy - 3, 6, t.armor / 20f, VI, true, 3);
-			textMid(Integer.toString(t.armor), AUDIO, 14, x, cy, VI, LEFT, true);
-			cy += PITCH;
+		float cy = 96;
+		if (t.armor > 0) {
+			glyph("armor", x + w - 11, cy, GRAY, false);
+			sbar(x + 44, x + w - 30, cy - 3, 6, t.armor / 20f, GRAY, true, 3);
+			textMid(Integer.toString(t.armor), TEKB, 18, x, cy, GRAY, LEFT, false);
 		}
-		String dist = distance(t.dist);
-		int subcol = t.rank == TargetTracker.Rank.HOSTILE ? rgb(200, 150, 180) : mix(hcol, 0xFFFFFF, 0.2f);
-		textMid(t.sub != null ? t.sub : t.rank.label + "  ·  " + dist, AUDIO, 12, x + w, cy - 6, subcol, RIGHT, true);
+		// footer: rank in its color, distance in gray
+		// .tft: right 14, bottom 14, Kode 15px, letter-spacing 1.5 (baseline = 143 - line box 1.28 em + ascent 0.98 em)
+		float fb = 143 - 1.28f * 15 + 0.98f * 15;
+		Draw.ls = 1.5f;
+		if (t.sub != null) text(t.sub, KODE, 15, 280, fb, GRAY, RIGHT, false);
+		else {
+			String tail = " · " + distance(t.dist);
+			text(tail, KODE, 15, 280, fb, GRAY, RIGHT, false);
+			text(t.rank.label, KODE, 15, 280 - textWidth(tail, KODE, 15) - 1.5f, fb, hcol, RIGHT, false);
+		}
+		Draw.ls = 0;
 
 		float ax = x + w - 26;
 		for (MobEffectInstance e : t.debuffs) { aura(ax, -50, e, 26); ax -= 38; }

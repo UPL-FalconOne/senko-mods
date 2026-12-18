@@ -16,6 +16,9 @@ public final class Swap {
 		for (int i = 0; i < 9; i++) mc.gameMode.handleContainerInput(id, base + i, i, ContainerInput.SWAP, p);
 		Config.get().setBLive = !Config.get().setBLive;
 		Config.save();
+		Fx.sound("confirm");                      // A/B swap: confirm chirp, scan + ring on the button
+		Fx.scan("hotbar");
+		Fx.ring("hotbar", HudRenderer.BTN_X + HudRenderer.BTN_W / 2f, Config.get().setBLive ? Draw.MG : Draw.CY);
 	}
 
 	private Swap() {}

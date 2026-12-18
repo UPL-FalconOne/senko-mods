@@ -33,7 +33,7 @@ public final class Durability {
 	/** Top padding includes the 2px top line, so the clear space above and below the rows is the same (13px). */
 	static final float PAD_T = 15, PAD_B = 13, INNER = FULL_H - PAD_T - PAD_B;
 	static final float X = 12;
-	static final int RED = rgb(255, 50, 60), DIM = rgb(120, 140, 170), STEEL = VI;
+	static final int RED = Draw.MG, DIM = Draw.DIMT, STEEL = VI;
 
 	enum Slot {
 		HEAD(EquipmentSlot.HEAD, "container/slot/helmet"), CHEST(EquipmentSlot.CHEST, "container/slot/chestplate"),
@@ -134,7 +134,7 @@ public final class Durability {
 			}
 			lastKey[i] = key; lastFrac[i] = f; lastSel[i] = s;
 		}
-		if (sound) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING.value(), 0.6f, 0.45f));
+		if (sound) Fx.sound("error");
 	}
 
 	// ------------------------------------------------------------------ colors
@@ -160,7 +160,7 @@ public final class Durability {
 		if (n.contains("netherite")) return rgb(146, 130, 142);
 		if (n.contains("diamond")) return rgb(80, 228, 215);
 		if (n.contains("golden") || n.contains("gold")) return rgb(250, 205, 60);
-		if (n.contains("chainmail") || n.contains("chain")) return rgb(150, 162, 180);
+		if (n.contains("chainmail") || n.contains("chain")) return Draw.GRAY;
 		if (n.contains("iron") || n.equals("shears") || n.equals("flint_and_steel")) return rgb(200, 208, 222);
 		if (n.contains("leather")) return rgb(184, 118, 72);
 		if (n.contains("copper")) return rgb(226, 124, 82);
@@ -173,12 +173,25 @@ public final class Durability {
 		return -1;
 	}
 
+	/** Market roles: Reclamation while healthy, Alert under half, Corruption when low. */
 	static int valueColor(Row r) {
 		float f = r.frac();
 		if (f <= r.redAt()) return RED;
 		if (f <= 0.5f) return AM;
-		return CY;
+		return Draw.REC;
 	}
+
+	static int barColor(Row r) {
+		float f = r.frac();
+		if (f <= r.redAt()) return RED;
+		if (f <= 0.5f) return AM;
+		return Draw.RECD;
+	}
+
+	/** Repair moments per slot: restored reveal on the value (corrupted, white flash, clean). */
+	private static final float[] repairedAt = {-99, -99, -99, -99, -99, -99};
+	private static final String[] repKey = new String[6];
+	private static final float[] repFrac = new float[6];
 
 	// ------------------------------------------------------------------ drawing
 
@@ -248,26 +261,32 @@ public final class Durability {
 			float[] box = iconBox(X + 11, cy, rowH);
 			switch (r.kind) {
 				case EMPTY -> {
-					inPhys(box, () -> g.blitSprite(RenderPipelines.GUI_TEXTURED, r.slot.empty, 0, 0, 16, 16, argb(rgb(150, 158, 175), 90)));
+					inPhys(box, () -> g.blitSprite(RenderPipelines.GUI_TEXTURED, r.slot.empty, 0, 0, 16, 16, argb(Draw.GRAY, 90)));
 					sbar(barX0, barX1, cy - 3, 6, 0, STEEL, false, 3, 0x700E101E);
-					textMid("-", AUDIO, 14, valX, cy, rgb(80, 92, 115), RIGHT, true);
+					textMid("-", KODE, 16, valX, cy, DIM, RIGHT, false);
 				}
 				case NONE -> {
 					inPhys(box, () -> Draw.item(r.stack));
 					sbar(barX0, barX1, cy - 3, 6, 0, STEEL, false, 3);
-					textMid("-", AUDIO, 14, valX, cy, DIM, RIGHT, true);
+					textMid("-", KODE, 16, valX, cy, DIM, RIGHT, false);
 				}
 				case UNBREAKABLE -> {
 					inPhys(box, () -> Draw.item(r.stack));
-					sbar(barX0, barX1, cy - 3, 6, 1, material(r.stack, r.elytra), false, 3);
-					pixelGlyph(INF, 14, valX, cy, CY);
+					sbar(barX0, barX1, cy - 3, 6, 1, LEG, false, 3);
+					textMid("\u221E", KODE, 20, valX, cy, LEG, RIGHT, false);
 				}
 				case BREAKABLE -> {
 					inPhys(box, () -> Draw.item(r.stack));
 					boolean low = r.low();
-					sbar(barX0, barX1, cy - 3, 6, r.frac(), low ? RED : material(r.stack, r.elytra), false, 3);
+					int i = r.slot.ordinal();
+					float fr = r.frac();
+					if (r.key().equals(repKey[i]) && fr > repFrac[i] + 0.02f) { repairedAt[i] = Fx.now(); Fx.scan("durability"); Fx.sound("confirm"); }
+					repKey[i] = r.key(); repFrac[i] = fr;
+					String tk = "dur." + i;
+					float shown = (float) Fx.tick(tk, fr);
+					sbar(barX0, barX1, cy - 3, 6, Math.max(0, Math.min(1, shown)), barColor(r), false, 3);
 					String v = ex ? r.left + "/" + r.max : pct(r) + "%";
-					textMid(v, AUDIO, 14, valX, cy, valueColor(r), RIGHT, true);
+					textMid(v, KODE, 16, valX, cy, Fx.restored(Fx.now() - repairedAt[i], valueColor(r)), RIGHT, false);
 					if (low) tints.add(box);
 				}
 			}
@@ -294,7 +313,9 @@ public final class Durability {
 		// arrows left, bottom-right over the bow icon like a stack count
 		for (float[] c : counts) {
 			int left = (int) c[2];
-			text(Integer.toString(left), AUDIO, 12, c[0], c[1], left == 0 ? RED : rgb(240, 245, 255), RIGHT, true);
+			Draw.dropShadow = true;
+			text(Integer.toString(left), TEKB, 13, c[0], c[1], left == 0 ? RED : Draw.TXT, RIGHT, false);
+			Draw.dropShadow = false;
 		}
 	}
 

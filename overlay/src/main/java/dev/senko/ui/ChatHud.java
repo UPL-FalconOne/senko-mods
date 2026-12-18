@@ -31,8 +31,8 @@ import static dev.senko.ui.Draw.*;
  * Everything vanilla does (hover, click, tab-complete, history, suggestions) still works: the chat is only translated.
  */
 public final class ChatHud {
-	static final int GLASS = rgb(6, 8, 18), STAMP = rgb(110, 125, 150), INPUT_BG = rgb(4, 6, 14), SEP = rgb(110, 125, 150),
-			TRACK = rgb(60, 70, 100), GREEN = rgb(120, 230, 150), LIGHT_BLUE = rgb(150, 200, 255);
+	static final int GLASS = Draw.DARK, STAMP = Draw.DIMT, INPUT_BG = Draw.DARK, SEP = Draw.DIMT,
+			TRACK = Draw.SEPC, GREEN = Draw.REC, LIGHT_BLUE = rgb(150, 200, 255);
 	static final int[] PALETTE = {MG, AM, GREEN, XPC, VI, LIGHT_BLUE};
 	/** Timestamp gutter, in chat units (before chat scale). */
 	public static final int TS_W = 32;

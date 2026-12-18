@@ -29,7 +29,7 @@ public final class MinimapFrame {
 	private static double lastLoggedF = Double.NaN;
 
 	static final float PAD = 15;        // design px: glass ring beyond Xaero's own frame margin
-	static final int STEEL = rgb(150, 165, 190), DIM_CY = mix(CY, 0x000000, 0.3f);
+	static final int STEEL = Draw.GRAY, DIM_CY = mix(CY, 0x000000, 0.3f);
 
 	public static boolean installed() { return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("xaerominimap"); }
 	static boolean seen() { return mx >= 0 && System.currentTimeMillis() - seenMs < 1500; }
@@ -68,16 +68,21 @@ public final class MinimapFrame {
 
 	private static int pad(int G) { return Math.max(Math.round(PAD / 3f * G), margin + G); }
 	private static int k(int G) { return InfoPanel.k(G / 3f); }
-	private static int lineH(int G) { return 7 * k(G) + 1; }
-	/** Compass chip half-height: the small (label-size) letter plus 1 GUI px of glass around it. */
-	private static int chipHalf(int G) { return (lineH(G) + 1) / 2 + G; }
+	/** Mock sizes (design px -> screen px at G/3): name Tektur Bold 17, dimension Kode Mono 13, chips Tektur Bold 18, all letter-spaced 2. */
+	private static float nameEm(int G) { return 17 * G / 3f; }
+	private static float dimEm(int G) { return 13 * G / 3f; }
+	private static float chipEm(int G) { return 18 * G / 3f; }
+	private static int capH(float em) { return Math.round(0.7f * em); }
+	private static int lineH(int G) { return capH(nameEm(G)) + Math.max(1, G / 2); }
+	/** Compass chip half-height: the chip letter plus 1 GUI px of glass around it. */
+	private static int chipHalf(int G) { return (capH(chipEm(G)) + 1) / 2 + G; }
 	/** Distance of the compass letters' centre from the map edge: middle of the frame band, or on the edge if the band is too thin. */
 	private static int ringOff(int G) { int P = pad(G); return P >= 2 * chipHalf(G) ? P / 2 : 0; }
 	/** Label strip under the map, measured from the map's bottom edge: starts 2 px below the S chip, two lines centred. */
 	private static int stripTop(int G) { return ringOff(G) + chipHalf(G) + Math.max(2, G); }
 	private static int textBlock(int G) { return 2 * lineH(G) + G; }
 	private static int stripBottom(int G) { return stripTop(G) + textBlock(G) + 4 * G; }
-	private static int lw(int G) { return Math.max(1, Math.round(2 * G / 3f)); }
+	private static int lw(int G) { return Math.max(2, Math.round(3 * G / 3f)); }
 	/** Frame bottom (below the map's bottom edge): the strip, 2 px, the pink line. */
 	private static int below(int G) { return Math.max(pad(G), stripBottom(G) + 2 + lw(G)); }
 
@@ -125,7 +130,7 @@ public final class MinimapFrame {
 		int G = Boot.guiScale();
 		int P = pad(G), M = Math.min(P, margin + G);
 		int X0 = mx - P, Y0 = my - P, X1 = mx + mw + P, Y1 = my + mw + below(G);
-		int C = Math.max(2, Math.min(4 * G, Math.min(X1 - X0, Y1 - Y0) / 3));
+		int C = Math.max(2, Math.min(Math.round(14 * G / 3f), Math.min(X1 - X0, Y1 - Y0) / 3));
 		int lw = lw(G);
 		Draw.Shape sh = new Draw.Shape(X0, Y0, X1, Y1, C);
 		Matrix3x2fStack p = gg.pose();
@@ -134,7 +139,7 @@ public final class MinimapFrame {
 		p.scale(1f / G);
 		try {
 			// glass row by row; solid over Xaero's own frame (the band right around the map); the map stays uncovered
-			int glass = argb(0x070913, Draw.GLASS_A), solid = argb(DARK, 255);
+			int glass = argb(Draw.DARK, Draw.GLASS_A), solid = argb(DARK, 255);
 			int bx0 = mx - M, bx1 = mx + mw + M, by0 = my - M, by1 = my + mw + M;
 			float cx = mx + mw / 2f, cy = my + mw / 2f, r = mw / 2f;
 			for (int y = Y0; y < Y1; y++) {
@@ -161,14 +166,15 @@ public final class MinimapFrame {
 			if (!circle) { QuadBatch.fill(gg, mx - 1, my - 1, mx + mw + 1, my, argb(CY, 90)); QuadBatch.fill(gg, mx - 1, my + mw, mx + mw + 1, my + mw + 1, argb(CY, 90)); }
 			// label strip + frame lines (no scanlines since the glass rollout)
 			int stripTop = my + mw + stripTop(G), stripBot = my + mw + stripBottom(G);
-			Draw.edge(sh, true, lw, CY);
-			Draw.edge(sh, false, lw, MG);
+			float pp = Draw.physPerGui(G);
+			Draw.edge(sh, true, lw, CY, 1f, Fx.pulse("minimap"), "minimap", pp);
+			Draw.edge(sh, false, lw, MG, 1f, Float.NaN, null, pp);
 			if (Draw.hideContent) return;
 			Font font = mc.font;
 			int k = k(G), maxW = X1 - X0 - 4 * G;
 			int t1 = stripTop + (stripBot - stripTop - textBlock(G)) / 2;
-			label(font, worldName(mc), (X0 + X1) / 2, t1, k, maxW, STEEL);
-			label(font, dimension(mc), (X0 + X1) / 2, t1 + lineH(G) + G, k, maxW, DIM_CY);
+			label(PxFont.Face.TEKB, worldName(mc), (X0 + X1) / 2, t1, nameEm(G), 2 * G / 3f, maxW, LEG);
+			label(PxFont.Face.KODE, dimension(mc), (X0 + X1) / 2, t1 + lineH(G) + G, dimEm(G), 2 * G / 3f, maxW, DIMT);
 			// compass letters on the frame ring
 			float rot = northLocked ? 0 : 180f - mc.player.getYRot();
 			String[] L = {"N", "E", "S", "W"};
@@ -179,10 +185,11 @@ public final class MinimapFrame {
 				double sx = Math.sin(th), sy = -Math.cos(th);
 				double t = Math.min(Math.abs(sx) < 1e-4 ? 1e9 : hx / Math.abs(sx), Math.abs(sy) < 1e-4 ? 1e9 : hy / Math.abs(sy));
 				int px = (int) Math.round(cx + sx * t), py = (int) Math.round(cy + sy * t);
-				int tw = Draw.kw(L[i], lk);
+				float cem = chipEm(G);
+			int tw = Math.round(PxFont.width(PxFont.Face.TEKB, cem, L[i], 0));
 				int bw = tw / 2 + G;
 				QuadBatch.fill(gg, px - bw, py - ch, px - bw + 2 * bw, py - ch + 2 * ch, argb(DARK, 235));
-				InfoPanel.text(L[i], px - tw / 2, py - ch + G, lk, i == 0 ? CY : STEEL);
+				InfoPanel.text(PxFont.Face.TEKB, L[i], px - tw / 2, py - ch + G + capH(cem), cem, 0, i == 0 ? CY : STEEL);
 			}
 		} finally {
 			p.popMatrix();
@@ -190,13 +197,13 @@ public final class MinimapFrame {
 	}
 
 	/** One label line, centred, crisp (InfoPanel's pixel text), trimmed with "..." only if it still doesn't fit. */
-	private static void label(Font font, String s, int cx, int top, int k, int maxW, int rgb) {
-		if (Draw.kw(s, k) > maxW) {
-			int avail = maxW / (2 * Draw.kn(k)) - Draw.pw("...");
-			s = Draw.fit(s, Math.max(0, avail)).stripTrailing() + "...";
+	private static void label(PxFont.Face f, String s, int cx, int top, float em, float ls, int maxW, int rgb) {
+		if (PxFont.width(f, em, s, ls) > maxW) {
+			while (!s.isEmpty() && PxFont.width(f, em, s + "...", ls) > maxW) s = s.substring(0, s.length() - 1);
+			s = s.stripTrailing() + "...";
 		}
-		int w = Draw.kw(s, k);
-		InfoPanel.text(s, cx - w / 2, top, k, rgb);
+		float w = PxFont.width(f, em, s, ls);
+		InfoPanel.text(f, s, Math.round(cx - w / 2), top + capH(em), em, ls, rgb);
 	}
 
 	static String worldName(Minecraft mc) {

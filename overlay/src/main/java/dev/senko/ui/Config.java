@@ -56,6 +56,27 @@ public class Config {
 	/** Note-block blips during the boot. */
 	public boolean bootBeeps = false;
 
+	// ---- Market look (2.2.0): sounds and motion, same switches as Senkō UI: Market ----
+	/** Harbor Terminal UI sounds (join, chat, slot scroll, gains, low health). */
+	public boolean sounds = true;
+	public float soundVolume = 0.7f;
+	/** The soft tick when the held slot changes. */
+	public boolean slotSound = true;
+	/** No pulses, scans, parallax, ticks or cipher text: elements just appear. */
+	public boolean reduceMotion = false;
+
+	// ---- vanilla HUD pieces restyled in 2.2.0 (each can go back to vanilla) ----
+	public boolean styleBossBars = true;
+	public boolean styleActionBar = true;
+	public boolean styleTitles = true;
+	public boolean styleTabList = true;
+	public boolean styleSidebar = true;
+	public boolean styleSubtitles = true;
+	/** Off automatically while Dynamic Crosshair is installed. */
+	public boolean styleCrosshair = true;
+	public boolean styleToasts = true;
+	public boolean styleJumpBar = true;
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static Config instance = new Config();
 

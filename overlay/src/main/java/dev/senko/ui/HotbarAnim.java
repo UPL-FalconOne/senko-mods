@@ -15,7 +15,7 @@ public final class HotbarAnim {
 	enum Fx { NONE, NEW, PICKUP, USE, REMOVED, BROKEN }
 
 	static final long GLIDE_MS = 250, WRAP_MS = 120, POP_MS = 350, PICKUP_MS = 450, NEW_MS = 350, USE_MS = 300, REMOVE_MS = 200;
-	static final int RED = Draw.rgb(255, 50, 60);
+	static final int RED = Draw.MG;
 
 	private static final ItemStack[] prev = new ItemStack[9];
 	private static final Fx[] fx = new Fx[9];

@@ -31,6 +31,7 @@ public class SenkoUi implements ClientModInitializer {
 	}
 
 	public static KeyMapping swapKey, editKey;
+	private static boolean chatWas;
 	/** Client ticks since start (20 per second): lets per-frame code refresh a cached value at most once per tick. */
 	public static long ticks;
 
@@ -53,6 +54,9 @@ public class SenkoUi implements ClientModInitializer {
 			Durability.tick(mc);
 			HotbarAnim.tick(mc);
 			Boot.tick(mc);
+			boolean chat = mc.gui.screen() instanceof net.minecraft.client.gui.screens.ChatScreen;   // chat open / close sounds
+			if (chat != chatWas && mc.player != null && !HudRenderer.useVanilla()) { Fx.sound(chat ? "open" : "close"); if (chat) Fx.scan("chat"); }
+			chatWas = chat;
 		});
 
 		// Hide the vanilla pieces we replace (spectators keep vanilla).
@@ -67,6 +71,10 @@ public class SenkoUi implements ClientModInitializer {
 				if (HudRenderer.useVanilla()) { old.extractRenderState(g, d); return; }
 				String state = infoBarState();
 				if (state.equals("EXPERIENCE") || state.equals("EMPTY") || state.equals("LOCATOR")) return; // locator: we draw our own
+				if (state.equals("JUMPABLE_VEHICLE") && Config.get().styleJumpBar) {
+					if (bar.equals(VanillaHudElements.INFO_BAR)) VanillaSkin.jumpBar(g);
+					return;
+				}
 				float[] b = Layout.bounds(Layout.El.HOTBAR, g.guiWidth() * 3f, g.guiHeight() * 3f);
 				float shift = Math.max(0, (g.guiHeight() - 29) - (b[1] / 3f - 3));
 				g.pose().pushMatrix();
@@ -75,14 +83,35 @@ public class SenkoUi implements ClientModInitializer {
 				g.pose().popMatrix();
 			});
 		}
-		// Boss bars: when the INFO strip sits over the boss bar area (top-center), push them down below it.
+		// Boss bars: Senkō glass below INFO / LOOK-AT, or (style off) vanilla pushed down below it.
 		HudElementRegistry.replaceElement(VanillaHudElements.BOSS_BAR, old -> (g, d) -> {
+			if (Config.get().styleBossBars && VanillaSkin.on()) { VanillaSkin.bossBars(g, d); return; }
 			float shift = HudRenderer.useVanilla() || Minecraft.getInstance().gui.hud.isHidden() ? 0 : InfoPanel.bossBarShift(g.guiWidth(), g.guiHeight());
 			if (shift <= 0) { old.extractRenderState(g, d); return; }
 			g.pose().pushMatrix();
 			g.pose().translate(0, shift);
 			old.extractRenderState(g, d);
 			g.pose().popMatrix();
+		});
+		// The rest of the vanilla HUD in the Market look (each piece has a Config toggle; spectators keep vanilla).
+		HudElementRegistry.replaceElement(VanillaHudElements.OVERLAY_MESSAGE, old -> (g, d) -> {
+			if (Config.get().styleActionBar && VanillaSkin.on()) VanillaSkin.actionBar(g, d); else old.extractRenderState(g, d);
+		});
+		HudElementRegistry.replaceElement(VanillaHudElements.TITLE_AND_SUBTITLE, old -> (g, d) -> {
+			if (Config.get().styleTitles && VanillaSkin.on()) VanillaSkin.title(g, d); else old.extractRenderState(g, d);
+		});
+		HudElementRegistry.replaceElement(VanillaHudElements.SCOREBOARD, old -> (g, d) -> {
+			if (Config.get().styleSidebar && VanillaSkin.on()) VanillaSkin.sidebar(g, d); else old.extractRenderState(g, d);
+		});
+		HudElementRegistry.replaceElement(VanillaHudElements.PLAYER_LIST, old -> (g, d) -> {
+			if (!(Config.get().styleTabList && VanillaSkin.on() && VanillaSkin.tabList(g, d))) old.extractRenderState(g, d);
+		});
+		HudElementRegistry.replaceElement(VanillaHudElements.SUBTITLES, old -> (g, d) -> {
+			if (Config.get().styleSubtitles && VanillaSkin.on()) VanillaSkin.subtitles(g, d); else old.extractRenderState(g, d);
+		});
+		HudElementRegistry.replaceElement(VanillaHudElements.CROSSHAIR, old -> (g, d) -> {
+			if (Config.get().styleCrosshair && !VanillaSkin.dynamicCrosshair() && VanillaSkin.on()) VanillaSkin.crosshair(g, d);
+			else old.extractRenderState(g, d);
 		});
 		// The held item name popup is redrawn by ItemName.
 		HudElementRegistry.replaceElement(VanillaHudElements.HELD_ITEM_TOOLTIP, old -> (g, d) -> { if (HudRenderer.useVanilla()) old.extractRenderState(g, d); });

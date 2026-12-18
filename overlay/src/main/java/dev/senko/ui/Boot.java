@@ -31,7 +31,7 @@ public final class Boot {
 	static final float DECODE = 0.45f, DONE = 1.25f;                         // contents decode; "OK" when done
 	static final float SELFTEST_HOLD = 1.0f, POWER_OFF = 0.55f;
 
-	static final int GREEN = rgb(120, 230, 150);
+	static final int GREEN = Draw.REC;
 	static final Layout.El[] BOOTED = {Layout.El.HOTBAR, Layout.El.PLAYER, Layout.El.DURABILITY, Layout.El.DAY, Layout.El.INFO, Layout.El.TARGET};
 
 	private static Mode mode = Mode.OFF;
@@ -103,18 +103,15 @@ public final class Boot {
 		if (c.bootBeeps) beeps(mc, t);
 	}
 
+	/** Harbor Terminal sounds: open on the first element, a soft chirp per element, confirm when everything is up. */
 	private static void beeps(Minecraft mc, float t) {
 		for (int i = 0; i < order.size(); i++) {
 			Layout.El e = order.get(i);
 			float s = starts.get(e);
-			if (t >= s && fired.add("on" + e)) play(mc, 0.9f + 0.12f * i);
-			if (t >= s + DONE && fired.add("ok" + e)) play(mc, 1.6f);
+			if (t >= s && fired.add("on" + e)) Fx.sound(i == 0 ? "open" : "hover");
 		}
-		if (full() && t >= onlineAt && fired.add("online")) { play(mc, 1.0f); play(mc, 1.26f); play(mc, 1.5f); }
-	}
-
-	private static void play(Minecraft mc, float pitch) {
-		mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BIT.value(), pitch, 0.35f));
+		float allOk = full() ? onlineAt : end - 0.2f;
+		if (t >= allOk && fired.add("online")) Fx.sound("confirm");
 	}
 
 	// ------------------------------------------------------------------ per element
@@ -148,32 +145,35 @@ public final class Boot {
 		float a = age(e);
 		scissor = false;
 		if (a >= 1e8f) return true;
-		if (a < LINE) return false;
+		if (a < 0) return false;
+		// Market boot-in: the glass unrolls from its top line, the edges draw in from the left (bottom 0.12 s behind),
+		// then the contents cipher in and one holo scan sweeps down.
 		Draw.hideContent = a < ON;
 		if (a >= ON && a < ON + DECODE) { Draw.decode = (a - ON) / DECODE; Draw.decodeSeed = e.ordinal() * 7; }
+		if (a >= ON && !fired.contains("scan:" + e)) { fired.add("scan:" + e); Fx.scan(HudRenderer.key(e)); }
 		Draw.iconPhase = a < ON ? 0 : a < ON + 0.08f ? 1 : 2;
 		float bt = (a - ON - 0.05f) / 0.4f;
 		Draw.barScale = bt <= 0 ? 0 : bt >= 1 ? 1 : outBack(bt);
+		Draw.edgeTop = a >= ON ? Float.NaN : outCubic(a / ON);
+		Draw.edgeBot = a >= ON + 0.12f ? Float.NaN : outCubic((a - 0.12f) / ON);
 		float[] b = Layout.bounds(e, W, H);
-		float open = openFrac(a);
+		float open = a >= ON ? 1 : outCubic(a / ON);
 		if (e == Layout.El.TARGET && targetMode(TargetTracker.target() != null) == 1) {
 			float off = a - (DONE + SELFTEST_HOLD);
-			if (off > 0) open = Math.max(0, 1 - off / 0.3f);              // power-off: squash to a line
+			if (off > 0) open = Math.max(0, 1 - off / 0.26f);             // close collapse into the top line
 		}
 		if (open < 1) {
-			float cy = (b[1] + b[3]) / 2f, half = (b[3] - b[1]) / 2f * open;
+			float h = (b[3] - b[1]) * open;
 			Matrix3x2fStack p = g.pose();
 			p.pushMatrix();
 			p.identity();
-			g.enableScissor((int) Math.floor(b[0] / 3f) - 2, (int) Math.floor((cy - half) / 3f), (int) Math.ceil(b[2] / 3f) + 2, (int) Math.ceil((cy + half) / 3f) + 1);
+			g.enableScissor((int) Math.floor(b[0] / 3f) - 2, (int) Math.floor(b[1] / 3f) - 2, (int) Math.ceil(b[2] / 3f) + 2, (int) Math.ceil((b[1] + h) / 3f) + 1);
 			p.popMatrix();
 			scissor = true;
-			if (half < 1.5f) return false;
 		}
 		return true;
 	}
 
-	/** Glass opening (0..1) in 12 Hz steps with a slight overshoot. */
 	private static float openFrac(float a) {
 		if (a < LINE) return 0;
 		if (a >= ON) return 1;
@@ -188,44 +188,10 @@ public final class Boot {
 		Draw.decode = Float.NaN;
 		Draw.iconPhase = 2;
 		Draw.barScale = 1f;
-		float a = age(e);
-		if (a >= 1e8f || a < 0) return;
-		float[] b = Layout.bounds(e, W, H);
-		int G = guiScale();
-		int X0 = Math.round(b[0] / 3f * G), X1 = Math.round(b[2] / 3f * G), Y0 = Math.round(b[1] / 3f * G), Y1 = Math.round(b[3] / 3f * G);
-		int cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2;
-		Matrix3x2fStack p = g.pose();
-		p.pushMatrix();
-		p.identity();
-		p.scale(1f / G);
-		boolean target = e == Layout.El.TARGET && targetMode(TargetTracker.target() != null) == 1;
-		float off = target ? a - (DONE + SELFTEST_HOLD) : -1;
-		if (a < LINE) {
-			int hw = Math.round((X1 - X0) / 2f * outBack(a / LINE));       // bright line grows out from the center
-			QuadBatch.fill(g, cx - hw, cy - 2, cx + hw, cy + 3, argb(CY, 70));
-			QuadBatch.fill(g, cx - hw, cy, cx + hw, cy + 1, argb(0xFFFFFF, 255));
-		} else if (target && off > 0) {
-			// CRT power-off: squash to a bright line, the line shrinks to a dot, the dot fades
-			if (off < 0.3f) QuadBatch.fill(g, X0, cy, X1, cy + 1, argb(0xFFFFFF, 255));
-			else if (off < 0.45f) { int hw = Math.round((X1 - X0) / 2f * (1 - (off - 0.3f) / 0.15f)); QuadBatch.fill(g, cx - hw - 1, cy - 1, cx + hw + 2, cy + 2, argb(0xFFFFFF, 255)); }
-			else if (off < POWER_OFF) QuadBatch.fill(g, cx - 1, cy - 1, cx + 2, cy + 2, argb(0xFFFFFF, (int) (255 * (1 - (off - 0.45f) / 0.1f))));
-		} else {
-			// pale white wash fading out, a few bright/dim flickers, colour fringe on the outline
-			if (a >= ON && a < ON + 0.3f) QuadBatch.fill(g, X0, Y0, X1, Y1, argb(0xFFFFFF, (int) (55 * (1 - (a - ON) / 0.3f))));
-			float ph = e.ordinal() * 0.037f;
-			for (float ft : new float[]{0.06f + ph, 0.16f + ph, 0.27f + ph * 2}) {
-				float d = a - ON - ft;
-				if (d >= 0 && d < 0.035f) QuadBatch.fill(g, X0, Y0, X1, Y1, argb(0x000000, 95));
-				else if (d >= 0.035f && d < 0.06f) QuadBatch.fill(g, X0, Y0, X1, Y1, argb(0xFFFFFF, 25));
-			}
-			if (a >= LINE && a < LINE + 0.6f) {
-				int fa = (int) (150 * (1 - (a - LINE) / 0.6f));
-				QuadBatch.fill(g, X0 - 1, Y0, X0, Y1, argb(rgb(255, 40, 60), fa));
-				QuadBatch.fill(g, X1, Y0, X1 + 1, Y1, argb(rgb(60, 120, 255), fa));
-			}
-		}
-		p.popMatrix();
+		Draw.edgeTop = Float.NaN;
+		Draw.edgeBot = Float.NaN;
 	}
+
 
 	// hotbar
 	static float slotAge(int i, int row) {

@@ -20,16 +20,16 @@ import static dev.senko.ui.Draw.*;
  */
 public final class InfoPanel {
 	static final float PAD = 14, H = 40, PX = 14, ROW_CY = 21;
-	static final int SEP = rgb(60, 70, 100);
-	static final int DIMC = rgb(120, 140, 170), WHITE = rgb(235, 242, 252), GREY = rgb(150, 160, 180), RING = rgb(60, 70, 100);
-	static final int RED = rgb(255, 50, 60);
+	static final int SEP = Draw.SEPC;
+	static final int DIMC = Draw.DIMT, WHITE = Draw.TXT, GREY = Draw.GRAY, RING = Draw.SEPC;
+	static final int RED = Draw.MG;
 
 	/**
 	 * A run of text (or a gap/icon) in one row: kind 0 = text, 1 = gap (px at k=1), 2 = compass icon, 3 = swatch,
 	 * 4 = separator. fw is the text's font width, measured once when the segment is made.
 	 */
 	record Seg(int kind, String s, int rgb, int gap, int fw) {
-		static Seg t(String s, int rgb) { return new Seg(0, s, rgb, 0, Draw.pw(s)); }
+		static Seg t(String s, int rgb) { return new Seg(0, s, rgb, 0, 0); }
 		static Seg gap(int g) { return new Seg(1, null, 0, g, 0); }
 		static Seg icon(int kind, int rgb) { return new Seg(kind, null, rgb, 0, 0); }
 		static Seg sep() { return new Seg(4, null, SEP, 0, 0); }
@@ -142,49 +142,52 @@ public final class InfoPanel {
 		if (lineCache != null && x == lcX && y == lcY && z == lcZ && dir == lcDir && fps == lcFps && ms == lcMs
 				&& bid.equals(lcBiome) && bname.equals(lcBiomeName) && font == lcFont) return lineCache;
 		List<Seg> out = new ArrayList<>();
-		out.add(Seg.t(num(x) + " " + num(y) + " " + num(z), WHITE));
-		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
+		// mock .row: flex, gap 12, Kode Mono 20px, letter-spacing .5; separators 2x20 Ghost 25%
+		out.add(Seg.t(num(x), WHITE)); out.add(Seg.gap(12));
+		out.add(Seg.t(num(y), DIMC)); out.add(Seg.gap(12));
+		out.add(Seg.t(num(z), WHITE));
+		out.add(Seg.gap(12)); out.add(Seg.sep()); out.add(Seg.gap(12));
 		out.add(Seg.t(DIRS[dir], CY));
-		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
-		out.add(Seg.t(bname, biomeColorCached(bid)));
-		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
-		out.add(Seg.t("FPS", DIMC)); out.add(Seg.gap(4));
-		out.add(Seg.t(Integer.toString(fps), fps >= 60 ? CY : fps >= 30 ? AM : RED));
+		out.add(Seg.gap(12)); out.add(Seg.sep()); out.add(Seg.gap(12));
+		out.add(Seg.t(bname, Draw.REC));
+		out.add(Seg.gap(12)); out.add(Seg.sep()); out.add(Seg.gap(12));
+		out.add(Seg.t("FPS", DIMC)); out.add(Seg.gap(12));
+		out.add(Seg.t(Integer.toString(fps), fps >= 60 ? Draw.REC : fps >= 30 ? AM : RED));
 		if (ms != Integer.MIN_VALUE) {
-			out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
-			out.add(Seg.t(ms + " ms", ms <= 80 ? CY : ms <= 150 ? AM : RED));
+			out.add(Seg.gap(12)); out.add(Seg.sep()); out.add(Seg.gap(12));
+			out.add(Seg.t("PING", DIMC)); out.add(Seg.gap(12));
+			out.add(Seg.t(Integer.toString(ms), ms <= 80 ? WHITE : ms <= 150 ? AM : RED));
 		}
 		lineCache = java.util.List.copyOf(out);
 		lcX = x; lcY = y; lcZ = z; lcDir = dir; lcFps = fps; lcMs = ms; lcBiome = bid; lcBiomeName = bname; lcFont = font;
 		return lineCache;
 	}
 
-	// ------------------------------------------------------------------ sizing (physical px)
+	// ------------------------------------------------------------------ sizing (physical px, PxFont text)
 
 	private static int G() { return Math.max(1, Minecraft.getInstance().getWindow().getGuiScale()); }
+	/** Kept for MinimapFrame: an integer size step for its little letters. */
 	static int k(float physPer) { return Math.max(1, Math.round(0.72f * PX * physPer / 7f)); }
-	static int textH(int k) { return 7 * k + 1; }                 // capitals + 1px shadow
-	static int compassSize(int k) { return textH(k) + 4; }         // same parity as the text
-	static int swatchSize(int k) { return textH(k) - 2; }
 
-	static int segW(Seg s, int k) {
+	static final float TEXT_PX = 20, LS = 0.5f;
+
+	static float segW(Seg s, float physPer) {
 		return switch (s.kind) {
-			case 0 -> s.fw * 2 * Draw.kn(k);
-			case 1 -> s.gap * k;
-			case 2 -> compassSize(k);
-			case 4 -> 1;
-			default -> swatchSize(k);
+			case 0 -> PxFont.width(PxFont.Face.KODE, TEXT_PX * physPer, s.s, LS * physPer) + LS * physPer;
+			case 1 -> s.gap * physPer;
+			case 4 -> Math.max(1, Math.round(2 * physPer));
+			default -> 0;
 		};
 	}
 
-	static int runW(List<Seg> segs, int k) { int w = 0; for (Seg s : segs) w += segW(s, k); return w; }
+	static float runW(List<Seg> segs, float physPer) { float w = 0; for (Seg s : segs) w += segW(s, physPer); return w; }
 
 	/** Local width for the current scale; rounded up to 8 px steps so it doesn't twitch with every digit. */
 	public static float width() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return 300;
 		float physPer = Config.get().info.scale / 3f * G();
-		float w = PAD * 2 + runW(line(mc, mc.player), k(physPer)) / physPer;
+		float w = PAD * 2 + runW(line(mc, mc.player), physPer) / physPer;
 		return (float) Math.ceil(w / 8f) * 8f;
 	}
 
@@ -195,59 +198,44 @@ public final class InfoPanel {
 		Matrix3x2fStack ps = pose();
 		int G = G();
 		float physPer = ps.m00() * G;
-		int k = k(physPer);
 		List<Seg> segs = line(mc, p);
 		org.joml.Vector2f l = ps.transformPosition(0, ROW_CY, new org.joml.Vector2f());
 		org.joml.Vector2f r = ps.transformPosition(w, ROW_CY, new org.joml.Vector2f());
-		int x0 = Math.round(l.x * G), x1 = Math.round(r.x * G);
-		int x = x0 + (x1 - x0 - runW(segs, k)) / 2;      // centered in the strip (the width is rounded up)
-		int top = Math.round(l.y * G - textH(k) / 2f);
-		int center2 = 2 * top + textH(k);                 // the line's centerline in half pixels
+		float x0 = l.x * G, x1 = r.x * G;
+		float x = Math.round(x0 + (x1 - x0 - runW(segs, physPer)) / 2);   // centered in the strip (the width is rounded up)
+		float em = TEXT_PX * physPer;
+		int base = Math.round(l.y * G + 0.35f * em);                        // caps centered on the row
+		int sh = Math.round(20 * physPer), sy = Math.round(l.y * G - sh / 2f);
 		ps.pushMatrix();
 		ps.identity();
 		ps.scale(1f / G);
-		run(segs, x, top, center2, k, heading(p));
+		for (Seg s : segs) {
+			float sw = segW(s, physPer);
+			if (s.kind == 0) text(s.s, x, base, em, LS * physPer, s.rgb);
+			else if (s.kind == 4) QuadBatch.fill(g, Math.round(x), sy, Math.round(x) + Math.round(sw), sy + sh, argb(CY, 64));
+			x += sw;
+		}
 		ps.popMatrix();
 	}
 
-	/** Draws a run of segments starting at physical x (pose is identity / G). */
-	private static void run(List<Seg> segs, int x, int top, int center2, int k, float hd) {
-		for (Seg s : segs) {
-			int w = segW(s, k);
-			switch (s.kind) {
-				case 0 -> text(s.s, x, top, k, s.rgb);
-				case 2 -> compass(x, (center2 - compassSize(k)) / 2, compassSize(k), hd);
-				case 3 -> {
-					int sz = swatchSize(k), y = (center2 - sz) / 2;
-					QuadBatch.fill(g, x, y, x + sz, y + sz, argb(DARK, 230));
-					QuadBatch.fill(g, x + 1, y + 1, x + sz - 1, y + sz - 1, argb(s.rgb, 255));
-				}
-				case 4 -> {
-					int sh = textH(k) + 6, y = (center2 - sh) / 2;   // same parity as the text: exactly centered
-					QuadBatch.fill(g, x, y, x + 1, y + sh, argb(SEP, 255));
-				}
-				default -> {}
-			}
-			x += w;
-		}
+	/** Kode Mono at em screen px, left at physical x, baseline on physical row base. */
+	static void text(String s, float x, int base, float em, float ls, int rgb) {
+		if (Draw.hideContent) return;
+		PxFont.draw(g, PxFont.Face.KODE, em, Draw.dec(s), x, base, argb(rgb, 255), ls, null);
 	}
 
-	/** Text at physical (x, top of capitals), crisp 1px shadow. Pose must be identity scaled 1/G. */
-	static void text(String s, int x, int top, int k, int rgb) {
+	static void text(PxFont.Face f, String s, float x, int base, float em, float ls, int rgb) {
 		if (Draw.hideContent) return;
-		s = Draw.dec(s);
-		var font = Minecraft.getInstance().font;
-		int G = G();
-		Matrix3x2fStack p = pose();
-		for (int pass = 0; pass < 2; pass++) {
-			p.pushMatrix();
-			p.scale(G);                                    // back to GUI units
-			p.translate((x + (pass == 0 ? 1 : 0)) / (float) G, (top + Draw.kodeY(k) + (pass == 0 ? 1 : 0)) / (float) G);
-			p.scale(Draw.kodeScale(k, G));
-			g.text(font, Draw.kode(s), 0, 0, pass == 0 ? argb(0x000000, 153) : argb(rgb, 255), false);
-			p.popMatrix();
-		}
+		PxFont.draw(g, f, em, Draw.dec(s), x, base, argb(rgb, 255), ls, null);
 	}
+
+	/** Old integer-size entry (MinimapFrame): x, cap top in physical px. */
+	static void text(String s, int x, int top, int k, int rgb) {
+		float em = k * 10f;
+		text(s, x, Math.round(top + 0.7f * em), em, 0, rgb);
+	}
+
+	static int textH(int k) { return 7 * k + 1; }
 
 	/** Compass: ring, cyan needle tip (with glow) toward the facing direction on a north-up dial, grey tail. */
 	private static void compass(int x0, int y0, int S, float hd) {

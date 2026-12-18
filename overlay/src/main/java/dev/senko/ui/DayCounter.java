@@ -18,7 +18,7 @@ import static dev.senko.ui.Draw.*;
 public final class DayCounter {
 	static final float PAD = 14, GAP_ICON = 10, GAP_CLOCK = 18, H = 64, CY = 29, BAR_Y = 46, BAR_H = 5;
 	static final float BIG_PX = 26, SMALL_PX = 14;
-	static final int SUN = rgb(255, 206, 90), MOON = rgb(180, 200, 255), OUTLINE = rgb(8, 10, 20);
+	static final int SUN = Draw.AM, MOON = rgb(180, 200, 255), OUTLINE = Draw.DARK;
 
 	static final String[] SUN_MASK = {"....X....", ".X..X..X.", "..XXXXX..", "..XXXXX..", "XXXXXXXXX", "..XXXXX..", "..XXXXX..", ".X..X..X.", "....X...."};
 	static final String[] MOON_MASK = {"...XXXX..", ".XXXX....", ".XXX.....", "XXX......", "XXX......", "XXX......", ".XXX.....", ".XXXX....", "...XXXX.."};
@@ -73,22 +73,26 @@ public final class DayCounter {
 	private static String widthDayText;
 	private static long widthTick = Long.MIN_VALUE;
 
+	// mock .day: sun icon left 16 top 16 (9 cells of 3 px), .dn left 58 top 12 Tektur 700 30px letter-spacing 1
+	// ("DAY" Legacy, number Text), .clk right 18 top 20 Kode Mono 18px Ghost, .dbar left 16 right 18 top 46 h 5.
+	static final float ICON_X = 16, ICON_Y = 16, CELL = 3, DAY_X = 58, DAY_PX = 30, DAY_LS = 1, CLK_PX = 18, CLK_R = 18;
+
 	public static float width() {
 		float s = Config.get().day.scale;
-		float physPer = s / 3f * G();
+		float pp = s / 3f * G();
 		String dayText = time().dayText();
-		if (physPer == widthPhysPer && dayText == widthDayText && widthTick == SenkoUi.ticks) return widthValue;
-		int[] z = sizes(physPer);
-		var font = Minecraft.getInstance().font;
-		float icon = (9 * z[2] + 2) / physPer;
-		float day = Draw.bw(dayText) * z[0] / physPer;                 // Tektur (big)
-		float clock = Draw.kw("00:00", z[1]) / physPer;               // Kode Mono (small)
-		widthPhysPer = physPer;
+		if (pp == widthPhysPer && dayText == widthDayText && widthTick == SenkoUi.ticks) return widthValue;
+		float day = PxFont.width(PxFont.Face.TEKB, DAY_PX * pp, dayText, DAY_LS * pp) / pp + DAY_LS;
+		float clock = PxFont.width(PxFont.Face.KODE, CLK_PX * pp, "00:00", 0) / pp;
+		widthPhysPer = pp;
 		widthDayText = dayText;
 		widthTick = SenkoUi.ticks;
-		widthValue = Math.round(PAD + icon + GAP_ICON + day + GAP_CLOCK + clock + PAD);
+		widthValue = Math.round(DAY_X + day + GAP_CLOCK + clock + CLK_R);
 		return widthValue;
 	}
+
+	private static long lastDay = -1;
+	private static float newDayAt = -99;
 
 	static void draw() {
 		if (Minecraft.getInstance().level == null) return;
@@ -97,72 +101,38 @@ public final class DayCounter {
 		float w = width();
 		strip(0, w, 0, H, Draw.CY, 0);
 		if (Draw.hideContent) return;
-
 		int G = G();
 		Matrix3x2fStack p = pose();
-		float physPer = p.m00() * G;
-		int[] z = sizes(physPer);
-		int kB = z[0], kS = z[1], m = z[2];
-		var font = Minecraft.getInstance().font;
-
-		// physical anchors
-		org.joml.Vector2f c = p.transformPosition(PAD, CY, new org.joml.Vector2f());
-		org.joml.Vector2f r = p.transformPosition(w - PAD, CY, new org.joml.Vector2f());
-		int textH = 7 * kB + 1;                           // capitals + the 1px shadow, as drawn
-		int topB = Math.round(c.y * G - textH / 2f);
-		int center2 = 2 * topB + textH;                  // the shared centerline, in half pixels
-		int iconH = 9 * m + 2;
-		int iconTop = (center2 - iconH) / 2;             // exact: same parity as textH
-		int iconX = Math.round(c.x * G);
-		int dayX = iconX + iconH + Math.round(GAP_ICON * physPer);
-		// clock: with its shadow if that keeps it exactly centered, otherwise without (same parity rule)
-		boolean clockShadow = (7 * kS + 1) % 2 == textH % 2;
-		int clockH = 7 * kS + (clockShadow ? 1 : 0);
-		int clockTop = Math.floorDiv(center2 - clockH, 2);
-		int clockRight = Math.round(r.x * G);
-
+		float pp = p.m00() * G;
+		org.joml.Vector2f o = p.transformPosition(0, 0, new org.joml.Vector2f());
+		float ox = o.x * G, oy = o.y * G;
+		int m = Math.max(1, Math.round(CELL * pp));
+		int iconX = Math.round(ox + ICON_X * pp), iconY = Math.round(oy + ICON_Y * pp);
 		p.pushMatrix();
 		p.identity();
 		p.scale(1f / G);
-		if (Draw.iconPhase == 1) QuadBatch.fill(g, iconX, iconTop, iconX + iconH, iconTop + iconH, argb(col, 200));
-		else if (Draw.iconPhase == 2) icon(t.night() ? MOON_MASK : SUN_MASK, iconX, iconTop, m, col);
+		if (Draw.iconPhase == 1) QuadBatch.fill(g, iconX, iconY, iconX + 9 * m + 2, iconY + 9 * m + 2, argb(col, 200));
+		else if (Draw.iconPhase == 2) icon(t.night() ? MOON_MASK : SUN_MASK, iconX - 1, iconY - 1, m, col);
 		p.popMatrix();
 
-		physText(t.dayText(), kB, dayX, topB, 0xFFFFFF, false, true, true);
-		physText(t.clock(), kS, clockRight, clockTop, col, true, clockShadow, false);
-
-		// full-width day bar with a visible track, so it reads across the whole strip (under the clock too)
-		sbar(PAD, w - PAD, BAR_Y, (int) BAR_H, t.frac(), col, false, 3, 0xE6283048);
-	}
-
-	/**
-	 * Text with the top of its capitals at physical row y; right-aligned at x when right is set. The shadow is a
-	 * crisp 1-screen-pixel dark copy (not vanilla's shadow, which scales with the text and makes big text look bold).
-	 */
-	private static void physText(String s, int k, int x, int y, int rgb, boolean right, boolean shadow, boolean big) {
-		if (Draw.hideContent) return;
-		s = Draw.dec(s);
-		var font = Minecraft.getInstance().font;
-		int G = G();
-		if (right) x -= big ? Draw.bw(s) * k : Draw.kw(s, k);
-		if (!big) y += Draw.kodeY(k);
-		float sc = big ? k / (float) G : Draw.kodeScale(k, G);
-		var comp = big ? Draw.big(s) : Draw.kode(s);
-		Matrix3x2fStack p = pose();
-		if (shadow) {
-			p.pushMatrix();
-			p.identity();
-			p.translate((x + 1) / (float) G, (y + 1) / (float) G);
-			p.scale(sc);
-			g.text(font, comp, 0, 0, argb(0x000000, 153), false);
-			p.popMatrix();
+		String dt = t.dayText();
+		if (lastDay >= 0 && t.day() != lastDay) { newDayAt = Fx.now(); Fx.scan("day"); Fx.sound("confirm"); }
+		lastDay = t.day();
+		float em = DAY_PX * pp, ls = DAY_LS * pp;
+		int base = Math.round(oy + (12 + DAY_PX) * pp);
+		float dx = Math.round(ox + DAY_X * pp);
+		String word = "DAY", num = dt.substring(Math.min(4, dt.length()));
+		if (!Draw.hideContent) {
+			PxFont.draw(g, PxFont.Face.TEKB, em, Draw.dec(word), dx, base, argb(Draw.LEG, 255), ls, null);
+			float nx = dx + PxFont.width(PxFont.Face.TEKB, em, word + " ", ls) + ls;
+			PxFont.draw(g, PxFont.Face.TEKB, em, Draw.dec(num), nx, base, argb(Fx.restored(Fx.now() - newDayAt, Draw.TXT), 255), ls, null);
+			float cem = CLK_PX * pp;
+			String clk = Draw.dec(t.clock());
+			float cw = PxFont.width(PxFont.Face.KODE, cem, clk, 0);
+			PxFont.draw(g, PxFont.Face.KODE, cem, clk, Math.round(ox + (w - CLK_R) * pp - cw), Math.round(oy + (20 + 0.98f * CLK_PX) * pp), argb(Draw.CY, 255), 0, null);
 		}
-		p.pushMatrix();
-		p.identity();
-		p.translate(x / (float) G, y / (float) G);
-		p.scale(sc);
-		g.text(font, comp, 0, 0, argb(rgb, 255), false);
-		p.popMatrix();
+		// full-width day bar (.dbar left 16 right 18 top 46 h 5)
+		sbar(16, w - 18, BAR_Y, (int) BAR_H, t.frac(), Draw.CY, false, 3, 0x12FFFFFF);
 	}
 
 	/**

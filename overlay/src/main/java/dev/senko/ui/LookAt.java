@@ -39,7 +39,7 @@ import static dev.senko.ui.Draw.*;
  */
 public final class LookAt {
 	static final float H = 28, PAD = 10, ROW_CY = 14;
-	static final int GREEN = rgb(120, 230, 150), RED = rgb(255, 50, 60), BG_A = 128;   // 50% (Dec 14)
+	static final int GREEN = Draw.REC, RED = Draw.MG, BG_A = 128;   // 50% (Dec 14)
 	static final long FADE_MS = 150;
 
 	static final String[] CHECK = {"......X", ".....X.", "X...X..", ".X.X...", "..X...."};
@@ -190,32 +190,34 @@ public final class LookAt {
 	// ------------------------------------------------------------------ layout (physical px)
 
 	private static int G() { return Math.max(1, Minecraft.getInstance().getWindow().getGuiScale()); }
-	static int k(float physPer) { return InfoPanel.k(physPer); }
-	static int textH(int k) { return 7 * k + 1; }
-	static int iconS(int k) { return textH(k) + 4; }          // a bit taller than the text, same odd/even
+	// mock .look .row: flex gap 12, Kode Mono 18px, letter-spacing .5, 20px item icons
+	static final float TEXT_PX = 18, LS = 0.5f, ICON = 20, GAP_PX = 12;
+
+	private static float tw(String s, float pp) { return PxFont.width(PxFont.Face.KODE, TEXT_PX * pp, s, LS * pp) + LS * pp; }
 
 	/** Physical widths of each part, in order: icon, name, mod, extra, tool; gaps in between. */
 	private static View cwView;
-	private static int cwK, cwW;
+	private static float cwPP, cwW;
 	private static long cwTick = Long.MIN_VALUE;
 
-	/** contentW, remembered for the same tab and size (re-measured at least once per game tick). */
-	static int contentW(View v, int k) {
-		if (v == cwView && k == cwK && cwTick == SenkoUi.ticks) return cwW;
-		cwW = measure(v, k); cwView = v; cwK = k; cwTick = SenkoUi.ticks;
+	static float contentW(View v, float pp) {
+		if (v == cwView && pp == cwPP && cwTick == SenkoUi.ticks) return cwW;
+		cwW = measure(v, pp); cwView = v; cwPP = pp; cwTick = SenkoUi.ticks;
 		return cwW;
 	}
 
-	private static int measure(View v, int k) {
-		var font = Minecraft.getInstance().font;
-		int w = 0;
-		if (!v.icon.isEmpty()) w += iconS(k) + 6 * k;
-		w += Draw.kw(v.name, k);
-		if (v.mod != null) w += 8 * k + Draw.kw(v.mod, k);
-		if (v.extra != null) w += 8 * k + Draw.kw(v.extra, k);
-		if (v.tool != null) w += 10 * k + iconS(k) + 3 * k + 7 * k;
+	private static float measure(View v, float pp) {
+		float gap = GAP_PX * pp, icon = iconS(pp);
+		float w = 0;
+		if (!v.icon.isEmpty()) w += icon + gap;
+		w += tw(v.name, pp);
+		if (v.mod != null) w += gap + tw(v.mod, pp);
+		if (v.extra != null) w += gap + tw(v.extra, pp);
+		if (v.tool != null) w += gap + icon + 4 * pp + TEXT_PX * 0.6f * pp;
 		return w;
 	}
+
+	static int iconS(float pp) { float t = ICON * pp; return t >= 16 ? (int) (Math.floor(t / 16f) * 16) : Math.max(8, Math.round(t)); }
 
 	static View sizing() {
 		if (Minecraft.getInstance().gui.screen() instanceof EditScreen) return preview();
@@ -224,7 +226,7 @@ public final class LookAt {
 
 	public static float width() {
 		float physPer = Config.get().lookAt.scale / 3f * G();
-		float w = PAD * 2 + contentW(sizing(), k(physPer)) / physPer;
+		float w = PAD * 2 + contentW(sizing(), physPer) / physPer;
 		return (float) Math.ceil(w / 8f) * 8f;
 	}
 
@@ -238,40 +240,35 @@ public final class LookAt {
 		try {
 			float w = width();
 			strip(0, w, 0, H, -1, MG, 0, 0, BG_A);                    // very light glass, no top line (shared with INFO), pink bottom
+			if (Draw.hideContent) return;
 			Matrix3x2fStack ps = pose();
 			int G = G();
-			float physPer = ps.m00() * G;
-			int k = k(physPer);
+			float pp = ps.m00() * G;
 			org.joml.Vector2f l = ps.transformPosition(0, ROW_CY, new org.joml.Vector2f());
 			org.joml.Vector2f r = ps.transformPosition(w, ROW_CY, new org.joml.Vector2f());
 			org.joml.Vector2f bl = ps.transformPosition(0, H, new org.joml.Vector2f());
 			int x0 = Math.round(l.x * G), x1 = Math.round(r.x * G), bottom = Math.round(bl.y * G);
-			int x = x0 + (x1 - x0 - contentW(v, k)) / 2;
-			int top = Math.round(l.y * G - textH(k) / 2f);
-			int c2 = 2 * top + textH(k);
-			int S = iconS(k), iy = (c2 - S) / 2;
-			var font = mc.font;
+			float x = Math.round(x0 + (x1 - x0 - contentW(v, pp)) / 2f);
+			float em = TEXT_PX * pp, ls = LS * pp, gap = GAP_PX * pp;
+			int base = Math.round(l.y * G + 0.35f * em);
+			int S = iconS(pp), iy = Math.round(l.y * G - S / 2f);
 			ps.pushMatrix();
 			ps.identity();
 			ps.scale(1f / G);
 			if (!v.icon.isEmpty()) {
-				if (fade > 0.35f) item(v.icon, x, iy, S);           // g.item can't fade
-				x += S + 6 * k;
+				if (fade > 0.35f) item(v.icon, Math.round(x), iy, S);           // g.item can't fade
+				x += S + gap;
 			}
-			InfoPanel.text(v.name, x, top, k, rgb(235, 242, 252));
-			x += Draw.kw(v.name, k);
-			if (v.mod != null) { x += 8 * k; InfoPanel.text(v.mod, x, top, k, InfoPanel.DIMC); x += Draw.kw(v.mod, k); }
-			if (v.extra != null) { x += 8 * k; InfoPanel.text(v.extra, x, top, k, GREEN); x += Draw.kw(v.extra, k); }
+			InfoPanel.text(v.name, x, base, em, ls, Draw.TXT);
+			x += tw(v.name, pp);
+			if (v.mod != null) { x += gap; InfoPanel.text(v.mod, x, base, em, ls, InfoPanel.DIMC); x += tw(v.mod, pp); }
+			if (v.extra != null) { x += gap; InfoPanel.text(v.extra, x, base, em, ls, GREEN); x += tw(v.extra, pp); }
 			if (v.tool != null) {
-				x += 10 * k;
-				if (fade > 0.35f) item(v.tool, x, iy, S);
-				x += S + 3 * k;
+				x += gap;
+				if (fade > 0.35f) item(v.tool, Math.round(x), iy, S);
+				x += S + 4 * pp;
 				boolean ok = Boolean.TRUE.equals(v.ok);
-				String[] m = ok ? CHECK : CROSS;
-				int gh = 5 * k + 1, gy = (c2 - gh) / 2;          // same parity as the text: exactly centered
-				int gx = x + (7 * k - m[0].length() * k) / 2;
-				glyph(m, gx + 1, gy + 1, k, argb(0x000000, 153));
-				glyph(m, gx, gy, k, argb(ok ? GREEN : RED, 255));
+				InfoPanel.text(ok ? "\u2713" : "\u00D7", x, base, em, 0, ok ? GREEN : RED);
 			}
 			// break progress: 2px glowing cyan line along the bottom edge
 			if (v.progress > 0) {

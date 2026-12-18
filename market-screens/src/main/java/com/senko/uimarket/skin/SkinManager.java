@@ -86,6 +86,7 @@ public final class SkinManager {
     }
 
     public static void forget(Screen s) {
+        if (s == screen && skin == HUB) HUB.startClose();
         if (s == screen) { screen = null; skin = null; lastState = Integer.MIN_VALUE; }
     }
 
