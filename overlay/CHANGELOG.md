@@ -2,6 +2,14 @@
 
 Newest first. One heading per published build, alphas and betas included. Written for players: what changed and what they'll notice. Patreon posts and the CurseForge changelog box are pasted from here.
 
+## 2.2.0-a.2+26.3 (Alpha, build dd7d766)
+HUD text now matches the Market screens.
+
+- Every HUD label uses the Market's sharp text: Tektur for names, levels and big numbers, Kode Mono for small text, drawn pixel for pixel at your GUI scale instead of a scaled bitmap.
+- Sizes, weights and letter spacing match the mockup on the player frame, hotbar, target, durability, day counter, info bar, Look-At, item name, boss bars, titles, scoreboard, tab list and minimap labels.
+- Target frame shows its HP number beside the bar again, and the big HP number no longer crowds the percent.
+- Title and subtitle get the Ghost glow from the mockup.
+
 ## 2.2.0-a.1+26.3 (Alpha, build dff5b53)
 The whole HUD now matches the Market screens.
 
