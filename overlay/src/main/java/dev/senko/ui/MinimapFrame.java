@@ -29,7 +29,7 @@ public final class MinimapFrame {
 	private static double lastLoggedF = Double.NaN;
 
 	static final float PAD = 15;        // design px: glass ring beyond Xaero's own frame margin
-	static final int STEEL = rgb(150, 165, 190), DIM_CY = mix(CY, 0x000000, 0.3f);
+	static final int STEEL = Draw.GRAY, DIM_CY = mix(CY, 0x000000, 0.3f);
 
 	public static boolean installed() { return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("xaerominimap"); }
 	static boolean seen() { return mx >= 0 && System.currentTimeMillis() - seenMs < 1500; }
@@ -77,7 +77,7 @@ public final class MinimapFrame {
 	private static int stripTop(int G) { return ringOff(G) + chipHalf(G) + Math.max(2, G); }
 	private static int textBlock(int G) { return 2 * lineH(G) + G; }
 	private static int stripBottom(int G) { return stripTop(G) + textBlock(G) + 4 * G; }
-	private static int lw(int G) { return Math.max(1, Math.round(2 * G / 3f)); }
+	private static int lw(int G) { return Math.max(2, Math.round(3 * G / 3f)); }
 	/** Frame bottom (below the map's bottom edge): the strip, 2 px, the pink line. */
 	private static int below(int G) { return Math.max(pad(G), stripBottom(G) + 2 + lw(G)); }
 
@@ -125,7 +125,7 @@ public final class MinimapFrame {
 		int G = Boot.guiScale();
 		int P = pad(G), M = Math.min(P, margin + G);
 		int X0 = mx - P, Y0 = my - P, X1 = mx + mw + P, Y1 = my + mw + below(G);
-		int C = Math.max(2, Math.min(4 * G, Math.min(X1 - X0, Y1 - Y0) / 3));
+		int C = Math.max(2, Math.min(Math.round(14 * G / 3f), Math.min(X1 - X0, Y1 - Y0) / 3));
 		int lw = lw(G);
 		Draw.Shape sh = new Draw.Shape(X0, Y0, X1, Y1, C);
 		Matrix3x2fStack p = gg.pose();
@@ -134,7 +134,7 @@ public final class MinimapFrame {
 		p.scale(1f / G);
 		try {
 			// glass row by row; solid over Xaero's own frame (the band right around the map); the map stays uncovered
-			int glass = argb(0x070913, Draw.GLASS_A), solid = argb(DARK, 255);
+			int glass = argb(Draw.DARK, Draw.GLASS_A), solid = argb(DARK, 255);
 			int bx0 = mx - M, bx1 = mx + mw + M, by0 = my - M, by1 = my + mw + M;
 			float cx = mx + mw / 2f, cy = my + mw / 2f, r = mw / 2f;
 			for (int y = Y0; y < Y1; y++) {
@@ -161,8 +161,9 @@ public final class MinimapFrame {
 			if (!circle) { QuadBatch.fill(gg, mx - 1, my - 1, mx + mw + 1, my, argb(CY, 90)); QuadBatch.fill(gg, mx - 1, my + mw, mx + mw + 1, my + mw + 1, argb(CY, 90)); }
 			// label strip + frame lines (no scanlines since the glass rollout)
 			int stripTop = my + mw + stripTop(G), stripBot = my + mw + stripBottom(G);
-			Draw.edge(sh, true, lw, CY);
-			Draw.edge(sh, false, lw, MG);
+			float pp = Draw.physPerGui(G);
+			Draw.edge(sh, true, lw, CY, 1f, Fx.pulse("minimap"), "minimap", pp);
+			Draw.edge(sh, false, lw, MG, 1f, Float.NaN, null, pp);
 			if (Draw.hideContent) return;
 			Font font = mc.font;
 			int k = k(G), maxW = X1 - X0 - 4 * G;

@@ -39,7 +39,7 @@ import static dev.senko.ui.Draw.*;
  */
 public final class LookAt {
 	static final float H = 28, PAD = 10, ROW_CY = 14;
-	static final int GREEN = rgb(120, 230, 150), RED = rgb(255, 50, 60), BG_A = 128;   // 50% (Dec 14)
+	static final int GREEN = Draw.REC, RED = Draw.MG, BG_A = 128;   // 50% (Dec 14)
 	static final long FADE_MS = 150;
 
 	static final String[] CHECK = {"......X", ".....X.", "X...X..", ".X.X...", "..X...."};
@@ -258,7 +258,7 @@ public final class LookAt {
 				if (fade > 0.35f) item(v.icon, x, iy, S);           // g.item can't fade
 				x += S + 6 * k;
 			}
-			InfoPanel.text(v.name, x, top, k, rgb(235, 242, 252));
+			InfoPanel.text(v.name, x, top, k, Draw.TXT);
 			x += Draw.kw(v.name, k);
 			if (v.mod != null) { x += 8 * k; InfoPanel.text(v.mod, x, top, k, InfoPanel.DIMC); x += Draw.kw(v.mod, k); }
 			if (v.extra != null) { x += 8 * k; InfoPanel.text(v.extra, x, top, k, GREEN); x += Draw.kw(v.extra, k); }

@@ -1,0 +1,8 @@
+{
+  "ui.open": { "sounds": ["senkoui:ui/open"] },
+  "ui.hover": { "sounds": ["senkoui:ui/hover"] },
+  "ui.confirm": { "sounds": ["senkoui:ui/confirm"] },
+  "ui.coin": { "sounds": ["senkoui:ui/coin"] },
+  "ui.error": { "sounds": ["senkoui:ui/error"] },
+  "ui.close": { "sounds": ["senkoui:ui/close"] }
+}

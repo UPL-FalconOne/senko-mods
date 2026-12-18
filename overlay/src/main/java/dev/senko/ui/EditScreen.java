@@ -118,10 +118,10 @@ public class EditScreen extends Screen {
 
 		// title, how-to line, then the option list
 		float ty = H * 0.22f;
-		text(SenkoUi.SYS, AUDIO, 13, W / 2f, ty - 40, rgb(138, 163, 174), CENTER, true);
+		text(SenkoUi.SYS, AUDIO, 13, W / 2f, ty - 40, Draw.GRAY, CENTER, true);
 		glowText("EDIT MODE", ZEN, 44, W / 2f, ty, CY, CENTER);
 		text("drag to move  ·  scroll to resize  ·  right-click to reset  ·  hold shift to skip snapping  ·  press your edit key to save and exit",
-				AUDIO, 13, W / 2f, ty + 40, rgb(235, 240, 250), CENTER, true);
+				AUDIO, 13, W / 2f, ty + 40, Draw.TXT, CENTER, true);
 		chips.clear();
 		float rowY = ty + 58;
 		for (Opt[] row : ROWS) {
@@ -142,7 +142,7 @@ public class EditScreen extends Screen {
 			float[] b = Layout.bounds(e, W, H);
 			int col = e == Layout.El.PLAYER ? CY : e == Layout.El.TARGET ? MG : e == Layout.El.DURABILITY ? AM
 					: e == Layout.El.LOCATOR ? AIR : e == Layout.El.ITEM_NAME ? rgb(230, 204, 128)
-					: e == Layout.El.DAY ? DayCounter.SUN : e == Layout.El.INFO ? AIR : e == Layout.El.LOOK_AT ? LookAt.GREEN : e == Layout.El.CHAT ? MG : e == Layout.El.MINIMAP ? CY : rgb(225, 232, 245);
+					: e == Layout.El.DAY ? DayCounter.SUN : e == Layout.El.INFO ? AIR : e == Layout.El.LOOK_AT ? LookAt.GREEN : e == Layout.El.CHAT ? MG : e == Layout.El.MINIMAP ? CY : Draw.TXT;
 			int a = e == hover ? 255 : 190;
 			dashed(b[0], b[1], b[2], b[3], argb(col, a));
 			float hs = 9;

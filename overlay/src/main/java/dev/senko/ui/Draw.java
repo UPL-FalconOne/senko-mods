@@ -10,8 +10,11 @@ import org.joml.Matrix3x2fStack;
 
 /** Drawing helpers in design-pixel space. Port of the mockup renderer (uf.py / hotbar2.py / icons_hc.py). */
 public final class Draw {
-	public static final int CY = 0x3CEBF5, MG = 0xFF3CAA, AM = 0xFFB03C, VI = 0xB9C6DC, XPC = 0xC878FF,
-			AIR = 0x78C8FF, MNT = 0x78E696, PUR = 0xA335EE, ORG = 0xFF8000, DARK = 0x060812;
+	/** Senkō Bay palette (Dec 16): Ghost, Corruption, Alert, steel, Legacy, Void. Same roles as Market. */
+	public static final int CY = 0x00D9F2, MG = 0xD92D83, AM = 0xFFB000, VI = 0x8AA3AE, XPC = 0xA99159,
+			AIR = 0x7FE8F5, MNT = 0x5FB3A5, PUR = 0xA335EE, ORG = 0xFF8000, DARK = 0x080D16;
+	/** Legacy (headings, money, levels), Reclamation text tint (gains), Reclamation, body text, gray, dim, separators. */
+	public static final int LEG = 0xA99159, REC = 0x5FB3A5, RECD = 0x397F75, TXT = 0xDFE9EE, GRAY = 0x8AA3AE, DIMT = 0x5B6B78, SEPC = 0x1E3640;
 
 	/**
 	 * Senkō UI fonts (Dec 15): Tektur SemiBold for big text (names, big numbers, headers), Kode Mono (a pixel font
@@ -157,6 +160,9 @@ public final class Draw {
 		p.popMatrix();
 	}
 
+	/** Screen px per design px at GUI scale G with no extra element scale. */
+	public static float physPerGui(int G) { return G / 3f; }
+
 	public static void outline(float x0, float y0, float x1, float y1, float w, int argb) {
 		rectSnap(x0, y0, x1, y0 + w, argb, true);
 		rectSnap(x0, y1 - w, x1, y1, argb, true);
@@ -265,9 +271,6 @@ public final class Draw {
 	 * Dispatch (see {@link #glass}). seed is unused since circuit traces were dropped (Dec 14).
 	 */
 	public static void strip(float x0, float x1, float top, float bot, int topCol, int botCol, float pulse, int seed, int fillA) {
-		if (pulse > 0) {
-			for (int k = 10; k >= 1; k--) outline(x0 - k, top - k, x1 + k, bot + k, 1, argb(0xFF2832, (int) (200 * pulse * (1f - k / 11f) * 0.35f)));
-		}
 		Matrix3x2fStack p = pose();
 		int G = Math.max(1, Minecraft.getInstance().getWindow().getGuiScale());
 		org.joml.Vector2f a = p.transformPosition(x0, top, new org.joml.Vector2f());
@@ -275,23 +278,90 @@ public final class Draw {
 		int X0 = Math.round(a.x * G), Y0 = Math.round(a.y * G), X1 = Math.round(b.x * G), Y1 = Math.round(b.y * G);
 		if (X1 - X0 < 4 || Y1 - Y0 < 4) return;
 		float physPer = p.m00() * G;
-		int C = Math.max(2, Math.min(Math.round(12 * physPer), Math.min(X1 - X0, Y1 - Y0) / 3));   // 4 GUI px cut
-		int lw = Math.max(1, Math.round(2 * physPer));
+		int C = Math.max(2, Math.min(Math.round(14 * physPer), Math.min(X1 - X0, Y1 - Y0) / 3));   // cut, 14 design px like Market
+		int lw = Math.max(2, Math.round(3 * physPer));                                              // 3 design px = 2 px at 1080p
 		Shape sh = new Shape(X0, Y0, X1, Y1, C);
+		String key = Fx.cur;
 		p.pushMatrix();
 		p.identity();
 		p.scale(1f / G);
 		glass(sh, fillA, physPer, lw);
-		// edge lines with glow
-		if (topCol != -1) edge(sh, true, lw, topCol);
-		if (botCol != -1) edge(sh, false, lw, botCol);
+		if (key != null && !hideContent) effects(sh, key, physPer, lw, fillA);
+		if (topCol != -1) edge(sh, true, lw, topCol, Float.isNaN(edgeTop) ? 1f : edgeTop, key == null ? Float.NaN : Fx.pulse(key), key, physPer);
+		if (botCol != -1) edge(sh, false, lw, botCol, Float.isNaN(edgeBot) ? 1f : edgeBot, Float.NaN, null, physPer);
 		p.popMatrix();
-		if (pulse > 0) outline(x0, top, x1, bot, 2, argb(0xFF2832, (int) (220 * pulse)));
+	}
+
+	/** Boot-in: how much of the top / bottom edge has drawn in (0..1, NaN = all). */
+	public static float edgeTop = Float.NaN, edgeBot = Float.NaN;
+	/** Strips that get the 計 watermark (big panels only). */
+	public static boolean watermark = false;
+
+	private static final Identifier SPOT = SenkoUi.id("textures/gui/fx_spot.png"), WM = SenkoUi.id("textures/gui/fx_kei.png");
+
+	/** Parallax light, 計 watermark, holo scan, focus wash and frame flash, inside the glass shape. */
+	private static void effects(Shape sh, String key, float physPer, int lw, int fillA) {
+		int X0 = sh.X0(), Y0 = sh.Y0(), X1 = sh.X1(), Y1 = sh.Y1(), C = sh.C();
+		int W = X1 - X0, H = Y1 - Y0;
+		float k = Math.min(1f, fillA / (float) GLASS_A);
+		int G = Math.max(1, Minecraft.getInstance().getWindow().getGuiScale());
+		// 5 parallax light: a soft Ghost spot near the top-left that drifts against camera turns
+		g.enableScissor(X0 / G, Y0 / G, (X1 + G - 1) / G, (Y1 + G - 1) / G);
+		try {
+			int S = Math.round(Math.max(W, H) * 1.1f);
+			int sx = Math.round(X0 + W * (0.22f + Fx.parX * 0.3f) - S / 2f), sy = Math.round(Y0 + H * (0.1f + Fx.parY * 0.4f) - S / 2f);
+			g.blit(RenderPipelines.GUI_TEXTURED, SPOT, sx, sy, 0f, 0f, S, S, 128, 128, 128, 128, argb(CY, Math.round(20 * k)));
+			// 7 watermark: 計, faint, bottom-right, drifting a little the other way
+			if (watermark) {
+				int ws = Math.round(H * 1.15f);
+				int wx = Math.round(X1 - 18 * physPer - ws - Fx.parX * 10 * physPer), wy = Math.round(Y1 - ws * 0.72f - Fx.parY * 6 * physPer);
+				g.blit(RenderPipelines.GUI_TEXTURED, WM, wx, wy, 0f, 0f, ws, ws, 128, 128, 128, 128, argb(CY, Math.round(12 * k)));
+			}
+		} finally {
+			g.disableScissor();
+		}
+		// 6 holo scan: one band sweeps down
+		float sp = Fx.scanP(key);
+		if (!Float.isNaN(sp)) {
+			float fade = sp > 0.9f ? (1 - sp) / 0.1f : 1f;
+			int band = Math.max(6, Math.round(H * 0.7f));
+			int by = Math.round(Y0 - band + sp * (H + band));
+			for (int y = Math.max(Y0, by); y < Math.min(Y1, by + band); y++) {
+				float t = (y - by) / (float) band;
+				float al = t < .7f ? 18 * t / .7f : t < .96f ? 18 + 33 * (t - .7f) / .26f : 51 * (1 - (t - .96f) / .04f);
+				QuadBatch.fill(g, sh.left(y), y, sh.right(y), y + 1, argb(CY, Math.round(al * fade)));
+			}
+		}
+		// focus wash: a soft band slides left to right
+		float wp = Fx.washP(key);
+		if (!Float.isNaN(wp)) {
+			int col = Fx.washCol(key), bw = W / 2;
+			int cx = Math.round(X0 - bw + wp * (W + bw));
+			int step = Math.max(2, bw / 24);
+			for (int x = Math.max(X0, cx - bw / 2); x < Math.min(X1, cx + bw / 2); x += step) {
+				float t = 1 - Math.abs(x + step / 2f - cx) / (bw / 2f);
+				int top = Y0 + Math.max(0, C - (X1 - x)), bot = Y1 - Math.max(0, C - (x - X0));
+				QuadBatch.fill(g, x, top, Math.min(X1, x + step), bot, argb(col, Math.round(46 * t * (1 - wp * 0.5f))));
+			}
+		}
+		// event flash: inset glow in the event colour
+		float fa = Fx.flashA(key);
+		if (fa > 0) {
+			int col = Fx.flashCol(key), S = Math.max(3, Math.round(44 * physPer));
+			for (int dd = 0; dd < S; dd++) {
+				float f = 1f - dd / (float) S;
+				int c = argb(col, Math.round(110 * fa * f * f));
+				QuadBatch.fill(g, X0 + dd, Y0 + dd, X1 - dd - Math.max(0, C - dd), Y0 + dd + 1, c);
+				QuadBatch.fill(g, X0 + dd + Math.max(0, C - dd), Y1 - dd - 1, X1 - dd, Y1 - dd, c);
+				QuadBatch.fill(g, X0 + dd, Y0 + dd + 1, X0 + dd + 1, Y1 - dd - 1 - Math.max(0, C - dd), c);
+				QuadBatch.fill(g, X1 - dd - 1, Y0 + dd + 1 + Math.max(0, C - dd), X1 - dd, Y1 - dd - 1, c);
+			}
+		}
 	}
 
 	/** Glass fill alpha: navy at 90% (Dispatch's frosted glass). Look-At uses 50%. */
 	public static final int GLASS_A = 230;
-	private static final int SHEEN = 0x96DCEB, BAND = 0xAAE6F0, GLASS_RGB = 0x070913;
+	private static final int SHEEN = 0x96DCEB, BAND = 0xAAE6F0, GLASS_RGB = 0x080D16;
 
 	/** Dispatch's sheen: 160deg gradient, alpha .10 -> .03 at 22% -> 0 at 42%. */
 	private static float sheenA(float t) {
@@ -380,47 +450,94 @@ public final class Draw {
 		}
 	}
 
-	/** Top (or bottom) line following the cut corner, with a soft glow outside and inside. */
-	static void edge(Shape s, boolean top, int lw, int col) {
+	/**
+	 * Top (or bottom) edge line that follows the cut corner with a true mitre: the same thickness along the straight
+	 * run and down the 45 deg cut (the band is every pixel whose distance to the outline is in [0, lw)). A soft glow
+	 * sits outside and inside it. reveal draws it in from the left (boot-in); pulse (0..1) runs a bright spot along
+	 * the top line and down the cut; event rings burst on the top line.
+	 */
+	static void edge(Shape s, boolean top, int lw, int col, float reveal, float pulse, String key, float physPer) {
+		if (reveal <= 0) return;
+		int len = s.X1() - s.X0();
+		int lim = s.X0() + Math.round(len * Math.min(1, reveal)) + (reveal >= 1 ? s.C() + 4 * lw : 0);
 		int[] ga = {70, 40, 18};
-		int X0 = s.X0, X1 = s.X1, Y0 = s.Y0, Y1 = s.Y1, C = s.C;
 		for (int k = 3; k >= 1; k--) {
-			int c = argb(col, ga[k - 1]);
-			if (top) {
-				QuadBatch.fill(g, X0, Y0 - k, X1 - C + k, Y0 - k + 1, c);                     // outside
-				QuadBatch.fill(g, X0, Y0 + lw - 1 + k, X1 - C, Y0 + lw + k, c);               // inside
-				for (int i = 0; i <= C; i++) {
-					int x = X1 - C + i, y = Y0 + i;
-					QuadBatch.fill(g, x - 1 + k, y, x + k, y + 1, c);
-					if (x - lw - k >= X0) QuadBatch.fill(g, x - lw - k, y, x - lw - k + 1, y + 1, c);
-				}
-			} else {
-				QuadBatch.fill(g, X0 + C - k, Y1 - 1 + k, X1, Y1 + k, c);
-				QuadBatch.fill(g, X0 + C, Y1 - lw - k, X1, Y1 - lw - k + 1, c);
-				for (int i = 0; i <= C; i++) {
-					int y = Y1 - 1 - i, x = X0 + Math.max(0, C - i);
-					QuadBatch.fill(g, x - k, y, x - k + 1, y + 1, c);
-					if (x + lw - 1 + k < X1) QuadBatch.fill(g, x + lw - 1 + k, y, x + lw + k, y + 1, c);
-				}
-			}
+			band(s, top, -k, 1, argb(col, ga[k - 1]), lim);              // glow outside
+			band(s, top, lw - 1 + k, 1, argb(col, ga[k - 1] / 2), lim);  // glow inside
 		}
-		int c = argb(col, 255);
-		if (top && !Float.isNaN(swellX) && swellX > X0 - 40 && swellX < X1 + 40) {
-			int sxx = Math.round(swellX);
-			for (int dx = -36; dx <= 36; dx++) {
-				int x = sxx + dx;
-				if (x < X0 || x >= X1 - C) continue;
-				int a = Math.round(190 * (1 - Math.abs(dx) / 37f));
-				QuadBatch.fill(g, x, Y0 - 2, x + 1, Y0 + lw + 2, argb(mix(col, 0xFFFFFF, 0.6f), a));
-			}
-		}
+		band(s, top, 0, lw, argb(col, 255), lim);
+		if (top && !Float.isNaN(pulse)) spot(s, lw, col, pulse, lim);
+		if (top && key != null) for (float[] r : Fx.rings(key)) ring(s, lw, r, physPer);
+	}
+
+	private static final float R2 = 1.41421356f;
+
+	/** Pixels at distance [o, o+t) from the top (or bottom) outline incl. its cut, mitred at the corner, x < lim. */
+	private static void band(Shape s, boolean top, int o, int t, int c, int lim) {
+		int X0 = s.X0(), X1 = s.X1(), C = s.C();
 		if (top) {
-			QuadBatch.fill(g, X0, Y0, X1 - C, Y0 + lw, c);
-			for (int i = 0; i <= C; i++) { int x = X1 - C + i, y = Y0 + i; QuadBatch.fill(g, Math.max(X0, x - lw), y, x, y + 1, c); }
+			int K = X1 - C, Y0 = s.Y0();
+			int rows = C + (int) Math.ceil((o + t) * R2) + 1;
+			for (int dy = o; dy < rows; dy++) {
+				int xl, xr = Math.round(K + dy - o * R2);
+				if (dy < o + t) xl = X0;
+				else xl = Math.round(K + dy - (o + t) * R2);
+				xr = Math.min(xr, X1 + Math.max(0, -o)); xr = Math.min(xr, lim);
+				xl = Math.max(xl, X0 - (o < 0 && dy < o + t ? 0 : 0));
+				if (xr > xl) QuadBatch.fill(g, xl, Y0 + dy, xr, Y0 + dy + 1, c);
+			}
 		} else {
-			QuadBatch.fill(g, X0 + C, Y1 - lw, X1, Y1, c);
-			for (int i = 0; i <= C; i++) { int y = Y1 - 1 - i, x = X0 + Math.max(0, C - i); QuadBatch.fill(g, x, y, Math.min(X1, x + lw), y + 1, c); }
+			int K = X0 + C, Y1 = s.Y1();
+			int rows = C + (int) Math.ceil((o + t) * R2) + 1;
+			for (int dy = o; dy < rows; dy++) {
+				int xr, xl = Math.round(K - dy + o * R2);
+				if (dy < o + t) xr = X1;
+				else xr = Math.round(K - dy + (o + t) * R2);
+				xl = Math.max(xl, X0 - Math.max(0, -o));
+				xr = Math.min(xr, lim);
+				if (xr > xl) QuadBatch.fill(g, xl, Y1 - 1 - dy, xr, Y1 - dy, c);
+			}
 		}
+	}
+
+	/** Signal pulse: a white-hot spot at fraction u of the top path (straight run, then down the cut). */
+	private static void spot(Shape s, int lw, int col, float u, int lim) {
+		int X0 = s.X0(), Y0 = s.Y0(), C = s.C(), K = s.X1() - C;
+		float runL = K - X0, cutL = C * R2, L = runL + cutL;
+		float pos = -40 + u * (L + 80);
+		int R = Math.max(18, lw * 14);
+		int hot = mix(col, 0xFFFFFF, 0.65f);
+		// straight run: columns around pos
+		for (int x = Math.round(pos - R); x <= Math.round(pos + R); x++) {
+			if (x < X0 || x >= K || x >= lim) continue;
+			float f = 1 - Math.abs(x - pos) / R;
+			QuadBatch.fill(g, x, Y0 - 2, x + 1, Y0 + lw + 2, argb(col, Math.round(60 * f)));
+			QuadBatch.fill(g, x, Y0, x + 1, Y0 + lw, argb(hot, Math.round(235 * f * f)));
+		}
+		// down the cut: rows by path distance
+		for (int dy = 0; dy <= C; dy++) {
+			float pu = runL + dy * R2;
+			float f = 1 - Math.abs(pu - pos) / R;
+			if (f <= 0) continue;
+			int xr = Math.min(s.X1(), K + dy), xl = Math.round(K + dy - lw * R2);
+			QuadBatch.fill(g, xl, Y0 + dy, xr, Y0 + dy + 1, argb(hot, Math.round(235 * f * f)));
+		}
+	}
+
+	/** Event ring: a spot on the top line that widens and fades (r = {x design, progress, color bits}). */
+	private static void ring(Shape s, int lw, float[] r, float physPer) {
+		float p = r[1];
+		int col = Float.floatToRawIntBits(r[2]);
+		int cx = Math.round(s.X0() + r[0] * physPer);
+		int half = Math.round((9 + 91 * Fx.ease(p)) * physPer);
+		int a = Math.round(255 * (1 - p));
+		int K = s.X1() - s.C();
+		int x0 = Math.max(s.X0(), cx - half), x1 = Math.min(K, cx + half);
+		if (x1 <= x0) return;
+		QuadBatch.fill(g, x0, s.Y0() - 3, x1, s.Y0() + lw + 3, argb(col, a / 4));
+		QuadBatch.fill(g, x0, s.Y0() - 1, x1, s.Y0() + lw + 1, argb(col, a / 2));
+		int ih = Math.max(1, half / 3);
+		QuadBatch.fill(g, Math.max(x0, cx - ih), s.Y0(), Math.min(x1, cx + ih), s.Y0() + lw, argb(0xFFFFFF, a));
 	}
 
 	/**

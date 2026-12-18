@@ -18,7 +18,7 @@ import static dev.senko.ui.Draw.*;
 public final class DayCounter {
 	static final float PAD = 14, GAP_ICON = 10, GAP_CLOCK = 18, H = 64, CY = 29, BAR_Y = 46, BAR_H = 5;
 	static final float BIG_PX = 26, SMALL_PX = 14;
-	static final int SUN = rgb(255, 206, 90), MOON = rgb(180, 200, 255), OUTLINE = rgb(8, 10, 20);
+	static final int SUN = Draw.AM, MOON = rgb(180, 200, 255), OUTLINE = Draw.DARK;
 
 	static final String[] SUN_MASK = {"....X....", ".X..X..X.", "..XXXXX..", "..XXXXX..", "XXXXXXXXX", "..XXXXX..", "..XXXXX..", ".X..X..X.", "....X...."};
 	static final String[] MOON_MASK = {"...XXXX..", ".XXXX....", ".XXX.....", "XXX......", "XXX......", "XXX......", ".XXX.....", ".XXXX....", "...XXXX.."};
@@ -28,6 +28,9 @@ public final class DayCounter {
 	private static String cachedDayText = "";
 	private static int cachedClockKey = Integer.MIN_VALUE;
 	private static String cachedClock = "";
+
+	private static long lastDay = -1;
+	private static float newDayAt = -99;
 
 	record Time(long day, int ticks) {
 		boolean night() { return ticks >= 12542 && ticks <= 23460; }
@@ -128,11 +131,16 @@ public final class DayCounter {
 		else if (Draw.iconPhase == 2) icon(t.night() ? MOON_MASK : SUN_MASK, iconX, iconTop, m, col);
 		p.popMatrix();
 
-		physText(t.dayText(), kB, dayX, topB, 0xFFFFFF, false, true, true);
-		physText(t.clock(), kS, clockRight, clockTop, col, true, clockShadow, false);
+		// "DAY" in Text, the number in Legacy; a new day plays the restored reveal on the number and a scan
+		String dt = t.dayText();
+		if (lastDay >= 0 && t.day() != lastDay) { newDayAt = Fx.now(); Fx.scan("day"); Fx.sound("confirm"); }
+		lastDay = t.day();
+		physText("DAY ", kB, dayX, topB, Draw.TXT, false, true, true);
+		physText(dt.substring(Math.min(4, dt.length())), kB, dayX + Draw.bw("DAY ") * kB, topB, Fx.restored(Fx.now() - newDayAt, Draw.LEG), false, true, true);
+		physText(t.clock(), kS, clockRight, clockTop, Draw.CY, true, clockShadow, false);
 
 		// full-width day bar with a visible track, so it reads across the whole strip (under the clock too)
-		sbar(PAD, w - PAD, BAR_Y, (int) BAR_H, t.frac(), col, false, 3, 0xE6283048);
+		sbar(PAD, w - PAD, BAR_Y, (int) BAR_H, t.frac(), Draw.CY, false, 3, 0x12FFFFFF);
 	}
 
 	/**

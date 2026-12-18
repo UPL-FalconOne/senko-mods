@@ -184,7 +184,11 @@ public final class ItemName {
 				g.item(v.stack, 0, 0);
 				ps.popMatrix();
 			}
-			if (Draw.alpha * 255 >= 8) textComp(v.name, TEXT_PX, SIDE + iconSize() + GAP, cy, 255, true);
+			if (Draw.alpha * 255 >= 8) {
+				float dprev = Draw.decode, cp = Fx.cipher("item_name", v.name.getString(), 0.45f);   // cipher reveal per new name
+				if (!Float.isNaN(cp)) Draw.decode = cp;
+				try { textComp(v.name, TEXT_PX, SIDE + iconSize() + GAP, cy, 255, true); } finally { Draw.decode = dprev; }
+			}
 		} finally {
 			Draw.alpha = prev;
 		}

@@ -20,9 +20,9 @@ import static dev.senko.ui.Draw.*;
  */
 public final class InfoPanel {
 	static final float PAD = 14, H = 40, PX = 14, ROW_CY = 21;
-	static final int SEP = rgb(60, 70, 100);
-	static final int DIMC = rgb(120, 140, 170), WHITE = rgb(235, 242, 252), GREY = rgb(150, 160, 180), RING = rgb(60, 70, 100);
-	static final int RED = rgb(255, 50, 60);
+	static final int SEP = Draw.SEPC;
+	static final int DIMC = Draw.DIMT, WHITE = Draw.TXT, GREY = Draw.GRAY, RING = Draw.SEPC;
+	static final int RED = Draw.MG;
 
 	/**
 	 * A run of text (or a gap/icon) in one row: kind 0 = text, 1 = gap (px at k=1), 2 = compass icon, 3 = swatch,
@@ -149,10 +149,10 @@ public final class InfoPanel {
 		out.add(Seg.t(bname, biomeColorCached(bid)));
 		out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
 		out.add(Seg.t("FPS", DIMC)); out.add(Seg.gap(4));
-		out.add(Seg.t(Integer.toString(fps), fps >= 60 ? CY : fps >= 30 ? AM : RED));
+		out.add(Seg.t(Integer.toString(fps), fps >= 60 ? Draw.REC : fps >= 30 ? AM : RED));
 		if (ms != Integer.MIN_VALUE) {
 			out.add(Seg.gap(10)); out.add(Seg.sep()); out.add(Seg.gap(10));
-			out.add(Seg.t(ms + " ms", ms <= 80 ? CY : ms <= 150 ? AM : RED));
+			out.add(Seg.t(ms + " ms", ms <= 80 ? Draw.REC : ms <= 150 ? AM : RED));
 		}
 		lineCache = java.util.List.copyOf(out);
 		lcX = x; lcY = y; lcZ = z; lcDir = dir; lcFps = fps; lcMs = ms; lcBiome = bid; lcBiomeName = bname; lcFont = font;
