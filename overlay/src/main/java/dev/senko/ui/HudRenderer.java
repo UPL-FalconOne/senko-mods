@@ -221,17 +221,22 @@ public final class HudRenderer {
 
 		strip(0, 294, 0, 157, low ? MG : CY, MG, 0, 3, GLASS_A);
 		if (Draw.hideContent) return;
-		textTop(playerName(p), TEKTUR, 19, 14, 18, TXT, LEFT, true, 255);
-		// level, top right (Legacy, ticks like the Market balance)
+		// mock: .nm left 14 top 12, Tektur 500 19px, letter-spacing 1.5
+		Draw.ls = 1.5f;
+		textTop(playerName(p).toUpperCase(Locale.ROOT), TEKTUR, 19, 14, 12 + 0.30f * 19, TXT, LEFT, false, 255);
+		Draw.ls = 0;
+		// level, top right (.lv: Tektur 700 34px Legacy + glow, baseline 2 + 34; "LV" 500 14px gray, raised 7px)
 		String lv = Fx.tickInt("player.lvl", p.experienceLevel);
 		int lvc = Fx.tickColor("player.lvl", LEG);
-		glowText(lv, TEKTUR, 34, 282, 38, lvc, RIGHT);
-		text("LV", TEKTUR, 14, 282 - textWidth(lv, TEKTUR, 34) - 6, 31, GRAY, RIGHT, true);
+		glowText(lv, TEKB, 34, 282, 36, lvc, RIGHT);
+		Draw.ls = 1f;
+		text("LV", TEKTUR, 14, 282 - textWidth(lv, TEKB, 34) - 4 - 1, 29, GRAY, RIGHT, false);
+		Draw.ls = 0;
 
 		if (!creative) {
 			float y = 48;
 			String hs = Fx.tickInt("player.hp", Math.ceil(hp));
-			textMid(hs, TEKTUR, 22, 282, y + 6, Fx.tickColor("player.hp", hcol), RIGHT, true);
+			textMid(hs, TEKB, 22, 282, y + 6, Fx.tickColor("player.hp", hcol), RIGHT, false);
 			glyph("heart", x + 11, y + 6, hcol, hcol != CY);
 			float bx0 = x + 30, bx1 = 244;
 			float s = sbar(bx0, bx1, y, 12, f, hcol, false, 6);
@@ -273,7 +278,7 @@ public final class HudRenderer {
 				String k = "player." + r.key;
 				glyph(r.icon, x + 11, cy, r.col, false);
 				sbar(x + 30, 236, cy - 3, 6, Math.max(0, Math.min(1, tf(k + ".bar", r.frac))), r.col, false, 3);
-				textMid(Fx.tickInt(k, r.val), TEKTUR, 18, 282, cy, Fx.tickColor(k, r.col), RIGHT, true);
+				textMid(Fx.tickInt(k, r.val), TEKB, 18, 282, cy, Fx.tickColor(k, r.col), RIGHT, false);
 			}
 			cy += PITCH;
 		}
@@ -340,7 +345,9 @@ public final class HudRenderer {
 		g.blitSprite(RenderPipelines.GUI_TEXTURED, Hud.getMobEffectSprite(h), Math.round(x + 3), Math.round(y + 3), s - 6, s - 6, argb(0xFFFFFF, 255));
 		if (neg) glowOutline(x - 1, y - 1, x + s + 1, y + s + 1, 1, MG, 255, 3);
 		else outline(x - 1, y - 1, x + s + 1, y + s + 1, 1, argb(CY, 128));
-		text(timer(e), KODE, 11, x + s / 2f, y + s + 14, neg ? MG : REC, CENTER, true);
+		Draw.ls = -0.5f;
+		textTop(timer(e), KODE, 11, x + s / 2f, y + 31 + 0.28f * 11, neg ? MG : REC, CENTER, false, 255);
+		Draw.ls = 0;
 	}
 
 	// ------------------------------------------------------------------ hotbar
@@ -372,7 +379,14 @@ public final class HudRenderer {
 		pose.scale(3f);
 		item(st);
 		pose.popMatrix();
-		if (st.getCount() > 1) text(Integer.toString(st.getCount()), TEKTUR, 19, sx + SW - 3, sy + SW - 3, Draw.TXT, RIGHT, true);
+		if (st.getCount() > 1) count(st.getCount(), sx, sy);
+	}
+
+	/** Stack count: mock .sl b, Tektur 700 19px, right 3 / bottom 0, with the dark text-shadow. */
+	private static void count(int n, float sx, float sy) {
+		Draw.dropShadow = true;
+		try { text(Integer.toString(n), TEKB, 19, sx + SW - 4, sy + SW - 1 - 1.3f * 19 + 19, Draw.TXT, RIGHT, false); }
+		finally { Draw.dropShadow = false; }
 	}
 
 	/** Item at a given scale around the slot center (animations); scale 1 is the normal, pixel-aligned draw. */
@@ -386,7 +400,7 @@ public final class HudRenderer {
 		pose.translate(-8, -8);
 		item(st);
 		pose.popMatrix();
-		if (count && st.getCount() > 1) text(Integer.toString(st.getCount()), TEKTUR, 19, sx + SW - 3, sy + SW - 3, Draw.TXT, RIGHT, true);
+		if (count && st.getCount() > 1) count(st.getCount(), sx, sy);
 	}
 
 	private static void slotItemNoCount(ItemStack st, float sx, float sy) {
@@ -465,12 +479,12 @@ public final class HudRenderer {
 			if (gh != null) slotItemScaled((ItemStack) gh[0], sx, Y1, (Float) gh[1], false);
 			if (Boot.slotAge(i, 0) > 0.08f) slotItemScaled(st, sx, Y1, HotbarAnim.scale(i, sel) * Boot.itemPop(i, 0), true);
 			if (Boot.slotAge(i, 1) > 0.08f) slotItemScaled(inv.getItem(9 * c.swapRow + i), sx, Y2, Boot.itemPop(i, 1), true);
-			textTop(Integer.toString(i + 1), KODE, 13, sx + 4, Y1 + 4, i == lit ? CY : Draw.DIMT, LEFT, true, 255);
+			textTop(Integer.toString(i + 1), KODE, 13, sx + 5, Y1 + 2 + 0.28f * 13, i == lit ? CY : Draw.DIMT, LEFT, false, 255);
 		}
 		// O/H slot (always shown)
 		slotBg(OX, Y1, false);
 		slotItem(p.getOffhandItem(), OX, Y1);
-		textTop("O/H", AUDIO, 10, OX + 4, Y1 + 4, Draw.DIMT, LEFT, true, 255);
+		textTop("O/H", KODE, 11, OX + 5, Y1 + 2 + 0.28f * 11, Draw.DIMT, LEFT, false, 255);
 		// cooldowns go on top of the items (new stratum), on every slot we show
 		float partial = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
 		boolean any = p.getCooldowns().isOnCooldown(p.getOffhandItem());
@@ -491,11 +505,11 @@ public final class HudRenderer {
 		glowOutline(BTN_X, BTN_Y, BTN_X + BTN_W, BTN_Y + BTN_H, 1, MG, 255, 3);
 		float cx = BTN_X + BTN_W / 2f, cyy = BTN_Y + BTN_H / 2f;
 		int dim = Draw.mix(MG, DARK, 0.45f);
-		float wa = textWidth("A", TEKTUR, 13), ws = textWidth("/", TEKTUR, 13), wb = textWidth("B", TEKTUR, 13);
+		float wa = textWidth("A", TEKB, 13), ws = textWidth("/", TEKB, 13), wb = textWidth("B", TEKB, 13);
 		float lx = cx - (wa + ws + wb) / 2f;
-		textMid("A", TEKTUR, 13, lx, cyy, b ? dim : MG, LEFT, !b);
-		textMid("/", TEKTUR, 13, lx + wa, cyy, dim, LEFT, false);
-		textMid("B", TEKTUR, 13, lx + wa + ws, cyy, b ? MG : dim, LEFT, b);
+		textMid("A", TEKB, 13, lx, cyy, b ? dim : MG, LEFT, false);
+		textMid("/", TEKB, 13, lx + wa, cyy, dim, LEFT, false);
+		textMid("B", TEKB, 13, lx + wa + ws, cyy, b ? MG : dim, LEFT, false);
 	}
 
 	/** True if a design-px point is on the A/B button. */
@@ -544,24 +558,28 @@ public final class HudRenderer {
 
 		// big HP top left (Tektur, ticks), percent beside it
 		String hs = Fx.tickInt("target.hp", Math.ceil(t.hp));
-		glowText(hs, TEKTUR, 34, 14, 38, Fx.tickColor("target.hp", hcol), LEFT);
-		float nw = textWidth(hs, TEKTUR, 34);
+		glowText(hs, TEKB, 34, 14, 36, Fx.tickColor("target.hp", hcol), LEFT);
+		float nw = textWidth(hs, TEKB, 34);
 		String pct = (int) (Math.max(0, Math.min(1, t.hp / t.max)) * 100) + "%";
-		text(pct, KODE, 16, 14 + nw + 10, 31, GRAY, LEFT, true);
+		float px0 = Math.max(58, 14 + nw + 8);
+		text(pct, KODE, 16, px0, 14 + 0.98f * 16, GRAY, LEFT, false);
 		// name top right, cipher reveal on a new target
 		String name = t.name.toUpperCase(Locale.ROOT);
-		float maxName = w - (nw + 10 + textWidth(pct, KODE, 16)) - 14;
+		Draw.ls = 2f;
+		float maxName = 280 - (px0 + textWidth(pct, KODE, 16)) - 12;
 		while (name.length() > 3 && textWidth(name, TEKTUR, 19) > maxName) name = name.substring(0, name.length() - 1);
 		if (!name.equals(t.name.toUpperCase(Locale.ROOT))) name = name.substring(0, Math.max(1, name.length() - 1)) + ".";
 		float cp = real ? Fx.cipher("target.name", name, 0.55f) : Float.NaN;
 		float oldDec = Draw.decode;
 		if (!Float.isNaN(cp)) Draw.decode = cp;
-		textTop(name, TEKTUR, 19, 280, 18, t.rank == TargetTracker.Rank.HOSTILE ? MG : mix(TXT, hcol, 0.35f), RIGHT, true, 255);
+		textTop(name, TEKTUR, 19, 280, 12 + 0.30f * 19, t.rank == TargetTracker.Rank.HOSTILE ? MG : mix(TXT, hcol, 0.35f), RIGHT, false, 255);
 		Draw.decode = oldDec;
+		Draw.ls = 0;
 
 		float y = 60;
 		glyph("heart", x + w - 11, y + 6, hcol, true);
-		float bx0 = x, bx1 = x + w - 30;
+		float bx0 = x + 44, bx1 = x + w - 30;
+		textMid(Integer.toString((int) Math.ceil(t.hp)), TEKB, 18, x, y + 6, hcol, LEFT, false);
 		float s = sbar(bx0, bx1, y, 12, f, hcol, true, 6);
 		for (int i = 1; i < 10; i++) divider(bx0, bx1, y, 12, s, i / 10f, true, argb(DARK, 255));
 
@@ -569,15 +587,19 @@ public final class HudRenderer {
 		if (t.armor > 0) {
 			glyph("armor", x + w - 11, cy, GRAY, false);
 			sbar(x + 44, x + w - 30, cy - 3, 6, t.armor / 20f, GRAY, true, 3);
-			textMid(Integer.toString(t.armor), TEKTUR, 18, x, cy, GRAY, LEFT, true);
+			textMid(Integer.toString(t.armor), TEKB, 18, x, cy, GRAY, LEFT, false);
 		}
 		// footer: rank in its color, distance in gray
-		if (t.sub != null) text(t.sub, KODE, 15, 280, 143, GRAY, RIGHT, true);
+		// .tft: right 14, bottom 14, Kode 15px, letter-spacing 1.5 (baseline = 143 - line box 1.28 em + ascent 0.98 em)
+		float fb = 143 - 1.28f * 15 + 0.98f * 15;
+		Draw.ls = 1.5f;
+		if (t.sub != null) text(t.sub, KODE, 15, 280, fb, GRAY, RIGHT, false);
 		else {
-			String tail = "  ·  " + distance(t.dist);
-			text(tail, KODE, 15, 280, 143, GRAY, RIGHT, true);
-			text(t.rank.label, KODE, 15, 280 - textWidth(tail, KODE, 15), 143, hcol, RIGHT, true);
+			String tail = " · " + distance(t.dist);
+			text(tail, KODE, 15, 280, fb, GRAY, RIGHT, false);
+			text(t.rank.label, KODE, 15, 280 - textWidth(tail, KODE, 15) - 1.5f, fb, hcol, RIGHT, false);
 		}
+		Draw.ls = 0;
 
 		float ax = x + w - 26;
 		for (MobEffectInstance e : t.debuffs) { aura(ax, -50, e, 26); ax -= 38; }

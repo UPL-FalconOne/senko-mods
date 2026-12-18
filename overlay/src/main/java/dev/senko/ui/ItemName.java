@@ -21,7 +21,7 @@ import static dev.senko.ui.Draw.*;
 
 /** Reskin of the vanilla "held item name" popup shown when switching items: icon + styled name on a glass strip. */
 public final class ItemName {
-	static final float H = 34, SIDE = 16, GAP = 8, TEXT_PX = 20;
+	static final float H = 34, SIDE = 16, GAP = 10, TEXT_PX = 21, LS = 0.5f;   // mock .pop: Tektur 500 21px, letter-spacing .5, gap 10
 
 	/** What to show right now: the stack and the fade (0..1), or null if nothing. */
 	record View(ItemStack stack, Component name, float fade) {}
@@ -128,8 +128,8 @@ public final class ItemName {
 		int G = Math.max(1, Minecraft.getInstance().getWindow().getGuiScale());
 		float s = Config.get().itemName.scale;
 		float physPer = s / 3f * G;
-		int k = Math.max(1, Math.round(0.72f * TEXT_PX * physPer / 7f));
-		float tw = Minecraft.getInstance().font.width(Draw.kode(c)) * 2 * Draw.kn(k) / physPer;
+		String plain = (String) Draw.flat(c, 0xFFFFFF)[0];
+		float tw = PxFont.width(PxFont.Face.TEKM, TEXT_PX * physPer, plain, LS * physPer) / physPer;
 		return Math.round(SIDE + iconSize() + GAP + tw + SIDE);
 	}
 
@@ -187,7 +187,10 @@ public final class ItemName {
 			if (Draw.alpha * 255 >= 8) {
 				float dprev = Draw.decode, cp = Fx.cipher("item_name", v.name.getString(), 0.45f);   // cipher reveal per new name
 				if (!Float.isNaN(cp)) Draw.decode = cp;
-				try { textComp(v.name, TEXT_PX, SIDE + iconSize() + GAP, cy, 255, true); } finally { Draw.decode = dprev; }
+				Draw.compFont = TEKTUR;
+				Draw.ls = LS;
+				try { textComp(v.name, TEXT_PX, SIDE + iconSize() + GAP, cy, 255, false); }
+				finally { Draw.decode = dprev; Draw.compFont = KODE; Draw.ls = 0; }
 			}
 		} finally {
 			Draw.alpha = prev;

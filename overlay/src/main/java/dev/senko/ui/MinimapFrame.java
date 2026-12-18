@@ -68,9 +68,14 @@ public final class MinimapFrame {
 
 	private static int pad(int G) { return Math.max(Math.round(PAD / 3f * G), margin + G); }
 	private static int k(int G) { return InfoPanel.k(G / 3f); }
-	private static int lineH(int G) { return 7 * k(G) + 1; }
-	/** Compass chip half-height: the small (label-size) letter plus 1 GUI px of glass around it. */
-	private static int chipHalf(int G) { return (lineH(G) + 1) / 2 + G; }
+	/** Mock sizes (design px -> screen px at G/3): name Tektur Bold 17, dimension Kode Mono 13, chips Tektur Bold 18, all letter-spaced 2. */
+	private static float nameEm(int G) { return 17 * G / 3f; }
+	private static float dimEm(int G) { return 13 * G / 3f; }
+	private static float chipEm(int G) { return 18 * G / 3f; }
+	private static int capH(float em) { return Math.round(0.7f * em); }
+	private static int lineH(int G) { return capH(nameEm(G)) + Math.max(1, G / 2); }
+	/** Compass chip half-height: the chip letter plus 1 GUI px of glass around it. */
+	private static int chipHalf(int G) { return (capH(chipEm(G)) + 1) / 2 + G; }
 	/** Distance of the compass letters' centre from the map edge: middle of the frame band, or on the edge if the band is too thin. */
 	private static int ringOff(int G) { int P = pad(G); return P >= 2 * chipHalf(G) ? P / 2 : 0; }
 	/** Label strip under the map, measured from the map's bottom edge: starts 2 px below the S chip, two lines centred. */
@@ -168,8 +173,8 @@ public final class MinimapFrame {
 			Font font = mc.font;
 			int k = k(G), maxW = X1 - X0 - 4 * G;
 			int t1 = stripTop + (stripBot - stripTop - textBlock(G)) / 2;
-			label(font, worldName(mc), (X0 + X1) / 2, t1, k, maxW, STEEL);
-			label(font, dimension(mc), (X0 + X1) / 2, t1 + lineH(G) + G, k, maxW, DIM_CY);
+			label(PxFont.Face.TEKB, worldName(mc), (X0 + X1) / 2, t1, nameEm(G), 2 * G / 3f, maxW, LEG);
+			label(PxFont.Face.KODE, dimension(mc), (X0 + X1) / 2, t1 + lineH(G) + G, dimEm(G), 2 * G / 3f, maxW, DIMT);
 			// compass letters on the frame ring
 			float rot = northLocked ? 0 : 180f - mc.player.getYRot();
 			String[] L = {"N", "E", "S", "W"};
@@ -180,10 +185,11 @@ public final class MinimapFrame {
 				double sx = Math.sin(th), sy = -Math.cos(th);
 				double t = Math.min(Math.abs(sx) < 1e-4 ? 1e9 : hx / Math.abs(sx), Math.abs(sy) < 1e-4 ? 1e9 : hy / Math.abs(sy));
 				int px = (int) Math.round(cx + sx * t), py = (int) Math.round(cy + sy * t);
-				int tw = Draw.kw(L[i], lk);
+				float cem = chipEm(G);
+			int tw = Math.round(PxFont.width(PxFont.Face.TEKB, cem, L[i], 0));
 				int bw = tw / 2 + G;
 				QuadBatch.fill(gg, px - bw, py - ch, px - bw + 2 * bw, py - ch + 2 * ch, argb(DARK, 235));
-				InfoPanel.text(L[i], px - tw / 2, py - ch + G, lk, i == 0 ? CY : STEEL);
+				InfoPanel.text(PxFont.Face.TEKB, L[i], px - tw / 2, py - ch + G + capH(cem), cem, 0, i == 0 ? CY : STEEL);
 			}
 		} finally {
 			p.popMatrix();
@@ -191,13 +197,13 @@ public final class MinimapFrame {
 	}
 
 	/** One label line, centred, crisp (InfoPanel's pixel text), trimmed with "..." only if it still doesn't fit. */
-	private static void label(Font font, String s, int cx, int top, int k, int maxW, int rgb) {
-		if (Draw.kw(s, k) > maxW) {
-			int avail = maxW / (2 * Draw.kn(k)) - Draw.pw("...");
-			s = Draw.fit(s, Math.max(0, avail)).stripTrailing() + "...";
+	private static void label(PxFont.Face f, String s, int cx, int top, float em, float ls, int maxW, int rgb) {
+		if (PxFont.width(f, em, s, ls) > maxW) {
+			while (!s.isEmpty() && PxFont.width(f, em, s + "...", ls) > maxW) s = s.substring(0, s.length() - 1);
+			s = s.stripTrailing() + "...";
 		}
-		int w = Draw.kw(s, k);
-		InfoPanel.text(s, cx - w / 2, top, k, rgb);
+		float w = PxFont.width(f, em, s, ls);
+		InfoPanel.text(f, s, Math.round(cx - w / 2), top + capH(em), em, ls, rgb);
 	}
 
 	static String worldName(Minecraft mc) {

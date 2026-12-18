@@ -263,17 +263,17 @@ public final class Durability {
 				case EMPTY -> {
 					inPhys(box, () -> g.blitSprite(RenderPipelines.GUI_TEXTURED, r.slot.empty, 0, 0, 16, 16, argb(Draw.GRAY, 90)));
 					sbar(barX0, barX1, cy - 3, 6, 0, STEEL, false, 3, 0x700E101E);
-					textMid("-", KODE, 16, valX, cy, DIM, RIGHT, true);
+					textMid("-", KODE, 16, valX, cy, DIM, RIGHT, false);
 				}
 				case NONE -> {
 					inPhys(box, () -> Draw.item(r.stack));
 					sbar(barX0, barX1, cy - 3, 6, 0, STEEL, false, 3);
-					textMid("-", KODE, 16, valX, cy, DIM, RIGHT, true);
+					textMid("-", KODE, 16, valX, cy, DIM, RIGHT, false);
 				}
 				case UNBREAKABLE -> {
 					inPhys(box, () -> Draw.item(r.stack));
 					sbar(barX0, barX1, cy - 3, 6, 1, LEG, false, 3);
-					pixelGlyph(INF, 14, valX, cy, LEG);
+					textMid("\u221E", KODE, 20, valX, cy, LEG, RIGHT, false);
 				}
 				case BREAKABLE -> {
 					inPhys(box, () -> Draw.item(r.stack));
@@ -286,7 +286,7 @@ public final class Durability {
 					float shown = (float) Fx.tick(tk, fr);
 					sbar(barX0, barX1, cy - 3, 6, Math.max(0, Math.min(1, shown)), barColor(r), false, 3);
 					String v = ex ? r.left + "/" + r.max : pct(r) + "%";
-					textMid(v, KODE, 16, valX, cy, Fx.restored(Fx.now() - repairedAt[i], valueColor(r)), RIGHT, true);
+					textMid(v, KODE, 16, valX, cy, Fx.restored(Fx.now() - repairedAt[i], valueColor(r)), RIGHT, false);
 					if (low) tints.add(box);
 				}
 			}
@@ -313,7 +313,9 @@ public final class Durability {
 		// arrows left, bottom-right over the bow icon like a stack count
 		for (float[] c : counts) {
 			int left = (int) c[2];
-			text(Integer.toString(left), AUDIO, 12, c[0], c[1], left == 0 ? RED : Draw.TXT, RIGHT, true);
+			Draw.dropShadow = true;
+			text(Integer.toString(left), TEKB, 13, c[0], c[1], left == 0 ? RED : Draw.TXT, RIGHT, false);
+			Draw.dropShadow = false;
 		}
 	}
 

@@ -122,9 +122,9 @@ public final class VanillaSkin {
 				String name = e.getName().getString().toUpperCase(Locale.ROOT);
 				float cp = Fx.cipher(key + ".name", name, 0.6f);
 				if (!Float.isNaN(cp)) Draw.decode = cp;
-				text(name, TEKTUR, 19, 18, 26, TXT, LEFT, true);
+				Draw.ls = 2; text(name, TEKB, 19, 18, 28, TXT, LEFT, true); Draw.ls = 0;
 				Draw.decode = Float.NaN;
-				text((int) Math.ceil(prog * 100) + "%", TEKTUR, 19, 582, 26, col, RIGHT, true);
+				text((int) Math.ceil(prog * 100) + "%", TEKB, 19, 582, 28, col, RIGHT, true);
 				float shown = (float) Fx.tick(key + ".bar", prog);
 				float s = sbar(18, 582, 36, 10, Math.max(0, Math.min(1, shown)), col, false, 6);
 				int segs = switch (e.getOverlay()) { case NOTCHED_6 -> 6; case NOTCHED_10 -> 10; case NOTCHED_12 -> 12; case NOTCHED_20 -> 20; default -> 20; };
@@ -193,15 +193,17 @@ public final class VanillaSkin {
 			Draw.alpha = a;
 			String s = title.getString().toUpperCase(Locale.ROOT);
 			float px = 104;
-			while (px > 30 && textWidth(s, TEKTUR, px) > W - 160) px -= 8;
+			Draw.ls = 10;
+			while (px > 30 && textWidth(s, TEKB, px) > W - 160) px -= 8;
 			float base = H / 2f - 40;
 			float cp = Fx.cipher("title", s, 0.7f);
 			if (!Float.isNaN(cp)) Draw.decode = cp;
-			glowText(s, TEKTUR, px, W / 2f, base, CY, CENTER);
-			text(s, TEKTUR, px, W / 2f, base, colorOf(title, TXT), CENTER, true);
+			glowText(s, TEKB, px, W / 2f, base, CY, CENTER);
+			text(s, TEKB, px, W / 2f, base, colorOf(title, TXT), CENTER, true);
 			Draw.decode = Float.NaN;
 			// dashed Ghost rule, as wide as the title (at most 760)
-			float rw = Math.min(760, Math.max(240, textWidth(s, TEKTUR, px)));
+			float rw = Math.min(760, Math.max(240, textWidth(s, TEKB, px)));
+			Draw.ls = 0;
 			for (float x = W / 2f - rw / 2f; x < W / 2f + rw / 2f; x += 10) rect(x, base + 18, Math.min(x + 6, W / 2f + rw / 2f), base + 20, argb(CY, 77));
 			Component sub = h.senkoui$getSubtitle();
 			if (sub != null && !sub.getString().isEmpty()) {
@@ -210,7 +212,7 @@ public final class VanillaSkin {
 				while (sp > 14 && sw > W - 160) { sp -= 4; sw = textWidth(sub, sp); }
 				float cs = Fx.cipher("subtitle", sub.getString(), 0.7f);
 				if (!Float.isNaN(cs)) Draw.decode = cs;
-				if (ItemName.dominantColor(sub) == 0xFFFFFF) text(sub.getString(), KODE, sp, W / 2f, base + 64, CY, CENTER, true);
+				if (ItemName.dominantColor(sub) == 0xFFFFFF) { Draw.ls = 2; glowText(sub.getString(), KODE, sp, W / 2f, base + 64, CY, CENTER); text(sub.getString(), KODE, sp, W / 2f, base + 64, CY, CENTER, true); Draw.ls = 0; }
 				else textComp(sub, sp, W / 2f - sw / 2f, base + 54, 255, true);
 			}
 		} finally { end(p); }
@@ -243,13 +245,13 @@ public final class VanillaSkin {
 		try {
 			Draw.watermark = true;
 			Component head = obj.getDisplayName();
-			float w = Math.max(330, textWidth(head.getString().toUpperCase(Locale.ROOT), TEKTUR, 22) + 60);
+			Draw.ls = 3; float w = Math.max(330, textWidth(head.getString().toUpperCase(Locale.ROOT), TEKB, 22) + 60); Draw.ls = 0;
 			for (Row r : rows) w = Math.max(w, textWidth(r.name, 18) + textWidth(r.score, 18) + 60);
 			w = Math.min(w, W / 3f);
 			float h = 54 + rows.size() * 33 + 14;
 			p.translate(W - Layout.BOTTOM_MARGIN - w, Math.round(H / 2f - h / 2f));
 			strip(0, w, 0, h, CY, MG, 0, 0, GLASS_A);
-			text(head.getString().toUpperCase(Locale.ROOT), TEKTUR, 22, w / 2f, 36, LEG, CENTER, true);
+			Draw.ls = 3; text(head.getString().toUpperCase(Locale.ROOT), TEKB, 22, w / 2f, 36, LEG, CENTER, true); Draw.ls = 0;
 			for (float x = 18; x < w - 18; x += 10) rect(x, 50, Math.min(x + 6, w - 18), 52, argb(CY, 77));
 			float y = 54 + 33 / 2f;
 			for (Row r : rows) {
@@ -319,9 +321,9 @@ public final class VanillaSkin {
 			glowText(mod, KODE, 17, x, by, CY, LEFT); x += textWidth(mod, KODE, 17);
 			text(ver, KODE, 17, x, by, TXT, LEFT, true); x += textWidth(ver, KODE, 17);
 			text(mcv, KODE, 17, x, by, DIMT, LEFT, true);
-			text("PLAYERS " + infos.size(), TEKTUR, 17, w - 24, by, LEG, RIGHT, true);
+			Draw.ls = 2; text("PLAYERS " + infos.size(), TEKB, 17, w - 24, by, LEG, RIGHT, true); Draw.ls = 0;
 			float y = 64;
-			for (String l : hl) { y += 30; text(l, TEKTUR, 20, w / 2f, y - 8, TXT, CENTER, true); }
+			for (String l : hl) { y += 30; Draw.ls = 2; text(l, TEKTUR, 20, w / 2f, y - 8, TXT, CENTER, true); Draw.ls = 0; }
 			y += 6;
 			for (float dx = 24; dx < w - 24; dx += 10) rect(dx, y, Math.min(dx + 6, w - 24), y + 2, argb(CY, 77));
 			y += 8;
@@ -404,8 +406,8 @@ public final class VanillaSkin {
 				Vec3 dv = s.at.subtract(lt.position()).normalize();
 				double right = lt.right().dot(dv), fwd = lt.forward().dot(dv);
 				if (fwd <= 0.5) {
-					if (right < 0) text("<", TEKTUR, 18, 12, 22, CY, LEFT, true);
-					else if (right > 0) text(">", TEKTUR, 18, w - 14, 22, CY, RIGHT, true);
+					if (right < 0) text("<", TEKB, 18, 12, 22, CY, LEFT, true);
+					else if (right > 0) text(">", TEKB, 18, w - 14, 22, CY, RIGHT, true);
 				}
 				float tw = textWidth(s.text, 17);
 				if (ItemName.dominantColor(s.text) == 0xFFFFFF) textMid(s.text.getString(), KODE, 17, w / 2f, 15, TXT, CENTER, true);
@@ -459,7 +461,7 @@ public final class VanillaSkin {
 			try {
 				float w = Layout.w(Layout.El.LOCATOR), h = Layout.h(Layout.El.LOCATOR);
 				strip(0, w, 0, h, CY, -1, 0, 0, GLASS_A);
-				textMid("JUMP", TEKTUR, 14, 12, h / 2f + 1, GRAY, LEFT, true);
+				Draw.ls = 2; textMid("JUMP", TEKB, 14, 12, h / 2f + 1, GRAY, LEFT, true); Draw.ls = 0;
 				float f = pl.getJumpRidingScale();
 				var v = pl.jumpableVehicle();
 				boolean cool = v != null && v.getJumpCooldown() > 0;

@@ -26,6 +26,13 @@ public final class Draw {
 	public static final FontDescription KODE = new FontDescription.Resource(SenkoUi.id("kode_mono"));
 	/** Old names: ZEN (display) is Tektur, AUDIO (labels) is Kode Mono; AUDIO text of 20+ px switches to Tektur. */
 	public static final FontDescription ZEN = TEKTUR, AUDIO = KODE;
+	/** Tektur Bold (CSS weight 700 in the mockups). TEKTUR is Medium (500) for HUD text drawn through PxFont. */
+	public static final FontDescription TEKB = new FontDescription.Resource(SenkoUi.id("px_tekb_marker"));
+
+	/** Letter-spacing in design px for the next text calls (CSS letter-spacing); reset to 0 by the caller. */
+	public static float ls = 0f;
+
+	static PxFont.Face face(FontDescription f) { return f == KODE ? PxFont.Face.KODE : f == TEKB ? PxFont.Face.TEKB : PxFont.Face.TEKM; }
 
 	public static net.minecraft.network.chat.Component kode(String s) {
 		return net.minecraft.network.chat.Component.literal(s).withStyle(st -> st.withFont(KODE));
@@ -637,103 +644,137 @@ public final class Draw {
 
 	// ---- text ----
 	// Classic Minecraft font, drawn on the physical pixel grid at a whole-number size so it stays crisp at any GUI scale.
-	// "px" is the size the mockups used (Zen Dots / Audiowide px at GUI scale 3); we map it to a cap height and pick
-	// the nearest whole multiple of the font's 7px cap height.
+	// "px" is the CSS font size in the mockup (design px). On screen it is px * G/3 real pixels; PxFont draws that size
+	// exactly (its own TTF raster, light hinting, no scaling), glyph by glyph on whole pixels like the browser.
+	// Font metrics (both faces): cap height 0.70 em.
 
 	public static final int LEFT = 0, CENTER = 1, RIGHT = 2;
-	private static final int CAP = 7; // vanilla glyph cap height in font pixels (baseline is 7 below the top)
+	private static final float CAP = 0.70f;
 
 	private static int guiScale() { return Math.max(1, Minecraft.getInstance().getWindow().getGuiScale()); }
 
-	/** Physical screen pixels per font pixel for this mockup size, at the current pose. */
-	private static int fontPx(float px) {
-		float physPerDesign = pose().m00() * guiScale();
-		return Math.max(1, Math.round(0.72f * px * physPerDesign / CAP));
-	}
+	/** Screen px per design px at the current pose. */
+	private static float phys() { return pose().m00() * guiScale(); }
 
-	private static boolean isBig(FontDescription f, float px) { return f == TEKTUR || px >= 20; }
-
-	/** Width in screen px of s drawn by core() at vanilla size k. */
-	private static int physW(String s, boolean big, int k) { return big ? bw(s) * k : kw(s, k); }
-
-	/** Width in design px (current pose units). */
+	/** Width in design px (current pose units), without trailing letter-spacing. */
 	public static float textWidth(String s, FontDescription f, float px) {
-		int k = fontPx(px);
-		return physW(s, isBig(f, px), k) / (pose().m00() * guiScale());
+		float ph = phys();
+		return PxFont.width(face(f), px * ph, s, ls * ph) / ph;
 	}
 
 	/** Draw text with its baseline at y. */
 	public static void text(String s, FontDescription f, float px, float x, float baseline, int rgb, int align, boolean shadow) {
-		core(s, f, px, x, baseline, 1f, rgb, align, shadow, 255, 0, 0);
+		core(s, f, px, x, baseline, 1f, rgb, align, shadow, 255, null);
 	}
 
 	/** Draw text vertically centered (on its capitals) at y. */
 	public static void textMid(String s, FontDescription f, float px, float x, float y, int rgb, int align, boolean shadow) {
-		core(s, f, px, x, y, 0.5f, rgb, align, shadow, 255, 0, 0);
+		core(s, f, px, x, y, 0.5f, rgb, align, shadow, 255, null);
 	}
 
 	/** Draw text with the top of its capitals at y. */
 	public static void textTop(String s, FontDescription f, float px, float x, float top, int rgb, int align, boolean shadow, int a) {
-		core(s, f, px, x, top, 0f, rgb, align, shadow, a, 0, 0);
+		core(s, f, px, x, top, 0f, rgb, align, shadow, a, null);
+	}
+
+	/** Drop shadow only where the mockup has one (slot counts): CSS 1px 1px 0 #000 plus a soft dark halo. */
+	public static boolean dropShadow = false;
+
+	/** Screen-px anchor {left x, baseline} for text at design (x, y). */
+	private static float[] place(float w, float em, float x, float y, float yAnchor, int align) {
+		int G = guiScale();
+		org.joml.Vector2f v = pose().transformPosition(x, y, new org.joml.Vector2f());
+		float X = v.x * G - w * align / 2f;
+		float base = v.y * G + (1 - yAnchor) * CAP * em;
+		return new float[]{Math.round(X), Math.round(base)};
 	}
 
 	/**
 	 * @param yAnchor 1 = y is the baseline, 0.5 = y is the middle of the capitals, 0 = y is the top of the capitals
-	 * @param ox,oy   extra offset in physical pixels (for glow copies)
 	 */
-	private static void core(String s, FontDescription f, float px, float x, float y, float yAnchor, int rgb, int align, boolean shadow, int a, int ox, int oy) {
-		if (hideContent) return;
+	private static void core(String s, FontDescription f, float px, float x, float y, float yAnchor, int rgb, int align, boolean shadow, int a, float[] glow) {
+		if (hideContent || s.isEmpty()) return;
 		s = dec(s);
-		var font = Minecraft.getInstance().font;
-		int G = guiScale();
-		int k = fontPx(px);
-		Matrix3x2fStack p = pose();
-		org.joml.Vector2f v = p.transformPosition(x, y, new org.joml.Vector2f());
-		boolean big = isBig(f, px);
-		int wPhys = physW(s, big, k);
-		int X = Math.round(v.x * G) - wPhys * align / 2 + ox;
-		int Y;
-		if (big) Y = Math.round(v.y * G - CAP * k * yAnchor) + oy;
-		else { int n = kn(k); Y = Math.round(v.y * G - (5 * n + 9 * n * yAnchor)) + oy; }
-		p.pushMatrix();
-		p.identity();
-		p.translate(X / (float) G, Y / (float) G);
-		p.scale(big ? k / (float) G : kodeScale(k, G));
-		g.text(font, big ? big(s) : kode(s), 0, 0, argb(rgb, a), shadow);
-		p.popMatrix();
+		float ph = phys(), em = px * ph, lsp = ls * ph;
+		PxFont.Face fc = face(f);
+		float w = PxFont.width(fc, em, s, lsp);
+		float[] at = place(w, em, x, y, yAnchor, align);
+		if (glow != null) glowRings(fc, em, s, at[0], (int) at[1], lsp, rgb, glow[0], glow[1] * ph);
+		if (dropShadow) {
+			PxFont.draw(g, fc, em, s, at[0] + 1, (int) at[1] + 1, argb(0x000000, a * 200 / 255), lsp, null);
+		}
+		PxFont.draw(g, fc, em, s, at[0], (int) at[1], argb(rgb, a), lsp, null);
 	}
 
-	/** Text with a soft colored glow (big HP numbers). */
+	/** CSS text-shadow 0 0 R: faint copies on rings around the text, drawn under it. */
+	private static void glowRings(PxFont.Face fc, float em, String s, float x, int base, float lsp, int rgb, float a, float R) {
+		int r = Math.max(1, Math.round(R));
+		int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}};
+		for (int rad = r; rad >= 1; rad -= Math.max(1, r / 4)) {
+			float wgt = 1f - (rad - 1f) / r;
+			int c = argb(rgb, Math.round(255 * a * 0.11f * wgt * wgt));
+			for (int[] d : dirs) {
+				float dx = d[0] * rad * (d[1] != 0 ? 0.7071f : 1f), dy = d[1] * rad * (d[0] != 0 ? 0.7071f : 1f);
+				PxFont.draw(g, fc, em, s, Math.round(x + dx), Math.round(base + dy), c, lsp, null);
+			}
+		}
+	}
+
+	/** Text with a soft glow in its own color (CSS text-shadow 0 0 12px color at 45%). */
 	public static void glowText(String s, FontDescription f, float px, float x, float baseline, int rgb, int align) {
-		int[][] offs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-2, 0}, {2, 0}};
-		for (int[] o : offs) core(s, f, px, x, baseline, 1f, rgb, align, false, 45, o[0], o[1]);
-		core(s, f, px, x, baseline, 1f, rgb, align, true, 255, 0, 0);
+		core(s, f, px, x, baseline, 1f, rgb, align, false, 255, new float[]{0.45f, 12f});
 	}
 
-	/** Width of a styled component in current pose units, at this mockup size. */
+	/** Text with a glow of strength a (0..1) and radius r design px, anchored like textTop / text by yAnchor. */
+	public static void glowTextAt(String s, FontDescription f, float px, float x, float y, float yAnchor, int rgb, int align, float a, float r) {
+		core(s, f, px, x, y, yAnchor, rgb, align, false, 255, new float[]{a, r});
+	}
+
+	/** Plain characters and per-character colors of a styled component (white parts become fallback). */
+	private static final java.util.Map<net.minecraft.network.chat.Component, Object[]> FLAT = new java.util.WeakHashMap<>();
+
+	static Object[] flat(net.minecraft.network.chat.Component c, int fallback) {
+		Object[] r = FLAT.get(c);
+		if (r != null && (int) r[2] == fallback) return r;
+		StringBuilder sb = new StringBuilder();
+		java.util.List<Integer> cols = new java.util.ArrayList<>();
+		c.visit((net.minecraft.network.chat.FormattedText.StyledContentConsumer<Void>) (style, text) -> {
+			int col = style.getColor() == null ? fallback : style.getColor().getValue() & 0xFFFFFF;
+			for (int i = 0; i < text.length(); ) {
+				int cp = text.codePointAt(i);
+				i += Character.charCount(cp);
+				if (cp == '\u00A7') { if (i < text.length()) i++; continue; }   // stray section codes
+				sb.appendCodePoint(cp);
+				cols.add(col);
+			}
+			return java.util.Optional.empty();
+		}, net.minecraft.network.chat.Style.EMPTY);
+		int[] arr = new int[cols.size()];
+		for (int i = 0; i < arr.length; i++) arr[i] = cols.get(i);
+		r = new Object[]{sb.toString(), arr, fallback};
+		FLAT.put(c, r);
+		return r;
+	}
+
+	/** Width of a styled component in current pose units, Kode Mono at this mockup size. */
 	public static float textWidth(net.minecraft.network.chat.Component c, float px) {
-		int k = fontPx(px);
-		return Minecraft.getInstance().font.width(kode(c)) * 2 * kn(k) / (pose().m00() * guiScale());
+		return textWidth((String) flat(c, TXT)[0], compFont, px);
 	}
 
-	/** Styled component (keeps its own colors / fonts), left-aligned at x, vertically centered on its capitals at y. */
+	/** Face used by textComp / textWidth(Component) (Kode Mono unless a caller switches it for one call). */
+	public static FontDescription compFont = KODE;
+
+	/** Styled component (keeps its own colors; uncolored parts in Text), left at x, centered on its capitals at y. */
 	public static void textComp(net.minecraft.network.chat.Component c, float px, float x, float y, int a, boolean shadow) {
 		if (hideContent) return;
-		if (!Float.isNaN(decode)) c = net.minecraft.network.chat.Component.literal(dec(c.getString()));
-		var font = Minecraft.getInstance().font;
-		int G = guiScale();
-		int k = fontPx(px);
-		Matrix3x2fStack p = pose();
-		org.joml.Vector2f v = p.transformPosition(x, y, new org.joml.Vector2f());
-		int X = Math.round(v.x * G);
-		int n = kn(k);
-		int Y = Math.round(v.y * G - (5 * n + 4.5f * n));
-		p.pushMatrix();
-		p.identity();
-		p.translate(X / (float) G, Y / (float) G);
-		p.scale(kodeScale(k, G));
-		g.text(font, kode(c), 0, 0, argb(0xFFFFFF, a), shadow);
-		p.popMatrix();
+		Object[] fl = flat(c, TXT);
+		String s = dec((String) fl[0]);
+		int[] cols = (int[]) fl[1];
+		float ph = phys(), em = px * ph, lsp = ls * ph;
+		PxFont.Face fc = face(compFont);
+		float w = PxFont.width(fc, em, s, lsp);
+		float[] at = place(w, em, x, y, 0.5f, LEFT);
+		PxFont.draw(g, fc, em, s, at[0], (int) at[1], argb(0xFFFFFF, a), lsp, i -> i < cols.length ? cols[i] : TXT);
 	}
 
 	/**
@@ -743,7 +784,7 @@ public final class Draw {
 	public static void pixelGlyph(String[] rows, float px, float xRight, float yMid, int rgb) {
 		if (hideContent) return;
 		int G = guiScale();
-		int k = fontPx(px);
+		int k = Math.max(1, Math.round(px * phys() / 10f));
 		Matrix3x2fStack p = pose();
 		org.joml.Vector2f v = p.transformPosition(xRight, yMid, new org.joml.Vector2f());
 		int cols = rows[0].length();

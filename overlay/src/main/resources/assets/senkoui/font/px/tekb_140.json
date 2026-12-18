@@ -1,0 +1,30 @@
+{
+ "providers": [
+  {
+   "type": "ttf",
+   "file": "senkoui:tektur_bold.ttf",
+   "size": 46.6667,
+   "oversample": 1,
+   "shift": [
+    0,
+    0
+   ],
+   "skip": "\ue5e0"
+  },
+  {
+   "type": "ttf",
+   "file": "senkoui:plexjp_ryo_sb.ttf",
+   "size": 46.6667,
+   "oversample": 1,
+   "shift": [
+    0,
+    0
+   ],
+   "skip": "\ue5e0"
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:include/unifont"
+  }
+ ]
+}
